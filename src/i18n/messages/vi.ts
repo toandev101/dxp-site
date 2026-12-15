@@ -22,9 +22,9 @@ export const viMessages: Dictionary = {
   hero_title_line2: "Mọi đơn hàng.",
   hero_title_line3: "Kết nối đồng bộ.",
   hero_subtitle:
-    "Xây dựng website, ứng dụng di động, sàn thương mại và trải nghiệm AI đặt hàng. Kết nối đơn hàng, thanh toán, chi nhánh và giao vận trên DXP Ordering.",
+    "Xây dựng website, ứng dụng di động, sàn thương mại và trải nghiệm AI đặt hàng. Kết nối đơn hàng, thanh toán, chi nhánh và giao vận trên OPERO.",
   hero_cta_primary: "Đặt lịch demo",
-  hero_cta_talk: "Trao đổi với DXP Ordering",
+  hero_cta_talk: "Trao đổi với OPERO",
   hero_cta_live_demo: "Xem bản demo trực tiếp",
   hero_cta_explore: "Khám phá nền tảng",
   hero_label_website: "Website của bạn",
@@ -54,7 +54,7 @@ export const viMessages: Dictionary = {
   stat_commission_label: "Phí hoa hồng trên đơn hàng",
 
   // Three Options
-  options_eyebrow: "VÌ SAO CHỌN DXP ORDERING",
+  options_eyebrow: "VÌ SAO CHỌN OPERO",
   options_title: "Đừng tự xây hạ tầng đặt hàng. Hãy xây dựng trên nền tảng sẵn có.",
   options_subtitle:
     "Đa số đội ngũ bị mắc kẹt giữa việc tự lập trình nhiều tháng từ con số 0 hoặc bị trói buộc trong SaaS đóng cứng nhắc. Chúng tôi mang đến lựa chọn thứ ba.",
@@ -140,7 +140,7 @@ export const viMessages: Dictionary = {
   form_success_desc: "Đội ngũ giải pháp của chúng tôi sẽ liên hệ trong vòng 1 ngày làm việc.",
 
   // Metadata
-  meta_home_title: "DXP Ordering — Doanh nghiệp bạn. Mọi đơn hàng. Kết nối đồng bộ.",
+  meta_home_title: "OPERO — Doanh nghiệp bạn. Mọi đơn hàng. Kết nối đồng bộ.",
   meta_home_desc:
     "Xây dựng website, ứng dụng di động, sàn thương mại và trải nghiệm AI đặt hàng dưới thương hiệu riêng.",
   meta_products_title: "Sản phẩm — Hệ sinh thái đặt hàng theo mô-đun",

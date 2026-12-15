@@ -20,9 +20,9 @@ export const enMessages = {
   hero_title_line2: "Every order.",
   hero_title_line3: "Connected.",
   hero_subtitle:
-    "Build websites, apps, marketplaces, and AI ordering experiences. Connect orders, payments, locations, and delivery on DXP Ordering.",
+    "Build websites, apps, marketplaces, and AI ordering experiences. Connect orders, payments, locations, and delivery on OPERO.",
   hero_cta_primary: "Book a demo",
-  hero_cta_talk: "Talk to DXP Ordering",
+  hero_cta_talk: "Talk to OPERO",
   hero_cta_live_demo: "See a live demo",
   hero_cta_explore: "Explore the platform",
   hero_label_website: "Your website",
@@ -52,7 +52,7 @@ export const enMessages = {
   stat_commission_label: "Order commission fees",
 
   // Three Options
-  options_eyebrow: "WHY DXP ORDERING",
+  options_eyebrow: "WHY OPERO",
   options_title: "Don't build ordering infrastructure. Build on it.",
   options_subtitle:
     "Most teams get trapped between spending months writing code from scratch or getting locked into a rigid closed SaaS. We built the third option.",
@@ -138,7 +138,7 @@ export const enMessages = {
   form_success_desc: "Our solutions team will reach out within 1 business day with your tailored walkthrough.",
 
   // Metadata
-  meta_home_title: "DXP Ordering — Your Business. Every Order. Connected.",
+  meta_home_title: "OPERO — Your Business. Every Order. Connected.",
   meta_home_desc:
     "Build websites, apps, marketplaces, and AI ordering experiences. Connect orders, payments, locations, and delivery under your brand.",
   meta_products_title: "Products — Modular Ordering Ecosystem",

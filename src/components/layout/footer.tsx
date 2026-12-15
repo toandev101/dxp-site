@@ -18,11 +18,9 @@ type FooterLinkItem = {
   badge?: string;
 };
 
-type FooterColumnGroup = {
-  sections: {
-    title: string;
-    list: FooterLinkItem[];
-  }[];
+type FooterSection = {
+  title: string;
+  list: FooterLinkItem[];
 };
 
 export function Footer() {
@@ -37,152 +35,147 @@ export function Footer() {
     router.push(addLocaleToPathname(pathname, target));
   };
 
-  const columns: FooterColumnGroup[] = [
+  // Nhóm 1: 4 cột sản phẩm & nền tảng
+  const groupOne: FooterSection[] = [
     {
-      sections: [
+      title: isVi ? "Tăng đơn hàng" : "Increase Orders",
+      list: [
+        { label: isVi ? "+6 Kênh đặt hàng" : "Online Ordering", href: "/platform/ordering" },
         {
-          title: isVi ? "Tăng đơn hàng" : "Increase Orders",
-          list: [
-            { label: isVi ? "+6 Kênh đặt hàng" : "Online Ordering", href: "/platform/ordering" },
-            {
-              label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
-              href: "/platform/catering",
-            },
-            {
-              label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
-              href: "/platform/seo-aeo-geo",
-            },
-          ],
+          label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
+          href: "/platform/catering",
         },
         {
-          title: isVi ? "Giải pháp" : "Solutions",
-          list: [
-            { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
-            { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
-            { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
-          ],
+          label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
+          href: "/platform/seo-aeo-geo",
         },
       ],
     },
     {
-      sections: [
+      title: isVi ? "Tối ưu vận hành" : "Streamline Operations",
+      list: [
         {
-          title: isVi ? "Tối ưu vận hành" : "Streamline Operations",
-          list: [
-            {
-              label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant",
-              href: "/platform/ordering-merchant",
-            },
-            {
-              label: isVi ? "Vận hành đa chi nhánh" : "Multi-location ops",
-              href: "/platform/multi-location-operations",
-            },
-            {
-              label: isVi ? "Quản lý giao hàng" : "Delivery Management",
-              href: "/platform/ordering-delivery",
-            },
-            {
-              label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
-              href: "/platform/driver-app",
-            },
-            {
-              label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
-              href: "/platform/third-party-delivery",
-            },
-            {
-              label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
-              href: "/integrations/analytics",
-            },
-          ],
+          label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant",
+          href: "/platform/ordering-merchant",
+        },
+        {
+          label: isVi ? "Vận hành đa chi nhánh" : "Multi-location ops",
+          href: "/platform/multi-location-operations",
+        },
+        {
+          label: isVi ? "Quản lý giao hàng" : "Delivery Management",
+          href: "/platform/ordering-delivery",
+        },
+        {
+          label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
+          href: "/platform/driver-app",
+        },
+        {
+          label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
+          href: "/platform/third-party-delivery",
+        },
+        {
+          label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
+          href: "/integrations/analytics",
         },
       ],
     },
     {
-      sections: [
+      title: isVi ? "Nâng tầm trải nghiệm" : "Guest Experiences",
+      list: [
         {
-          title: isVi ? "Nâng tầm trải nghiệm" : "Guest Experiences",
-          list: [
-            {
-              label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty",
-              href: "/integrations/loyalty",
-            },
-            {
-              label: "CDP Marketing Automation",
-              href: "/platform/cdp-marketing-automation",
-            },
-            {
-              label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
-              href: "/platform/reputation-management",
-            },
-            {
-              label: isVi ? "Thanh toán & VietQR" : "Payments & VietQR",
-              href: "/integrations/payments",
-            },
-          ],
+          label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty",
+          href: "/integrations/loyalty",
         },
+        {
+          label: "CDP Marketing Automation",
+          href: "/platform/cdp-marketing-automation",
+        },
+        {
+          label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
+          href: "/platform/reputation-management",
+        },
+        // {
+        //   label: isVi ? "Thanh toán & VietQR" : "Payments & VietQR",
+        //   href: "/integrations/payments",
+        // },
       ],
     },
     {
-      sections: [
+      title: "OPERO AI",
+      list: [
         {
-          title: "OPERO AI",
-          list: [
-            {
-              label: isVi ? "OPERO Copilot (AI vận hành)" : "OPERO Copilot (AI Ops)",
-              href: "/platform/ai-copilot",
-              badge: isVi ? "Mới" : "New",
-            },
-            {
-              label: isVi ? "AI đặt món" : "AI Ordering Agents",
-              href: "/platform/ai-ordering-agents",
-            },
-            {
-              label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
-              href: "/platform/ai-reservation",
-            },
-            {
-              label: "AI Marketing",
-              href: "/platform/ai-marketing",
-            },
-          ],
+          label: isVi ? "Giới thiệu Bộ 4 AI" : "OPERO AI Suite",
+          href: "/platform/ai",
+          badge: isVi ? "Mới" : "New",
         },
         {
-          title: isVi ? "Công ty" : "Company",
-          list: [
-            { label: isVi ? `Về ${siteConfig.name}` : `About ${siteConfig.name}`, href: "/company/about" },
-            { label: isVi ? "Tích hợp" : "Integrations", href: "/integrations" },
-            { label: isVi ? "Bảng giá" : "Pricing", href: "/pricing" },
-            { label: isVi ? "Liên hệ" : "Contact", href: "/contact" },
-          ],
+          label: isVi ? "OPERO Copilot (AI vận hành)" : "OPERO Copilot (AI Ops)",
+          href: "/platform/ai-copilot",
         },
-      ],
-    },
-    {
-      sections: [
         {
-          title: isVi ? "Tài nguyên" : "Resources",
-          list: [
-            { label: "Blog", href: "/blog" },
-            { label: isVi ? "Câu chuyện khách hàng" : "Success stories", href: "/customers" },
-            { label: isVi ? "Trải nghiệm demo" : "Live demos", href: "/demo" },
-            {
-              label: isVi ? "Công cụ tính lợi nhuận" : "Profit calculator",
-              href: "/resources/profit-calculator",
-            },
-            { label: isVi ? "Câu hỏi thường gặp (FAQ)" : "FAQ", href: "/#faq" },
-            { label: isVi ? "Nhà phát triển & API" : "Developers & API", href: "/developers" },
-          ],
+          label: isVi ? "AI đặt món" : "AI Ordering Agents",
+          href: "/platform/ai-ordering-agents",
+        },
+        {
+          label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
+          href: "/platform/ai-reservation",
+        },
+        {
+          label: "AI Marketing",
+          href: "/platform/ai-marketing",
         },
       ],
     },
   ];
 
+  // Nhóm 2: Giải pháp, Tài nguyên, Công ty (+ cột Theo dõi chúng tôi qua)
+  const groupTwo: FooterSection[] = [
+    {
+      title: isVi ? "Giải pháp" : "Solutions",
+      list: [
+        { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
+        { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
+        { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
+      ],
+    },
+    {
+      title: isVi ? "Tài nguyên" : "Resources",
+      list: [
+        { label: "Blog", href: "/blog" },
+        { label: isVi ? "Câu chuyện khách hàng" : "Success stories", href: "/customers" },
+        { label: isVi ? "Trải nghiệm demo" : "Live demos", href: "/demo" },
+        {
+          label: isVi ? "Công cụ tính lợi nhuận" : "Profit calculator",
+          href: "/resources/profit-calculator",
+        },
+        { label: isVi ? "Câu hỏi thường gặp (FAQ)" : "FAQ", href: "/#faq" },
+      ],
+    },
+    {
+      title: isVi ? "Công ty" : "Company",
+      list: [
+        { label: isVi ? `Về ${siteConfig.name}` : `About ${siteConfig.name}`, href: "/company/about" },
+        { label: isVi ? "Tích hợp" : "Integrations", href: "/integrations" },
+        { label: isVi ? "Bảng giá" : "Pricing", href: "/pricing" },
+        // { label: isVi ? "Nhà phát triển & API" : "Developers & API", href: "/developers" },
+        { label: isVi ? "Liên hệ" : "Contact", href: "/contact" },
+      ],
+    },
+  ];
+
+  const socialChannels = [
+    { label: "LinkedIn", href: "https://www.linkedin.com" },
+    { label: "YouTube", href: "https://www.youtube.com" },
+    { label: "Facebook", href: "https://www.facebook.com" },
+  ];
+
   return (
     <footer className="bg-[var(--od-bg)] text-[var(--od-text)] border-t border-[var(--od-border-soft)]">
-      {/* Band 1: 6-Column Main Directory */}
+      {/* Band 1: Brand Column + 2 Grouped 4-Column Rows */}
       <Container className="py-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Col 1: OPERO Brand info */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left Brand Info Column */}
           <div className="lg:col-span-3 space-y-4">
             <BrandLogo />
             <p className="text-[13px] font-medium text-[var(--od-text)]">
@@ -203,42 +196,86 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Cols 2-6 */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
-            {columns.map((col, colIdx) => (
-              <div key={colIdx} className="space-y-8">
-                {col.sections.map((section) => (
-                  <div key={section.title}>
-                    <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
-                      {section.title}
-                    </h3>
-                    <ul className="mt-4 space-y-2.5">
-                      {section.list.map((item) => (
-                        <li key={item.label}>
-                          <Link
-                            href={item.href}
-                            className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
-                          >
-                            <span>{item.label}</span>
-                            {item.badge && (
-                              <span className="rounded-full bg-[var(--od-action-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--od-action-content)]">
-                                {item.badge}
-                              </span>
-                            )}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+          {/* Right 9 Columns: Group 1 (Product Pillars) + Group 2 (Solutions, Resources, Company, Social) */}
+          <div className="lg:col-span-9 space-y-10">
+            {/* Nhóm 1 */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+              {groupOne.map((section) => (
+                <div key={section.title}>
+                  <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                    {section.title}
+                  </h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {section.list.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                        >
+                          <span>{item.label}</span>
+                          {item.badge && (
+                            <span className="rounded-full bg-[var(--od-action-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--od-action-content)]">
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {/* Nhóm 2 */}
+            <div className="border-t border-[var(--od-border-soft)] pt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+              {groupTwo.map((section) => (
+                <div key={section.title}>
+                  <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                    {section.title}
+                  </h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {section.list.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                        >
+                          <span>{item.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              {/* Cột 4 Nhóm 2: Theo dõi chúng tôi qua */}
+              <div>
+                <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                  {isVi ? "Theo dõi chúng tôi qua" : "Follow us on"}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {socialChannels.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                      >
+                        <span>{social.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </Container>
 
       {/* Band 2: Apps Strip */}
-      <div className="border-t border-[var(--od-border-soft)]">
+      {/* <div className="border-t border-[var(--od-border-soft)]">
         <Container className="py-6 flex flex-wrap items-center gap-2.5">
           <span className="text-[13.5px] font-semibold text-[var(--od-text)] mr-2">
             {isVi ? "Ứng dụng" : "Apps"}
@@ -262,7 +299,7 @@ export function Footer() {
             Zalo Mini App · iOS · Android · Web
           </span>
         </Container>
-      </div>
+      </div> */}
 
       {/* Band 3: Legal & Locale Bar */}
       <div className="border-t border-[var(--od-border-soft)]">

@@ -434,10 +434,10 @@ export const INTEGRATIONS_DATA: IntegrationItem[] = [
   },
   {
     id: "sap",
-    name: "SAP & DXP ERP",
+    name: "SAP & OPERO ERP",
     category: "pos",
     descriptionEn: "Real-time catalog, tax group, store availability, and order ledger syncing.",
-    descriptionVi: "Đồng bộ danh mục, thuế VAT, chi nhánh và sổ cái đơn hàng với SAP/DXP.",
+    descriptionVi: "Đồng bộ danh mục, thuế VAT, chi nhánh và sổ cái đơn hàng với SAP/OPERO.",
     badge: "Native",
     initials: "SP",
     color: "bg-[#D91842]",

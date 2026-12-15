@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      requestId: `DXP-${Date.now().toString(36).toUpperCase()}`,
+      requestId: `OPERO-${Date.now().toString(36).toUpperCase()}`,
       receivedAt: new Date().toISOString(),
     });
   } catch {

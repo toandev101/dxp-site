@@ -121,10 +121,6 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
               label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
               href: "/platform/reputation-management",
             },
-            {
-              label: isVi ? "Thanh toán & VietQR" : "Payments & VietQR",
-              href: "/integrations/payments",
-            },
           ],
         },
         {

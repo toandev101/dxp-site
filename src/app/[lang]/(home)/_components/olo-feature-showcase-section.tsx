@@ -58,18 +58,18 @@ export function OloFeatureShowcaseSection() {
             <div className="lg:col-span-5">
               <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-medium tracking-[-0.02em] leading-[1.1] text-[var(--ink)]">
                 {isVi
-                  ? "Tăng doanh số với nhiều đơn hàng trực tuyến hơn."
-                  : "Increase sales with more digital orders."}
+                  ? "Mở rộng thêm 6 kênh đặt hàng trực tiếp ngoài POS & Food Apps."
+                  : "Add 6 direct ordering channels beyond your POS & food apps."}
               </h2>
               <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.55] text-[var(--ink-2)]">
                 {isVi
-                  ? "Xây dựng Website đặt hàng, Zalo Mini App và App di động mang trọn nhận diện thương hiệu của bạn — tốc độ tải tức thì, gợi ý bán kèm thông minh và đặt lại chỉ 1 chạm."
-                  : "Launch branded ordering websites, Zalo Mini Apps, and native iOS/Android apps designed for speed, smart upsells, and 1-tap reordering."}
+                  ? "Không chỉ dừng ở POS tại quầy hay sàn giao đồ ăn. Kích hoạt đồng bộ Website, Zalo Mini App, App di động, Kiosk, Tổng đài và AI đặt món mang trọn thương hiệu của bạn — 0% hoa hồng, gợi ý bán kèm thông minh và đổ thẳng về bếp."
+                  : "Go beyond in-store POS and third-party food apps. Launch branded Website, Zalo Mini App, Mobile App, Kiosk, Call Center, and AI ordering channels—at 0% commission, synced straight to your kitchen."}
               </p>
               <div className="mt-8">
                 <DarkPillCta
-                  href="/platform/restaurant-website"
-                  label={isVi ? "Khám phá Đặt hàng trực tuyến" : "Explore Online Ordering"}
+                  href="/platform/ordering"
+                  label={isVi ? "Khám phá thêm 6 kênh đặt hàng" : "Explore 6+ ordering channels"}
                 />
               </div>
             </div>
@@ -155,7 +155,7 @@ export function OloFeatureShowcaseSection() {
       </section>
 
       {/* =====================================================================
-       * Feature Block 2 — Multi-Channel, Kiosk & Catering
+       * Feature Block 2 — Catering & Large Group Ordering (/platform/catering)
        * ===================================================================== */}
       <section className="py-16 sm:py-20 lg:py-24">
         <Container>
@@ -164,18 +164,18 @@ export function OloFeatureShowcaseSection() {
             <div className="lg:col-span-5">
               <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-medium tracking-[-0.02em] leading-[1.1] text-[var(--ink)]">
                 {isVi
-                  ? "Tối ưu lợi nhuận với Kiosk & đặt đơn đa kênh."
-                  : "Maximize profitability with integrated kiosks & catering."}
+                  ? "Tối ưu lợi nhuận với Đặt tiệc & Đơn nhóm lớn."
+                  : "Maximize profitability with integrated catering."}
               </h2>
               <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.55] text-[var(--ink-2)]">
                 {isVi
-                  ? "Gom đơn từ Kiosk tại quầy, tổng đài đặt hàng và đơn đặt tiệc văn phòng vào cùng một lịch điều phối bếp — tự động cân tải theo khung giờ cao điểm."
-                  : "Unify in-store kiosks, call center orders, and scheduled catering into one kitchen production calendar that paces prep capacity automatically."}
+                  ? "Khai thác trọn vẹn phân khúc đơn tiệc văn phòng và sự kiện giá trị cao với tài khoản công nợ doanh nghiệp, xuất hóa đơn VAT tự động, lịch sản xuất bếp và giao hàng đa kiện — 0% hoa hồng sàn."
+                  : "Capture high-margin corporate spreads and group events with B2B house accounts, automated invoicing, kitchen production sheets, and multi-box delivery—at 0% commission."}
               </p>
               <div className="mt-8">
                 <DarkPillCta
-                  href="/platform/ordering-kiosk"
-                  label={isVi ? "Khám phá Kiosk & Đa kênh" : "Explore Kiosk & Catering"}
+                  href="/platform/catering"
+                  label={isVi ? "Khám phá Đặt tiệc & Đơn nhóm lớn" : "Explore Catering & Group Ordering"}
                 />
               </div>
             </div>
@@ -188,7 +188,7 @@ export function OloFeatureShowcaseSection() {
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-[#D91842]" />
                       <span className="text-[13.5px] font-semibold text-[var(--ink)]">
-                        {isVi ? "Lịch bếp & Đơn hẹn giờ" : "Scheduled Order Pacing"}
+                        {isVi ? "Lịch Đặt Tiệc & Production Sheet" : "Catering Calendar & Prep"}
                       </span>
                     </div>
                     <span className="text-[11.5px] font-medium text-[#3F7A1C]">
@@ -202,19 +202,19 @@ export function OloFeatureShowcaseSection() {
                         time: "11:30",
                         title: isVi ? "Tiệc văn phòng · 45 suất" : "Corporate Catering · 45 trays",
                         amount: "6.450.000 ₫",
-                        status: isVi ? "Đang chuẩn bị" : "In Prep",
+                        status: isVi ? "House Account · Công nợ" : "House Account · Net 30",
                       },
                       {
                         time: "12:15",
-                        title: isVi ? "Kiosk Quầy #2 · 18 đơn" : "Kiosk #2 Rush · 18 orders",
-                        amount: "3.120.000 ₫",
-                        status: isVi ? "Tự động đẩy POS" : "Auto-Fired",
+                        title: isVi ? "Hội thảo Q.1 · 90 suất" : "Downtown Summit · 90 guests",
+                        amount: "14.200.000 ₫",
+                        status: isVi ? "Đã in Production Sheet" : "Prep Sheet Printed",
                       },
                       {
                         time: "17:45",
-                        title: isVi ? "Đặt trước Zalo Mini App" : "Zalo Pre-Order Batch",
+                        title: isVi ? "Đặt nhóm sự kiện · 30 suất" : "Team Event Spread · 30 trays",
                         amount: "4.890.000 ₫",
-                        status: isVi ? "Đã xác nhận" : "Confirmed",
+                        status: isVi ? "Xe van 3PL đã đặt" : "Van Dispatch Confirmed",
                       },
                     ].map((row) => (
                       <div

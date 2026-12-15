@@ -16,7 +16,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("dxp-site-theme") as ThemeMode | null;
+    const saved = window.localStorage.getItem("opero-site-theme") as ThemeMode | null;
     if (saved === "dark" || saved === "light") {
       setTheme(saved);
       document.documentElement.setAttribute("data-theme", saved);
@@ -27,7 +27,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => {
       const next: ThemeMode = prev === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
-      window.localStorage.setItem("dxp-site-theme", next);
+      window.localStorage.setItem("opero-site-theme", next);
       return next;
     });
   };
