@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, Loader2, Mail } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
@@ -9,425 +11,735 @@ import { siteConfig } from "@/lib/site-config";
 
 const BRAND = siteConfig.name;
 
+const PRESS_LOGOS = [
+  "Today Show",
+  "Nation's Restaurant News",
+  "USA Today",
+  "CNBC",
+  "Fast Company",
+  "The Wall Street Journal",
+  "Yahoo Finance",
+  "FSR Magazine",
+  "NewsNation",
+  "CBS News",
+  "TechCrunch",
+  "Entrepreneur",
+];
+
 export function AboutPageView() {
   const { lang } = useDictionaries();
   const isVi = lang === "vi";
 
-  const layers = isVi
-    ? [
-        {
-          num: "01",
-          title: "Xây dựng (Build)",
-          body: "Website đặt hàng, app di động, Zalo Mini App, kiosk, tổng đài, đặt hàng đa chi nhánh và AI Ordering Agents: mọi điểm chạm để khách đặt món.",
-          href: "/platform#build",
-        },
-        {
-          num: "02",
-          title: "Vận hành (Operate)",
-          body: "Ứng dụng cửa hàng, quản lý đơn hàng, vận hành đa chi nhánh, app tài xế & điều phối, giao hàng nội bộ và 3PL. Mọi công việc diễn ra sau khi đơn được đặt.",
-          href: "/platform#operate",
-        },
-        {
-          num: "03",
-          title: "Kết nối (Connect)",
-          body: "POS, cổng thanh toán, mạng lưới giao hàng, loyalty, CRM và phân tích báo cáo: các hệ thống cần góc nhìn chính xác về luồng đơn hàng.",
-          href: "/platform#connect",
-        },
-        {
-          num: "04",
-          title: "Mở rộng (Extend)",
-          body: "API, SDKs, webhooks, giao diện nhãn trắng và giải pháp tùy biến: mở rộng linh hoạt cho đội ngũ kỹ thuật cần tùy chỉnh hoặc kết nối hệ thống riêng.",
-          href: "/platform#extend",
-        },
-      ]
-    : [
-        {
-          num: "01",
-          title: "Build",
-          body: "Ordering websites, apps, kiosks, call center, marketplaces, multi-store ordering, and AI ordering agents: the surfaces customers use to place an order.",
-          href: "/platform#build",
-        },
-        {
-          num: "02",
-          title: "Operate",
-          body: "Merchant apps, order management, multi-location operations, driver apps and dispatch, in-house and third-party delivery. Everything that happens after an order is placed.",
-          href: "/platform#operate",
-        },
-        {
-          num: "03",
-          title: "Connect",
-          body: "POS, payment gateways, delivery networks, loyalty, CRM, and analytics: the systems that need an accurate view of the ordering operation.",
-          href: "/platform#connect",
-        },
-        {
-          num: "04",
-          title: "Extend",
-          body: "API, SDKs, webhooks, white-label surfaces, and custom solutions: options for teams that need to adapt the experience or connect their own systems.",
-          href: "/platform#extend",
-        },
-      ];
+  // Newsletter subscribe state
+  const [subEmail, setSubEmail] = useState("");
+  const [subDone, setSubDone] = useState(false);
 
-  const principles = isVi
-    ? [
-        {
-          title: "Xây dựng trải nghiệm mang đậm dấu ấn thương hiệu",
-          body: "Bắt đầu từ kênh đặt hàng khách trực tiếp tương tác, sau đó kết nối liền mạch với công cụ vận hành phía sau mỗi đơn.",
-        },
-        {
-          title: "Vận hành vượt xa bước thanh toán",
-          body: "Đơn hàng không kết thúc ở nút chốt đơn. Công cụ tại quán, quy trình giao vận và quản trị đa chi nhánh đều nằm chung một bức tranh vận hành.",
-        },
-        {
-          title: "Kết nối hệ thống xung quanh đơn hàng",
-          body: "Các tích hợp giữ cho luồng đặt món đồng bộ chặt chẽ với POS, thanh toán, giao hàng, loyalty, CRM và báo cáo mà doanh nghiệp đang dùng.",
-        },
-        {
-          title: "Luôn sẵn sàng để mở rộng",
-          body: "Đội ngũ kỹ thuật có thể khai thác API, SDK và các phương án tùy biến khi cần giải pháp vượt ra ngoài cấu hình tiêu chuẩn.",
-        },
-      ]
-    : [
-        {
-          title: "Build an experience customers recognize",
-          body: "Start with the ordering surfaces customers see, then connect them to the operational tools behind each order.",
-        },
-        {
-          title: "Operate beyond the storefront",
-          body: "An order does not stop at checkout. Merchant tools, delivery workflows, and multi-location operations are part of the same operational picture.",
-        },
-        {
-          title: "Connect the systems around the order",
-          body: "Integrations help keep the ordering operation connected to the POS, payment, delivery, loyalty, CRM, and analytics tools a business uses.",
-        },
-        {
-          title: "Leave room to extend",
-          body: "Teams can use the platform's developer-facing capabilities and solution paths when a standard surface or integration is not the right fit.",
-        },
-      ];
+  // Demo form state (wired to POST /api/demo)
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [phone, setPhone] = useState("");
+  const [locations, setLocations] = useState("1-9");
+  const [notes, setNotes] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
 
-  const scaleTiles = isVi
-    ? [
-        {
-          title: "Trải nghiệm khách hàng",
-          body: "Mang đến không gian khám phá thực đơn, đặt món và theo dõi đơn hàng mượt mà trên đúng kênh khách yêu thích.",
-        },
-        {
-          title: "Vận hành đơn hàng",
-          body: "Trang bị quy trình rõ ràng cho cửa hàng, bếp và đội ngũ giao vận ngay khi đơn hàng đi vào hệ thống.",
-        },
-        {
-          title: "Hệ thống kết nối",
-          body: "Đưa POS, thanh toán, giao hàng, loyalty, CRM và phân tích vào chung một luồng vận hành đồng bộ.",
-        },
-        {
-          title: "Nền tảng để mở rộng",
-          body: "Tận dụng bộ công cụ lập trình và giải pháp chuyên sâu khi doanh nghiệp cần mở rộng trải nghiệm hoặc tích hợp đặc thù.",
-        },
-      ]
-    : [
-        {
-          title: "Customer experience",
-          body: "Give customers a place to discover a menu, build an order, and stay informed through the channel that fits their journey.",
-        },
-        {
-          title: "Order operations",
-          body: "Give store, merchant, and delivery teams the workflows they need after an order enters the operation.",
-        },
-        {
-          title: "Connected systems",
-          body: "Bring POS, payments, delivery, loyalty, CRM, and analytics into the ordering workflow where the relevant connection is available.",
-        },
-        {
-          title: "A foundation to extend",
-          body: "Use developer and solution paths when the experience or integration needs work beyond the standard surface.",
-        },
-      ];
+  const stats = [
+    {
+      value: isVi ? "1 tỷ USD+" : "$1,000,000,000+",
+      label: isVi ? "DOANH SỐ TRỰC TUYẾN CHO KHÁCH HÀNG" : "ONLINE SALES DRIVEN FOR CLIENTS",
+      color: "#E24745",
+    },
+    {
+      value: isVi ? "2 tỷ+" : "2,000,000,000+",
+      label: isVi ? "EMAIL & TIN NHẮN GỬI CHO KHÁCH HÀNG" : "EMAILS SENT FOR CLIENTS",
+      color: "#38BDF8",
+    },
+    {
+      value: "12,000+",
+      label: isVi ? `NHÀ HÀNG ĐANG DÙNG ${BRAND}` : `RESTAURANTS ON ${BRAND}`,
+      color: "#6366F1",
+    },
+    {
+      value: "4.7/5",
+      label: isVi ? "ĐÁNH GIÁ TRÊN G2" : "RATED ON G2",
+      color: "#F59E0B",
+    },
+  ];
 
-  const relatedCards = isVi
-    ? [
-        {
-          label: "Khách hàng",
-          title: "Câu chuyện thành công",
-          body: `Các thương hiệu và nhà vận hành đang phát triển trên ${BRAND}.`,
-          href: "/customers",
-        },
-        {
-          label: "Liên hệ",
-          title: "Trao đổi với chúng tôi",
-          body: "Tư vấn giải pháp, hỗ trợ kỹ thuật và mọi thắc mắc khác.",
-          href: "/contact",
-        },
-        {
-          label: "Đối tác",
-          title: "Agency & đối tác phân phối",
-          body: "Xây dựng và cung cấp sản phẩm đặt hàng trên hạ tầng của chúng tôi.",
-          href: "/solutions/agencies-resellers",
-        },
-      ]
-    : [
-        {
-          label: "Customers",
-          title: "Success stories",
-          body: `The operators and brands that run on ${BRAND}.`,
-          href: "/customers",
-        },
-        {
-          label: "Contact",
-          title: "Talk to us",
-          body: "Sales, support and everything else.",
-          href: "/contact",
-        },
-        {
-          label: "Partners",
-          title: "Agencies and resellers",
-          body: "Build and sell ordering products on our infrastructure.",
-          href: "/solutions/agencies-resellers",
-        },
-      ];
+  const stories = [
+    {
+      brand: "Tong Fong Low",
+      stat: "$150,000",
+      desc: isVi ? "doanh số trực tuyến trong 3 tháng" : "in online sales in 3 months",
+      accent: "#38BDF8",
+      href: "/customers",
+    },
+    {
+      brand: "Alfred's Restaurant",
+      stat: "13,000",
+      desc: isVi ? "cuộc gọi được trả lời, tiết kiệm 157 giờ" : "calls answered, 157 hours saved",
+      accent: "#E24745",
+      href: "/customers",
+    },
+    {
+      brand: "Gioia Pizzeria",
+      stat: "$1M+",
+      desc: isVi ? "doanh số trực tuyến và tiếp tục tăng" : "in online sales and counting",
+      accent: "#6366F1",
+      href: "/customers",
+    },
+    {
+      brand: "Dos Salsas",
+      stat: "$440K",
+      desc: isVi ? "doanh số trực tuyến & 5.800+ lượt đặt bàn" : "in online sales & 5,800+ reservations",
+      accent: "#F59E0B",
+      href: "/customers",
+    },
+  ];
+
+  const reviewColumns = [
+    [
+      {
+        quote: isVi
+          ? `"Rất nhiều công ty từng cam kết giúp chúng tôi tăng trưởng. Tôi đã làm việc với không ít đơn vị trong nhiều năm qua, và ${BRAND} là lựa chọn tốt nhất!"`
+          : `"So many companies have claimed to be able to help you grow your business. I've worked with many over the past years, and ${BRAND} is by far the best!"`,
+        author: "John Sungkamee",
+        role: isVi ? "Chủ nhà hàng Emporium Thai" : "Owner of Emporium Thai",
+        initials: "JS",
+        accent: "#38BDF8",
+      },
+      {
+        quote: isVi
+          ? `"Từ sản phẩm, dịch vụ cho đến đội ngũ chăm sóc khách hàng đều đạt chất lượng hàng đầu."`
+          : `"The products, services, and customer service are top notch."`,
+        author: "Richard Robles",
+        role: isVi ? "Quản lý CNTT, The Grill on the Alley" : "IT Manager of The Grill on the Alley",
+        initials: "RR",
+        accent: "#E24745",
+      },
+    ],
+    [
+      {
+        quote: isVi
+          ? `"Khi bạn tập trung mở rộng kinh doanh, ${BRAND} giúp mọi thứ diễn ra nhanh hơn nhiều, dễ dàng hơn nhiều và có dữ liệu rõ ràng hơn hẳn."`
+          : `"When you're focused on trying to grow your business, ${BRAND} helps you do it a lot quicker, a lot easier, and with a lot more insight."`,
+        author: "Tunji Junard",
+        role: isVi ? "CMO & Đồng sáng lập Steam Boys" : "CMO & Co-founder of Steam Boys",
+        initials: "TJ",
+        accent: "#6366F1",
+      },
+      {
+        quote: isVi
+          ? `"Bất cứ khi nào chúng tôi cần hỗ trợ, ${BRAND} đều có mặt ngay lập tức. Dịch vụ khách hàng thực sự xuất sắc."`
+          : `"If we need help with anything, ${BRAND} is there instantly. Great customer service."`,
+        author: "Wil Novak",
+        role: isVi ? "Chủ sở hữu, Hail Mary's Food & Drink" : "Owner, Hail Mary's Food & Drink",
+        initials: "WN",
+        accent: "#F59E0B",
+      },
+    ],
+    [
+      {
+        quote: isVi
+          ? `"Đội ngũ này luôn dẫn đầu cuộc chơi. Tôi thực sự khuyên bạn nên đưa giải pháp của họ vào nhà hàng của mình."`
+          : `"These guys are on top of their game. I highly recommend adding their service to your restaurant."`,
+        author: "Dan Weinberger",
+        role: isVi ? "Chủ nhà hàng Weinberger's Deli" : "Owner of Weinberger's Deli",
+        initials: "DW",
+        accent: "#38BDF8",
+      },
+      {
+        quote: isVi
+          ? `"Dịch vụ khách hàng tuyệt vời, liên tục ra mắt tính năng mới giúp công việc của chúng tôi nhẹ nhàng hơn. Thiết kế website cũng rất ấn tượng."`
+          : `"Great customer service, frequently adding new features to make our job easier. Great website design, etc."`,
+        author: "Denette Braud",
+        role: isVi ? "Chủ quán, Braud's Funnel Cake Café" : "Owner, Braud's Funnel Cake Café",
+        initials: "DB",
+        accent: "#E24745",
+      },
+    ],
+  ];
+
+  const blogPosts = [
+    {
+      category: isVi ? "KINH NGHIỆM THỰC CHIẾN" : "BEST PRACTICES",
+      title: isVi
+        ? "Cách tăng doanh số mùa lễ hội 2026 cho nhà hàng: Quảng cáo, Đặt tiệc, Sự kiện đặt món & hơn thế nữa"
+        : "How to Increase Restaurant Holiday Sales in 2026: Ads, Catering, Ordering Events & More",
+      image: "/images/hero-bowl-main.jpg",
+      href: "/blog",
+    },
+    {
+      category: isVi ? "KINH NGHIỆM THỰC CHIẾN" : "BEST PRACTICES",
+      title: isVi
+        ? "Cách vận hành đặt trước mùa lễ tại nhà hàng: 5 bài học từ mùa doanh thu $187.000 của Max"
+        : "How to run holiday preorders at your restaurant: 5 lessons from Max's $187,000 season",
+      image: "/images/hero-prep.jpg",
+      href: "/blog",
+    },
+    {
+      category: isVi ? "MARKETING NHÀ HÀNG" : "RESTAURANT MARKETING",
+      title: isVi
+        ? "Cách nhà hàng xây dựng tệp khách hàng trung thành mà không gây phiền bởi tin rác"
+        : "How restaurants can grow a contact list without spamming guests",
+      image: "/images/ai-table-backdrop.jpg",
+      href: "/blog",
+    },
+  ];
+
+  async function handleDemoSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/demo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          company: company.trim(),
+          locations,
+          notes: [phone && `Phone: ${phone}`, notes].filter(Boolean).join(" | "),
+          source: "about_us_page",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(
+          isVi
+            ? "Vui lòng nhập đầy đủ họ tên, email hợp lệ và tên nhà hàng."
+            : "Please enter your name, a valid email, and restaurant name."
+        );
+      } else {
+        setRequestId(data.requestId);
+      }
+    } catch {
+      setError(
+        isVi
+          ? "Không thể gửi yêu cầu lúc này. Vui lòng thử lại."
+          : "Unable to submit right now. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function handleSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!subEmail.trim()) return;
+    setSubDone(true);
+  }
 
   return (
     <div className="bg-[var(--od-bg)] text-[var(--od-text)]">
-      {/* 1. DARK HERO */}
-      <section
-        className="relative overflow-hidden bg-[#111013] text-white"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-        }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -bottom-36 h-[560px] w-[680px]"
-          style={{
-            background: "none",
-          }}
-        />
+      {/* =====================================================================
+       * SECTION 1: HERO & BRAND STORY (Keep Dark Editorial Photo Background)
+       * ===================================================================== */}
+      <section className="relative overflow-hidden bg-[#111013] text-white">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/audience-operator.jpg"
+            alt={isVi ? `Về ${BRAND}` : `About ${BRAND}`}
+            fill
+            priority
+            className="object-cover object-center opacity-35"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#111013] via-[#111013]/88 to-[#111013]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111013] via-transparent to-[#111013]/40" />
+        </div>
 
-        <Container className="relative z-10 py-16 sm:py-24 lg:py-28">
-          <div className="max-w-2xl">
-            <h1 className="text-[42px] sm:text-[56px] lg:text-[64px] font-bold tracking-[-0.04em] leading-[1.03] text-white [text-wrap:balance]">
-              {isVi
-                ? "Hạ tầng đặt hàng cho trải nghiệm thương hiệu bạn đang vận hành."
-                : "Ordering infrastructure for the experience you run."}
+        <Container className="relative z-10 py-20 sm:py-28 lg:py-32">
+          <div className="max-w-[820px]">
+            <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#E24745]">
+              {isVi ? `VỀ ${BRAND}` : `ABOUT ${BRAND}`}
+            </p>
+
+            <h1 className="mt-4 text-[42px] sm:text-[60px] lg:text-[74px] font-bold tracking-[-0.03em] leading-[1.04] text-white">
+              <span className="block">
+                {isVi ? "Xây dựng cho nhà hàng." : "Built for restaurants."}
+              </span>
+              <span className="block">
+                {isVi ? "Ám ảnh với kết quả." : "Obsessed with results."}
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-[16.5px] sm:text-[18px] leading-[1.6] text-[#A9A8AF]">
-              {isVi
-                ? `${BRAND} kết nối trải nghiệm đặt hàng của khách với bộ công cụ vận hành đơn tại quán và nền tảng mở rộng cho đội kỹ thuật — giúp hợp nhất gian hàng, vận hành và tích hợp mà không bị phân mảnh thành các hệ thống rời rạc.`
-                : `${BRAND} connects the customer-facing ordering experience with the tools used to operate orders and the interfaces used to extend the platform. Teams can bring together storefronts, operator workflows, and integrations without treating each one as a separate system.`}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/demo"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#D91842] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#B8123A]"
-              >
-                {isVi ? "Xem demo trực tiếp" : "See a live demo"}
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#2A2A2E] bg-[#1B1A1F] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:border-[#6E6D75] hover:bg-[#1B1A1F]"
-              >
-                {isVi ? `Trao đổi với ${BRAND}` : `Talk to ${BRAND}`}
-              </Link>
+            <div className="mt-7 max-w-[700px] space-y-5 text-[16.5px] sm:text-[17.5px] leading-[1.68] text-white/75">
+              <p>
+                {isVi
+                  ? "Chúng tôi thấu hiểu nhà hàng vì chúng tôi thực sự yêu ngành ẩm thực — đó là nơi ta tận hưởng một buổi tối thảnh thơi hay một dịp hẹn hò đáng nhớ; nơi ta nâng ly chúc mừng những cột mốc ý nghĩa; nơi ta gắn kết lại bên những món ăn tuyệt hảo. Chúng tôi tin vào giá trị bền vững của những quán ăn địa phương được yêu mến."
+                  : "We know restaurants because we love restaurants — they are the places where we spend a night off or a night out; where we toast to celebrations; where we reconnect over mouthwatering meals. We believe in the importance of our local favorites."}
+              </p>
+              <p>
+                {isVi
+                  ? `Chúng tôi khởi đầu với trải nghiệm thực đơn tương tác nhằm phát huy tối đa công cụ marketing mạnh mẽ nhất của mọi nhà hàng: chính thực đơn của quán. Từ đó đến nay, ${BRAND} luôn đồng hành sát cánh cùng các nhà hàng để tạo ra công nghệ dễ dùng giúp thu hút thực khách, gia tăng giao dịch và xây dựng lòng trung thành dài lâu.`
+                  : `We started with our interactive menu experience that unleashes the power of a restaurant's greatest marketing tool: the menu. Since then, ${BRAND} has continued to partner eye-level with restaurants to create easy-to-use technology that attracts guests, drives more transactions, and builds long-term loyalty.`}
+              </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#A9A8AF]">
-              <span>{isVi ? "Xây dựng" : "Build"}</span>
-              <span>{isVi ? "Vận hành" : "Operate"}</span>
-              <span>{isVi ? "Kết nối & mở rộng" : "Connect and extend"}</span>
+            <div className="mt-9">
+              <a
+                href="#demo-form"
+                className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#D91842] px-8 text-[15.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#B8123A]"
+              >
+                {isVi ? "Cùng nhau bứt phá" : "Let's tackle it together"}
+              </a>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 2. #build — FOUR LAYERS, ONE SYSTEM */}
-      <section id="build" className="scroll-mt-24 py-16 lg:py-20">
-        <Container>
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--od-action-content)]">
-              {isVi ? "Những gì chúng tôi xây dựng" : "What we build"}
-            </p>
-            <h2 className="mt-2.5 text-[32px] sm:text-[42px] font-bold tracking-[-0.035em] leading-[1.08] text-[var(--od-text)]">
-              {isVi ? "Bốn lớp kiến trúc, một hệ thống duy nhất." : "Four layers, one system."}
-            </h2>
-            <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--od-text-muted)]">
-              {isVi
-                ? `${BRAND} được tổ chức đúng theo cách một hệ thống đặt hàng thực tế vận hành: tạo trải nghiệm đặt món, điều phối trọn vẹn từng đơn hàng phía sau, kết nối hệ thống sẵn có và mở rộng linh hoạt khi doanh nghiệp phát triển.`
-                : `${BRAND} is organized the way an ordering operation actually runs: create the experience, operate every order behind it, connect the systems you already use, and extend the platform when your business needs something of its own.`}
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {layers.map((layer) => (
-              <Link
-                key={layer.num}
-                href={layer.href}
-                className="group flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6 transition-colors hover:border-[var(--od-border-strong)] hover:bg-[var(--od-surface-subtle)]"
-              >
-                <div>
-                  <span className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">
-                    {layer.num}
-                  </span>
-                  <h3 className="mt-2 text-[19px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)] transition-colors">
-                    {layer.title}
-                  </h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">{layer.body}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                  {isVi ? "Khám phá" : "Explore"} <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 3. #principles — HOW WE WORK */}
-      <section id="principles" className="scroll-mt-24 border-t border-[var(--od-border)] py-16 lg:py-20">
-        <Container>
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--od-action-content)]">
-              {isVi ? "Cách chúng tôi làm việc" : "How we work"}
-            </p>
-            <h2 className="mt-2.5 text-[32px] sm:text-[42px] font-bold tracking-[-0.035em] leading-[1.08] text-[var(--od-text)]">
-              {isVi
-                ? "Sự khác biệt của một nền tảng đặt hàng kết nối đồng bộ."
-                : "What a connected ordering foundation changes."}
-            </h2>
-            <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--od-text-muted)]">
-              {isVi
-                ? "Toàn bộ nền tảng xoay quanh ba trụ cột cốt lõi: mang lại trải nghiệm mượt mà, vận hành trọn vẹn đơn hàng và kết nối liền mạch các hệ thống xung quanh."
-                : "The platform is organized around the work of offering an experience, operating an order, and connecting the systems around it."}
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6"
-              >
-                <h3 className="text-[18px] font-bold leading-snug text-[var(--od-text)]">{item.title}</h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">{item.body}</p>
+      {/* =====================================================================
+       * SECTION 2: STATS / NUMBERS STRIP (Matches /pricing --od-bg)
+       * ===================================================================== */}
+      <section className="bg-[var(--od-bg)] border-y border-[var(--od-border-soft)]">
+        <Container className="py-10 sm:py-12">
+          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+            {stats.map((item) => (
+              <div key={item.label} className="text-left lg:text-center">
+                <p
+                  className="tnum text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.15]"
+                  style={{ color: item.color }}
+                >
+                  {item.value}
+                </p>
+                <p className="mt-2 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--od-text-muted)]">
+                  {item.label}
+                </p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 4. #scale — DARK CONTROL BAND */}
-      <section id="scale" className="scroll-mt-24 py-10">
+      {/* =====================================================================
+       * SECTION 3: CLIENT HIGHLIGHTS / CASE STUDIES (--od-bg + --od-surface cards)
+       * ===================================================================== */}
+      <section className="bg-[var(--od-bg)] py-20 sm:py-24 lg:py-28">
         <Container>
-          <div className="relative overflow-hidden rounded-[20px] bg-[#111013] p-7 sm:p-12 lg:p-14 text-white grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 top-1/2 h-[540px] w-[540px] -translate-y-1/2"
-              style={{
-                background: "none",
-              }}
-            />
-
-            <div className="relative z-10 lg:col-span-5">
-              <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#F9D0D8]">
-                {isVi ? "Mảnh ghép ăn khớp" : "How it fits together"}
+          {/* Split Header Row */}
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-[640px]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--od-text-muted)]">
+                {isVi ? "KHÁCH HÀNG TIÊU BIỂU" : "CLIENT HIGHLIGHTS"}
               </p>
-              <h2 className="mt-3 text-[30px] sm:text-[40px] font-bold tracking-[-0.035em] leading-[1.08] text-white">
+              <h2 className="mt-3 text-[32px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.025em] leading-[1.12] text-[var(--od-text)]">
                 {isVi
-                  ? "Một guồng máy đặt hàng, bốn trụ cột gắn kết."
-                  : "One ordering operation, four connected concerns."}
+                  ? "Khám phá cách chúng tôi đồng hành cùng nhiều mô hình nhà hàng."
+                  : "Learn how we help different types of restaurants."}
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.6] text-[#A9A8AF]">
-                {isVi
-                  ? "Trải nghiệm đặt món chỉ thực sự hiệu quả khi kết nối trực tiếp với con người, hệ thống và mọi bước xử lý phía sau sau khi khách bấm đặt."
-                  : "A customer-facing experience is only useful when it connects to the people, systems, and changes needed to run the order after it is placed."}
-              </p>
             </div>
 
-            <div className="relative z-10 lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {scaleTiles.map((tile) => (
-                <div
-                  key={tile.title}
-                  className="rounded-[10px] border border-[#2A2A2E] bg-[#1B1A1F] p-6"
-                >
-                  <h3 className="text-[16px] font-bold text-white">{tile.title}</h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.6] text-[#A9A8AF]">{tile.body}</p>
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/customers"
+              className="hidden md:inline-flex h-[48px] shrink-0 items-center justify-center rounded-full border border-[var(--od-border)] px-7 text-[14.5px] font-semibold text-[var(--od-text)] transition-colors duration-150 hover:border-[var(--od-text)] hover:bg-[var(--od-text)] hover:text-[var(--od-bg)]"
+            >
+              {isVi ? "Xem thêm câu chuyện khách hàng" : "Read more case studies"}
+            </Link>
           </div>
-        </Container>
-      </section>
 
-      {/* 5. #related — MORE ABOUT THE COMPANY */}
-      <section id="related" className="scroll-mt-24 py-14 sm:py-16">
-        <Container>
-          <h2 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--od-text)]">
-            {isVi ? "Tìm hiểu thêm về công ty." : "More about the company."}
-          </h2>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {relatedCards.map((card) => (
+          {/* 4-Column Elevated Accent Cards */}
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {stories.map((story) => (
               <Link
-                key={card.title}
-                href={card.href}
-                className="group flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6 transition-colors hover:border-[var(--od-border-strong)] hover:bg-[var(--od-surface-subtle)]"
+                key={story.brand}
+                href={story.href}
+                className="group flex min-h-[280px] flex-col justify-between rounded-[20px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-7 transition-all duration-200 hover:border-[var(--od-border)]"
               >
-                <div>
-                  <span className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--od-action-content)]">
-                    {card.label}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[19px] font-extrabold tracking-tight text-[var(--od-text)]">
+                    {story.brand}
                   </span>
-                  <h3 className="mt-2 text-[18px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)] transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">{card.body}</p>
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: story.accent }}
+                    aria-hidden="true"
+                  />
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                  {isVi ? "Khám phá" : "Explore"} <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+
+                <div className="mt-10">
+                  <p
+                    className="tnum text-[34px] font-bold tracking-[-0.02em] leading-[1.1]"
+                    style={{ color: story.accent }}
+                  >
+                    {story.stat}
+                  </p>
+                  <p className="mt-2 text-[15px] leading-[1.45] text-[var(--od-text-secondary)]">
+                    {story.desc}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--od-text)] group-hover:text-[var(--od-action-content)] transition-colors">
+                    <span>{isVi ? "Đọc toàn bộ câu chuyện" : "Read full case study"}</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
+
+          {/* Mobile CTA Copy */}
+          <div className="mt-8 md:hidden">
+            <Link
+              href="/customers"
+              className="inline-flex h-[48px] w-full items-center justify-center rounded-full border border-[var(--od-border)] px-7 text-[14.5px] font-semibold text-[var(--od-text)] transition-colors duration-150 hover:border-[var(--od-text)] hover:bg-[var(--od-text)] hover:text-[var(--od-bg)]"
+            >
+              {isVi ? "Xem thêm câu chuyện khách hàng" : "Read more case studies"}
+            </Link>
+          </div>
         </Container>
       </section>
 
-      {/* 6. CLOSING DARK CTA BAND */}
-      <section className="py-16 lg:py-20">
+      {/* =====================================================================
+       * SECTION 4: CUSTOMER REVIEWS (3-Col Staggered Masonry on --od-bg)
+       * ===================================================================== */}
+      <section className="bg-[var(--od-bg)] border-t border-[var(--od-border-soft)] py-20 sm:py-24 lg:py-28">
         <Container>
-          <div className="relative overflow-hidden rounded-[10px] bg-[#111013] px-7 py-14 sm:px-14 sm:py-[72px] flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 top-1/2 h-[634px] w-[696px] -translate-y-1/2"
-              style={{
-                background: "none",
-              }}
-            />
+          <div className="mx-auto max-w-[700px] text-center">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--od-text-muted)]">
+              {isVi ? "ĐÁNH GIÁ TỪ KHÁCH HÀNG" : "REVIEWS"}
+            </p>
+            <h2 className="mt-3 text-[32px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.025em] leading-[1.12] text-[var(--od-text)]">
+              {isVi
+                ? "Gia nhập hàng nghìn nhà hàng hài lòng — lựa chọn hàng đầu."
+                : "Join thousands of happy restaurants — the top choice."}
+            </h2>
+          </div>
 
-            <div className="relative z-10 max-w-xl">
-              <h2 className="text-[32px] sm:text-[44px] font-bold tracking-[-0.035em] leading-[1.06] text-white">
-                {isVi ? "Trải nghiệm thực tế hạ tầng đang vận hành." : "See the infrastructure running."}
-              </h2>
-              <p className="mt-4 text-[16px] leading-[1.6] text-[#A9A8AF]">
-                {isVi
-                  ? "Cùng xem trực tiếp gian hàng, công cụ nhận đơn cửa hàng và hệ thống API với chuyên gia am hiểu mô hình của bạn, hoặc đặt bất kỳ câu hỏi nào trước."
-                  : "Walk through the storefront, the merchant tools and the API with someone who knows your operation, or ask us anything first."}
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {reviewColumns.map((col, colIdx) => (
+              <div
+                key={colIdx}
+                className={colIdx === 1 ? "space-y-6 lg:pt-20" : "space-y-6"}
+              >
+                {col.map((review) => (
+                  <div
+                    key={review.author}
+                    className="flex min-h-[224px] flex-col justify-between rounded-[20px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-7"
+                  >
+                    <p className="text-[16px] leading-[1.6] text-[var(--od-text)]">{review.quote}</p>
+
+                    <div className="mt-6 flex items-center gap-3.5 pt-4 border-t border-[var(--od-border-soft)]">
+                      <div
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-[#111013]"
+                        style={{ backgroundColor: review.accent }}
+                      >
+                        {review.initials}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-[14.5px] font-semibold text-[var(--od-text)]">
+                          {review.author}
+                        </p>
+                        <p className="truncate text-[13px] text-[var(--od-text-muted)]">
+                          {review.role}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              href="/customers"
+              className="inline-flex h-[48px] items-center justify-center rounded-full border border-[var(--od-border)] px-7 text-[14.5px] font-semibold text-[var(--od-text)] transition-colors duration-150 hover:border-[var(--od-text)] hover:bg-[var(--od-text)] hover:text-[var(--od-bg)]"
+            >
+              {isVi ? "Xem thêm đánh giá" : "Read more reviews"}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* =====================================================================
+       * SECTION 5: PRESS / MEDIA RECOGNITION MARQUEE (--od-bg)
+       * ===================================================================== */}
+      <section className="bg-[var(--od-bg)] py-14 sm:py-16 border-y border-[var(--od-border-soft)]">
+        <Container className="text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--od-text-muted)]">
+            {isVi ? "ĐƯỢC ĐƯA TIN TRÊN…" : "AS SEEN IN…"}
+          </p>
+        </Container>
+
+        <div className="mt-8 overflow-hidden opero-marquee-mask">
+          <div className="opero-marquee-track items-center gap-12 sm:gap-16 px-8">
+            {[...PRESS_LOGOS, ...PRESS_LOGOS].map((media, idx) => (
+              <span
+                key={`${media}-${idx}`}
+                className="shrink-0 whitespace-nowrap text-[18px] sm:text-[21px] font-bold tracking-tight text-[var(--od-text-secondary)] select-none"
+              >
+                {media}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * SECTION 6: FROM THE BLOG + NEWSLETTER SUBSCRIBE (--od-bg)
+       * ===================================================================== */}
+      <section className="bg-[var(--od-bg)] py-20 sm:py-24 lg:py-28">
+        <Container>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column: 3 Stacked Horizontal Blog Rows */}
+            <div className="lg:col-span-7">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--od-text-muted)]">
+                {isVi ? "TỪ BLOG" : "FROM THE BLOG"}
               </p>
+
+              <div className="mt-6 divide-y divide-[var(--od-border-soft)]">
+                {blogPosts.map((post) => (
+                  <Link
+                    key={post.title}
+                    href={post.href}
+                    className="group flex items-start gap-5 py-6 first:pt-2"
+                  >
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[14px] bg-[var(--od-surface)]">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        sizes="96px"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--od-action-content)]">
+                        {post.category}
+                      </p>
+                      <h3 className="mt-1.5 text-[18px] sm:text-[19px] font-semibold leading-[1.35] text-[var(--od-text)] transition-colors group-hover:text-[var(--od-action-content)]">
+                        {post.title}
+                      </h3>
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--od-text-muted)] group-hover:text-[var(--od-text)]">
+                        <span>{isVi ? "Đọc toàn bộ bài viết" : "Read the full blog"}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center gap-3">
-              <Link
-                href="/contact?meeting=demo#book"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#D91842] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#B8123A]"
-              >
-                {isVi ? "Đặt lịch demo" : "Book a demo"}
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#2A2A2E] bg-[#1B1A1F] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:border-[#6E6D75] hover:bg-[#1B1A1F]"
-              >
-                {isVi ? `Trao đổi với ${BRAND}` : `Talk to ${BRAND}`}
-              </Link>
+            {/* Right Column: Elevated Subscribe Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[24px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-8 sm:p-10">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-red-50)] text-[var(--od-action-content)]">
+                  <Mail className="h-6 w-6" />
+                </span>
+
+                <h2 className="mt-6 text-[28px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.18] text-[var(--od-text)]">
+                  {isVi
+                    ? "Đăng ký nhận bài viết mới từ blog."
+                    : "Subscribe to receive blog updates."}
+                </h2>
+
+                <p className="mt-3 text-[15.5px] leading-[1.6] text-[var(--od-text-muted)]">
+                  {isVi
+                    ? "Lời khuyên thực tế, kinh nghiệm vận hành hay xu hướng ngành F&B — chúng tôi tổng hợp đầy đủ cho bạn."
+                    : "Advice, best practices, or industry knowledge — we've got you covered."}
+                </p>
+
+                {subDone ? (
+                  <div className="mt-6 flex items-center gap-2.5 rounded-[12px] bg-[var(--success-bg)] px-4 py-3.5 text-[14px] font-medium text-[var(--success)]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>
+                      {isVi
+                        ? "Đã đăng ký thành công! Hẹn gặp bạn ở bản tin tới."
+                        : "Subscribed! Look out for our next update in your inbox."}
+                    </span>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubscribe} className="mt-6 space-y-3">
+                    <input
+                      type="email"
+                      required
+                      value={subEmail}
+                      onChange={(e) => setSubEmail(e.target.value)}
+                      placeholder={isVi ? "Nhập email công việc của bạn" : "Enter your work email"}
+                      className="h-[46px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-4 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="inline-flex h-[48px] w-full items-center justify-center rounded-full bg-[#D91842] px-6 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[#B8123A] cursor-pointer"
+                    >
+                      {isVi ? "Đăng ký nhận cập nhật" : "Subscribe for updates"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* =====================================================================
+       * SECTION 7: FINAL DEMO CTA & EMBEDDED FORM (--od-bg + --od-surface card)
+       * ===================================================================== */}
+      <section
+        id="demo-form"
+        className="scroll-mt-24 bg-[var(--od-bg)] border-t border-[var(--od-border-soft)] py-20 sm:py-24 lg:py-28"
+      >
+        <Container>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column (~45%) */}
+            <div className="lg:col-span-5 lg:pt-4">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--od-action-content)]">
+                {isVi ? "DEMO 20 PHÚT. KHÔNG RÀNG BUỘC." : "20-MINUTE DEMO. NO PRESSURE."}
+              </p>
+              <h2 className="mt-4 text-[44px] sm:text-[58px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.04] text-[var(--od-text)]">
+                {isVi ? "Tăng trưởng bắt đầu từ đây." : "Your growth starts here."}
+              </h2>
+            </div>
+
+            {/* Right Column (~55%): Elevated Form Card */}
+            <div className="lg:col-span-7">
+              <div className="overflow-hidden rounded-[20px] border border-[var(--od-border-soft)] bg-[var(--od-surface)]">
+                {/* Form Header Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--od-border-soft)] bg-[var(--od-surface-subtle)] px-6 py-4 sm:px-8">
+                  <h3 className="text-[17px] font-semibold text-[var(--od-text)]">
+                    {isVi ? "Đặt lịch demo ngay" : "Schedule your demo"}
+                  </h3>
+                  <span className="rounded-full border border-[var(--od-border)] bg-[var(--od-surface)] px-3 py-1 text-[12px] font-medium text-[var(--od-text-secondary)]">
+                    {isVi ? "Phản hồi TB < 1 ngày làm việc" : "Avg. response < 1 business day"}
+                  </span>
+                </div>
+
+                {/* Form Body */}
+                <div className="p-6 sm:p-8">
+                  {requestId ? (
+                    <div className="rounded-[14px] bg-[var(--success-bg)] p-6">
+                      <div className="flex items-center gap-2.5 text-[var(--success)]">
+                        <CheckCircle2 className="h-5 w-5" />
+                        <p className="text-[17px] font-semibold">
+                          {isVi ? "Đã nhận yêu cầu đặt lịch demo!" : "Demo request received!"}
+                        </p>
+                      </div>
+                      <p className="mt-2 text-[14.5px] text-[var(--od-text-secondary)]">
+                        {isVi
+                          ? `Mã yêu cầu: ${requestId}. Chuyên gia của ${BRAND} sẽ liên hệ với bạn trong vòng 1 ngày làm việc.`
+                          : `Reference ID: ${requestId}. A ${BRAND} specialist will reach out within 1 business day.`}
+                      </p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleDemoSubmit} className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                            {isVi ? "Họ và tên *" : "Full Name *"}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder={isVi ? "Nguyễn Minh Anh" : "Alex Morgan"}
+                            className="h-[44px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                            {isVi ? "Email công việc *" : "Work Email *"}
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="minhanh@nhahang.vn"
+                            className="h-[44px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                            {isVi ? "Tên nhà hàng / Chuỗi *" : "Restaurant Name *"}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            placeholder={isVi ? "Bếp Việt Bistro" : "Emporium Kitchen"}
+                            className="h-[44px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                            {isVi ? "Số điện thoại" : "Phone Number"}
+                          </label>
+                          <input
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="0975 244 131"
+                            className="h-[44px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                          {isVi ? "Số lượng chi nhánh" : "Number of Locations"}
+                        </label>
+                        <select
+                          value={locations}
+                          onChange={(e) => setLocations(e.target.value)}
+                          className="h-[44px] w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] focus:border-[var(--od-text)] focus:outline-none"
+                        >
+                          <option value="1-9">{isVi ? "1 – 9 chi nhánh" : "1 – 9 locations"}</option>
+                          <option value="10-50">{isVi ? "10 – 50 chi nhánh" : "10 – 50 locations"}</option>
+                          <option value="51+">{isVi ? "Trên 50 chi nhánh" : "51+ locations"}</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="mb-1.5 block text-[13px] font-medium text-[var(--od-text-secondary)]">
+                          {isVi ? "Nhu cầu quan tâm" : "What are you looking to solve?"}
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder={
+                            isVi
+                              ? "Đặt món trực tuyến, thực đơn tương tác, loyalty, đặt bàn..."
+                              : "Online ordering, interactive menus, loyalty, reservations..."
+                          }
+                          className="w-full rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-3.5 text-[14.5px] text-[var(--od-text)] placeholder:text-[var(--od-text-muted)] focus:border-[var(--od-text)] focus:outline-none"
+                        />
+                      </div>
+
+                      {error && <p className="text-[13.5px] font-medium text-[var(--danger)]">{error}</p>}
+
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#D91842] px-7 text-[15.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#B8123A] disabled:opacity-60 cursor-pointer"
+                      >
+                        {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                        <span>{isVi ? "Đặt lịch demo miễn phí" : "Schedule your demo"}</span>
+                      </button>
+                    </form>
+                  )}
+
+                  <div className="mt-5 text-center">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--od-text-muted)] hover:text-[var(--od-text)] transition-colors"
+                    >
+                      <span>
+                        {isVi ? "Mở biểu mẫu ở trang riêng" : "Open the form in a new tab"}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </Container>

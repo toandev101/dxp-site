@@ -9,7 +9,7 @@ export const RESTAURANTS_SPEC_VI: SolutionPageSpec = {
   metaDescription:
     "Triển khai kênh đặt hàng trực tuyến mang thương hiệu riêng cho nhà hàng: website, app, Zalo Mini App, thực đơn dễ vận hành và giao hàng linh hoạt.",
   hero: {
-    breadcrumbLabel: "Nhà hàng",
+    breadcrumbLabel: "Cửa hàng đơn lẻ",
     title: "Triển khai và vận hành đặt hàng trực tuyến cho nhà hàng của bạn.",
     lede: "Dành cho nhà hàng độc lập và chuỗi nhỏ: mang đến website, app hoặc Zalo Mini App mang thương hiệu riêng, giữ thực đơn đồng bộ sát với luồng nhận đơn, quản lý ca làm việc và bàn giao giao hàng trên một nền tảng thống nhất.",
     primaryCta: { label: "Đặt lịch demo", modalTopic: "Nhà hàng · Tư vấn & demo" },
@@ -467,7 +467,7 @@ export const ENTERPRISE_SPEC_VI: SolutionPageSpec = {
   metaDescription:
     "Hoạch định kiến trúc đặt hàng cho hệ thống chuỗi quy mô lớn: phạm vi mạng lưới, đa kênh, phân quyền vận hành, tích hợp chuyên sâu và lộ trình triển khai.",
   hero: {
-    breadcrumbLabel: "Doanh nghiệp lớn",
+    breadcrumbLabel: "Chuỗi cửa hàng",
     eyebrow: "Lộ trình hoạch định",
     title: "Thiết kế mô hình đặt hàng cho mạng lưới nhà hàng quy mô lớn.",
     lede: `Hệ thống quy mô lớn cần nhiều hơn một danh sách tính năng. Doanh nghiệp cần góc nhìn rõ ràng về mạng lưới chi nhánh, đa kênh, phân quyền, tích hợp hệ thống và bàn giao vận hành giữa các bộ phận. Hãy lấy mô hình đó làm nền tảng làm việc cùng ${BRAND}.`,

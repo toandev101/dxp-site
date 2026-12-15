@@ -37,8 +37,8 @@ export function BrandLogo({ forceDark = false, size = "md" }: { forceDark?: bool
 export type MegaMenuConfig = {
   variant?: "mega" | "dropdown";
   columns: {
-    eyebrow: string;
-    summary: string;
+    eyebrow?: string;
+    summary?: string;
     links: { label: string; href: string; badge?: string }[];
   }[];
   promo?: {
@@ -58,132 +58,126 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
     platform: {
       columns: [
         {
-          eyebrow: isVi ? "01 · Xây dựng" : "01 · Build",
-          summary: isVi ? "Tạo trải nghiệm đặt hàng cho khách." : "Create the customer experience.",
+          eyebrow: isVi ? "Tăng đơn hàng" : "Increase Orders",
+          summary: isVi ? "Mở rộng kênh đặt hàng cho khách." : "Capture more direct orders.",
           links: [
-            // { label: "Marketplace website", href: "/platform/ordering-web" },
-            // { label: "Marketplace app", href: "/platform/ordering-apps" },
-            { label: isVi ? "Website đặt hàng nhà hàng" : "Restaurant website", href: "/platform/restaurant-website" },
             {
-              label: isVi ? "Zalo Mini App nhà hàng" : "Restaurant zalo mini app",
-              href: "/platform/restaurant-zalo-mini-app",
+              label: isVi ? "+6 Kênh đặt hàng" : "Online Ordering",
+              href: "/platform/ordering",
             },
-            { label: isVi ? "App di động nhà hàng" : "Restaurant mobile app", href: "/platform/restaurant-app" },
-            { label: isVi ? "Kiosk tự phục vụ" : "Ordering Kiosk", href: "/platform/ordering-kiosk" },
             {
-              label: isVi ? "Tổng đài đặt hàng (Call Center)" : "Ordering Call Center",
-              href: "/platform/ordering-call-center",
+              label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
+              href: "/platform/catering",
             },
-            // { label: "Marketplaces", href: "/solutions/marketplaces" },
-            { label: isVi ? "Đặt hàng đa chi nhánh" : "Multi-store ordering", href: "/platform/multi-store-ordering" },
             {
-              label: "AI Ordering Agents",
-              href: "/platform/ai-ordering-agents",
-              badge: isVi ? "Mới" : "New",
+              label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
+              href: "/platform/seo-aeo-geo",
             },
           ],
         },
         {
-          eyebrow: isVi ? "02 · Vận hành" : "02 · Operate",
+          eyebrow: isVi ? "Tối ưu vận hành" : "Streamline Operations",
           summary: isVi ? "Mọi quy trình phía sau từng đơn hàng." : "Everything behind every order.",
           links: [
-            { label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant", href: "/platform/ordering-merchant" },
-            { label: isVi ? "Bảng điều khiển (Dashboard)" : "Dashboard", href: "/platform/dashboard" },
             {
-              label: isVi ? "Quản lý đơn hàng" : "Order management",
-              href: "/platform/ordering-merchant#order-management",
+              label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant",
+              href: "/platform/ordering-merchant",
             },
             {
               label: isVi ? "Vận hành đa chi nhánh" : "Multi-location ops",
               href: "/platform/multi-location-operations",
             },
-            { label: isVi ? "Quản lý giao hàng" : "Ordering Delivery", href: "/platform/ordering-delivery" },
-            { label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch", href: "/platform/driver-app" },
+            {
+              label: isVi ? "Quản lý giao hàng" : "Delivery Management",
+              href: "/platform/ordering-delivery",
+            },
+            {
+              label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
+              href: "/platform/driver-app",
+            },
             {
               label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
               href: "/platform/third-party-delivery",
             },
-          ],
-        },
-        {
-          eyebrow: isVi ? "03 · Kết nối" : "03 · Connect",
-          summary: isVi ? "Tích hợp liền mạch hệ thống sẵn có." : "Fit into your stack.",
-          links: [
-            { label: isVi ? "Cổng thanh toán" : "Payment gateways", href: "/integrations/payments" },
-            { label: isVi ? "Tích hợp POS" : "POS integrations", href: "/integrations/pos" },
-            { label: isVi ? "Mạng lưới giao hàng" : "Delivery networks", href: "/integrations/delivery" },
-            { label: "Loyalty & CRM", href: "/integrations/loyalty" },
-            { label: isVi ? "Phân tích & báo cáo" : "Analytics & reports", href: "/integrations/analytics" },
-            { label: isVi ? "Tự động hóa & mở rộng" : "Automation & more", href: "/integrations/automation" },
-            { label: isVi ? "Đăng nhập & bảo mật" : "Login & security", href: "/integrations/login-security" },
-            { label: isVi ? "Tất cả tích hợp" : "All integrations", href: "/integrations" },
-          ],
-        },
-        {
-          eyebrow: isVi ? "04 · Mở rộng" : "04 · Extend",
-          summary: isVi ? "Phát triển mở rộng trên nền tảng." : "Build on top of the platform.",
-          links: [
-            { label: "API & MCP", href: "/developers" },
-            { label: "SDKs & webhooks", href: "/developers#sdks" },
-            // { label: "White label", href: "/developers/white-label" },
-            // { label: "Reseller platform", href: "/solutions/agencies-resellers" },
-            // { label: "Source code license", href: "/developers/source-code-license" },
-            // { label: "Bring your own cloud", href: "/developers/bring-your-own-cloud" },
-          ],
-        },
-      ],
-      promo: {
-        eyebrow: isVi ? "Mới trên nền tảng" : "New in platform",
-        title: "AI Ordering Agents",
-        description: isVi
-          ? "Cho phép khách đặt món qua hội thoại trực tiếp trên hạ tầng của bạn."
-          : "Let customers order through conversation, on your infrastructure.",
-        cta: isVi ? "Khám phá AI đặt món" : "Explore AI ordering",
-        href: "/platform/ai-ordering-agents",
-        chat: isVi
-          ? {
-              q: "Cho mình 2 pizza pepperoni giao tới 14 Nguyễn Huệ lúc 19h",
-              a: "Đã nhận đơn. 420.000đ, giao lúc 19:00. Thanh toán qua thẻ đuôi 4412 nhé?",
-            }
-          : {
-              q: "Two pepperoni pizzas to 14 Elm St at 7",
-              a: "Done. $36.90, delivery 7:00 pm. Pay with card ending 4412?",
+            {
+              label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
+              href: "/integrations/analytics",
             },
-      },
-      bottomStrip: [
-        {
-          title: isVi ? "Tổng quan nền tảng" : "Platform overview",
-          desc: isVi ? "Một nền tảng cho toàn bộ quy trình đặt hàng." : "One platform. Every part of ordering.",
-          href: "/platform",
+          ],
         },
         {
-          title: isVi ? "Trải nghiệm demo" : "Live demos",
-          desc: isVi ? "Dùng thử trực tiếp Web, App, Merchant và Driver." : "Web, apps, merchant, and driver, live.",
-          href: "/demo",
+          eyebrow: isVi ? "Nâng tầm trải nghiệm" : "Guest Experiences",
+          summary: isVi ? "Giữ chân và thấu hiểu thực khách." : "Retain and delight every guest.",
+          links: [
+            {
+              label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty",
+              href: "/integrations/loyalty",
+            },
+            {
+              label: "CDP Marketing Automation",
+              href: "/platform/cdp-marketing-automation",
+            },
+            {
+              label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
+              href: "/platform/reputation-management",
+            },
+            {
+              label: isVi ? "Thanh toán & VietQR" : "Payments & VietQR",
+              href: "/integrations/payments",
+            },
+          ],
         },
         {
-          title: isVi ? "Tất cả tính năng" : "All features",
-          desc: isVi ? "Danh sách đầy đủ theo từng sản phẩm." : "The complete list, by product.",
-          href: "/products",
-        },
-        {
-          title: isVi ? "Có gì mới" : "What's new",
-          desc: isVi ? "Cập nhật tính năng mới mỗi 2 tuần." : "Releases every two weeks.",
-          href: "/changelog",
+          eyebrow: "OPERO AI",
+          summary: isVi ? "Bộ 4 trợ lý AI cho vận hành & tăng trưởng." : "AI agents for ops & growth.",
+          links: [
+            {
+              label: isVi ? "AI vận hành (OPERO Copilot)" : "OPERO Copilot (AI Ops)",
+              href: "/platform/ai-copilot",
+              badge: isVi ? "Mới" : "New",
+            },
+            {
+              label: isVi ? "AI đặt món" : "AI Ordering Agents",
+              href: "/platform/ai-ordering-agents",
+            },
+            {
+              label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
+              href: "/platform/ai-reservation",
+            },
+            {
+              label: "AI Marketing",
+              href: "/platform/ai-marketing",
+            },
+          ],
         },
       ],
+      // promo: {
+      //   eyebrow: isVi ? "Mới trên nền tảng" : "New in platform",
+      //   title: "AI Ordering Agents",
+      //   description: isVi
+      //     ? "Cho phép khách đặt món qua hội thoại trực tiếp trên hạ tầng của bạn."
+      //     : "Let customers order through conversation, on your infrastructure.",
+      //   cta: isVi ? "Khám phá AI đặt món" : "Explore AI ordering",
+      //   href: "/platform/ai-ordering-agents",
+      //   chat: isVi
+      //     ? {
+      //         q: "Cho mình 2 pizza pepperoni giao tới 14 Nguyễn Huệ lúc 19h",
+      //         a: "Đã nhận đơn. 420.000đ, giao lúc 19:00. Thanh toán qua thẻ đuôi 4412 nhé?",
+      //       }
+      //     : {
+      //         q: "Two pepperoni pizzas to 14 Elm St at 7",
+      //         a: "Done. $36.90, delivery 7:00 pm. Pay with card ending 4412?",
+      //       },
+      // },
     },
     solutions: {
       variant: "dropdown",
       columns: [
         {
-          eyebrow: isVi ? "Cho doanh nghiệp" : "For businesses",
-          summary: isVi ? "Vận hành toàn diện hệ thống đặt hàng." : "Run your ordering operations.",
           links: [
-            { label: isVi ? "Tất cả giải pháp" : "All solutions", href: "/solutions" },
-            { label: isVi ? "Cho Nhà hàng" : "For Restaurants", href: "/solutions/restaurants" },
+            { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
+            { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
             { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
-            { label: isVi ? "Cho Doanh nghiệp lớn" : "For Enterprise", href: "/solutions/enterprise" },
           ],
         },
       ],
@@ -231,14 +225,15 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 56);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const navDropdowns: { key: MegaKey; labelEn: string; labelVi: string }[] = [
-    { key: "platform", labelEn: "Platform", labelVi: "Nền tảng" },
-    { key: "solutions", labelEn: "Solutions", labelVi: "Giải pháp" },
+    { key: "platform", labelEn: "Products", labelVi: "Sản phẩm" },
+    { key: "solutions", labelEn: "Restaurants", labelVi: "Giải pháp" },
     { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
   ];
 
@@ -246,14 +241,41 @@ export function Header() {
   const activeMega = openMega ? megaMenus[openMega] : null;
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-30 w-full bg-[var(--canvas)] border-b transition-colors duration-150",
-        scrolled ? "border-[var(--line)]" : "border-[var(--line-soft)]"
-      )}
-      onMouseLeave={() => setOpenMega(null)}
-    >
-      <Container className="flex h-[68px] items-center justify-between gap-3">
+    <>
+      {/* Olo-style Announcement Topbar (scrolls away naturally) */}
+      <div className="w-full bg-[var(--brand-red-50)] text-[var(--ink)] border-b border-[var(--line-soft)]">
+        <Container className="flex min-h-[46px] flex-wrap items-center justify-center gap-x-4 gap-y-1.5 py-2 text-center">
+          <p className="text-[13.5px] font-medium text-[var(--ink)]">
+            {isVi
+              ? "Bộ AI Agents đã chính thức ra mắt!"
+              : "AI Agents Suite are now available!"}
+          </p>
+          <Link
+            href="/platform/ai"
+            className="inline-flex h-[28px] items-center justify-center rounded-full border border-[var(--ink)] px-3.5 text-[12.5px] font-medium text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--ink)] hover:text-[var(--canvas)] whitespace-nowrap"
+          >
+            {isVi ? "Khám phá ngay" : "Check it out"}
+          </Link>
+        </Container>
+      </div>
+
+      {/* Main Sticky Header — detaches into Olo's floating rounded bar on scroll */}
+      <header
+        className={cn(
+          "sticky z-40 transition-all duration-200",
+          scrolled ? "top-3 px-3 sm:px-4" : "top-0 px-0"
+        )}
+        onMouseLeave={() => setOpenMega(null)}
+      >
+        <div
+          className={cn(
+            "relative w-full bg-[var(--canvas)] transition-all duration-200",
+            scrolled
+              ? "mx-auto max-w-[1400px] rounded-[10px] border border-[var(--line-soft)] shadow-[0_6px_24px_rgba(21,20,23,0.16)]"
+              : "border-b border-[var(--line-soft)]"
+          )}
+        >
+          <Container className={cn("flex items-center justify-between gap-3 transition-[height] duration-200", scrolled ? "h-[66px]" : "h-[76px]")}>
         <div className="flex items-center gap-4 2xl:gap-7 min-w-0">
           <BrandLogo />
 
@@ -281,10 +303,10 @@ export function Header() {
                     onMouseEnter={() => setOpenMega(item.key)}
                     onClick={() => setOpenMega(isOpen ? null : item.key)}
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150 cursor-pointer",
+                      "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium transition-colors duration-150 cursor-pointer",
                       isOpen
                         ? "bg-[var(--od-surface-subtle)] text-[var(--od-text)]"
-                        : "text-[var(--od-text-secondary)] hover:text-[var(--od-text)] hover:bg-[var(--od-surface-subtle)]"
+                        : "text-[var(--od-text)] hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
                     )}
                   >
                     <span>{isVi ? item.labelVi : item.labelEn}</span>
@@ -320,71 +342,55 @@ export function Header() {
             })}
 
             <Link
+              href="/integrations"
+              onMouseEnter={() => setOpenMega(null)}
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
+            >
+              {isVi ? "Tích hợp" : "Integrations"}
+            </Link>
+
+            <Link
               href="/company/about"
               onMouseEnter={() => setOpenMega(null)}
-              className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium text-[var(--od-text-secondary)] transition-colors duration-150 hover:text-[var(--od-text)] hover:bg-[var(--od-surface-subtle)]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
             >
-              {isVi ? "Về OPERO" : "About OPERO"}
+              {isVi ? "Về OPERO" : "About"}
             </Link>
 
             <Link
               href="/pricing"
               onMouseEnter={() => setOpenMega(null)}
-              className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-[13.5px] font-medium text-[var(--od-text-secondary)] transition-colors duration-150 hover:text-[var(--od-text)] hover:bg-[var(--od-surface-subtle)]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
             >
               {isVi ? "Bảng giá" : "Pricing"}
             </Link>
           </nav>
         </div>
 
-        {/* Desktop Right Controls (OPERO Pill System) */}
-        <div className="hidden xl:flex shrink-0 items-center gap-1.5">
-          <LanguageSwitcher className="h-[38px] min-w-[38px] justify-center rounded-full border-[var(--od-border)] bg-[var(--od-bg)] text-[var(--od-text)] text-[13px] font-semibold px-2.5 shrink-0 whitespace-nowrap" />
+        {/* Desktop Right Controls — Olo Dark Pill CTA */}
+        <div className="hidden xl:flex shrink-0 items-center gap-2">
+          <LanguageSwitcher className="h-[40px] min-w-[40px] justify-center rounded-full border-[var(--od-border)] bg-[var(--od-bg)] text-[var(--od-text)] text-[13px] font-semibold px-2.5 shrink-0 whitespace-nowrap" />
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[var(--od-surface-subtle)] text-[var(--od-text)] transition-colors duration-150 hover:bg-[var(--od-border-soft)] cursor-pointer"
+            className="inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[var(--od-surface-subtle)] text-[var(--od-text)] transition-colors duration-150 hover:bg-[var(--od-border-soft)] cursor-pointer"
           >
             {theme === "dark" ? <Sun className="h-[16px] w-[16px]" /> : <Moon className="h-[16px] w-[16px]" />}
           </button>
 
-          {/* <button
-            type="button"
-            onClick={() => setSearchModalOpen(true)}
-            aria-label="Search"
-            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[var(--od-surface-subtle)] text-[var(--od-text)] transition-colors duration-150 hover:bg-[var(--od-border-soft)] cursor-pointer"
-          >
-            <Search className="h-[16px] w-[16px]" />
-          </button> */}
-
-          {/* <Link
-            href="/contact"
-            className="inline-flex h-[38px] shrink-0 items-center justify-center rounded-full bg-[var(--od-surface-subtle)] px-3.5 text-[13.5px] font-semibold text-[var(--od-text)] transition-colors duration-150 hover:bg-[var(--od-border-soft)] whitespace-nowrap"
-          >
-            {isVi ? `Liên hệ ${siteConfig.name}` : `Talk to ${siteConfig.name}`}
-          </Link> */}
-
           <button
             type="button"
             onClick={() => openDemoModal("header")}
-            className="inline-flex h-[38px] shrink-0 items-center justify-center rounded-full bg-[#D91842] px-4 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#B8123A] active:bg-[#94102F] active:scale-[0.98] whitespace-nowrap cursor-pointer"
+            className="inline-flex h-[42px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--btn-app-bg)] px-5 text-[14px] font-semibold text-[var(--btn-app-fg)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] whitespace-nowrap cursor-pointer"
           >
-            {isVi ? "Đặt lịch demo" : "Book a demo"}
+            <span>{isVi ? "Đặt lịch demo" : "Request a Demo"}</span>
           </button>
         </div>
 
-        {/* Mobile & Tablet Right Controls — [Search] + [≡ / ✕ Menu] */}
+        {/* Mobile & Tablet Right Controls — [≡ / ✕ Menu] */}
         <div className="flex xl:hidden items-center gap-2">
-          {/* <button
-            type="button"
-            onClick={() => setSearchModalOpen(true)}
-            aria-label="Search"
-            className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--canvas-soft)] cursor-pointer"
-          >
-            <Search className="h-[18px] w-[18px]" />
-          </button> */}
           <button
             type="button"
             aria-label="Toggle Menu"
@@ -396,7 +402,7 @@ export function Header() {
             <span>Menu</span>
           </button>
         </div>
-      </Container>
+          </Container>
 
       {/* Full-Width Desktop Mega-Menu Panel (floating layer elevation per OPERO UI Kit) */}
       {openMega && activeMega && activeMega.variant !== "dropdown" && (() => {
@@ -408,7 +414,7 @@ export function Header() {
         const hasBottomStrip = bottomStrip.length > 0;
 
         return (
-          <div className="hidden xl:block absolute inset-x-0 top-[68px] z-40 border-b border-[var(--line)] bg-[var(--canvas)] shadow-[var(--shadow)]">
+          <div className={cn("hidden xl:block absolute inset-x-0 top-full z-40 border-b border-[var(--line)] bg-[var(--canvas)] shadow-[var(--shadow)]", scrolled && "rounded-b-[10px] border-x")}>
             <Container className="py-7">
               <div className="grid grid-cols-12 gap-7">
                 {/* Link Columns */}
@@ -518,6 +524,8 @@ export function Header() {
           </div>
         );
       })()}
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

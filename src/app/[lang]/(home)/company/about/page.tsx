@@ -8,10 +8,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const isVi = lang === "vi";
   return buildPageMetadata({
-    title: isVi ? "Về chúng tôi" : "About",
+    title: isVi ? "Về OPERO | Nền tảng công nghệ cho nhà hàng" : "About OPERO | Restaurant Technology Platform",
     description: isVi
-      ? "OPERO là hạ tầng đặt hàng toàn diện cho nhà hàng và thương mại địa phương: xây dựng trải nghiệm, vận hành mọi đơn hàng và kết nối hệ thống của bạn."
-      : "OPERO is the ordering infrastructure for restaurants and local commerce: build the experience, operate every order, and connect your systems.",
+      ? "Xây dựng cho nhà hàng. Ám ảnh với kết quả. Công nghệ dễ dùng giúp thu hút thực khách, tăng giao dịch và xây dựng lòng trung thành dài lâu."
+      : "Built for restaurants. Obsessed with results. Easy-to-use technology that attracts guests, drives more transactions, and builds long-term loyalty.",
     path: "/company/about",
   });
 }
