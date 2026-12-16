@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Globe, Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Globe, Moon, Sun } from "lucide-react";
 import { useRouter as useNextRouter, usePathname as useNextPathname } from "next/navigation";
 import Cookies from "js-cookie";
 
@@ -29,6 +30,11 @@ export function Footer() {
   const { theme, toggleTheme } = useTheme();
   const router = useNextRouter();
   const pathname = useNextPathname();
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+
+  const toggleSection = (key: string) => {
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const switchTo = (target: "en" | "vi") => {
     Cookies.set("NEXT_LOCALE", target);
@@ -196,78 +202,164 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Right 9 Columns: Group 1 (Product Pillars) + Group 2 (Solutions, Resources, Company, Social) */}
-          <div className="lg:col-span-9 space-y-10">
-            {/* Nhóm 1 */}
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-              {groupOne.map((section) => (
-                <div key={section.title}>
-                  <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
-                    {section.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {section.list.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
-                        >
-                          <span>{item.label}</span>
-                          {item.badge && (
-                            <span className="rounded-full bg-[var(--od-action-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--od-action-content)]">
-                              {item.badge}
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          {/* Right 9 Columns: Mobile Accordion (collapsed by default) + Desktop 2-Group 4-Col Grid */}
+          <div className="lg:col-span-9">
+            {/* Mobile Accordion (< 640px) */}
+            <div className="sm:hidden divide-y divide-[var(--od-border-soft)] border-t border-[var(--od-border-soft)]">
+              {[...groupOne, ...groupTwo].map((section) => {
+                const isOpen = !!openSections[section.title];
+                return (
+                  <div key={section.title}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleSection(section.title)}
+                      className="flex w-full items-center justify-between py-4 text-left text-[15px] font-semibold text-[var(--od-text)] cursor-pointer"
+                    >
+                      <span>{section.title}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[var(--od-text-muted)] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[var(--od-text)]" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <ul className="pb-4 pl-2 space-y-3">
+                        {section.list.map((item) => (
+                          <li key={item.label}>
+                            <Link
+                              href={item.href}
+                              className="inline-flex items-center gap-2 text-[14px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                            >
+                              <span>{item.label}</span>
+                              {item.badge && (
+                                <span className="rounded-full bg-[var(--od-action-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--od-action-content)]">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Mobile Accordion: Theo dõi chúng tôi qua */}
+              {(() => {
+                const socialKey = "__social__";
+                const isOpen = !!openSections[socialKey];
+                return (
+                  <div>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleSection(socialKey)}
+                      className="flex w-full items-center justify-between py-4 text-left text-[15px] font-semibold text-[var(--od-text)] cursor-pointer"
+                    >
+                      <span>{isVi ? "Theo dõi chúng tôi qua" : "Follow us on"}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[var(--od-text-muted)] transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[var(--od-text)]" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <ul className="pb-4 pl-2 space-y-3">
+                        {socialChannels.map((social) => (
+                          <li key={social.label}>
+                            <a
+                              href={social.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-[14px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                            >
+                              <span>{social.label}</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
-            {/* Nhóm 2 */}
-            <div className="border-t border-[var(--od-border-soft)] pt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
-              {groupTwo.map((section) => (
-                <div key={section.title}>
+            {/* Desktop & Tablet 2-Group 4-Column Grid (>= 640px) */}
+            <div className="hidden sm:block space-y-10">
+              {/* Nhóm 1 */}
+              <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+                {groupOne.map((section) => (
+                  <div key={section.title}>
+                    <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                      {section.title}
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {section.list.map((item) => (
+                        <li key={item.label}>
+                          <Link
+                            href={item.href}
+                            className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                          >
+                            <span>{item.label}</span>
+                            {item.badge && (
+                              <span className="rounded-full bg-[var(--od-action-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--od-action-content)]">
+                                {item.badge}
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {/* Nhóm 2 */}
+              <div className="border-t border-[var(--od-border-soft)] pt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+                {groupTwo.map((section) => (
+                  <div key={section.title}>
+                    <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                      {section.title}
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {section.list.map((item) => (
+                        <li key={item.label}>
+                          <Link
+                            href={item.href}
+                            className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                          >
+                            <span>{item.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+
+                {/* Cột 4 Nhóm 2: Theo dõi chúng tôi qua */}
+                <div>
                   <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
-                    {section.title}
+                    {isVi ? "Theo dõi chúng tôi qua" : "Follow us on"}
                   </h3>
                   <ul className="mt-4 space-y-2.5">
-                    {section.list.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                    {socialChannels.map((social) => (
+                      <li key={social.label}>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
                         >
-                          <span>{item.label}</span>
-                        </Link>
+                          <span>{social.label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+                        </a>
                       </li>
                     ))}
                   </ul>
                 </div>
-              ))}
-
-              {/* Cột 4 Nhóm 2: Theo dõi chúng tôi qua */}
-              <div>
-                <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
-                  {isVi ? "Theo dõi chúng tôi qua" : "Follow us on"}
-                </h3>
-                <ul className="mt-4 space-y-2.5">
-                  {socialChannels.map((social) => (
-                    <li key={social.label}>
-                      <a
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
-                      >
-                        <span>{social.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>
