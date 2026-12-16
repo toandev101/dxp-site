@@ -132,7 +132,7 @@ export function Footer() {
   // Nhóm 2: Giải pháp, Tài nguyên, Công ty (+ cột Theo dõi chúng tôi qua)
   const groupTwo: FooterSection[] = [
     {
-      title: isVi ? "Giải pháp" : "Solutions",
+      title: isVi ? "Dành cho" : "Restaurants",
       list: [
         { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
         { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
@@ -303,24 +303,38 @@ export function Footer() {
 
       {/* Band 3: Legal & Locale Bar */}
       <div className="border-t border-[var(--od-border-soft)]">
-        <Container className="py-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-[13px] text-[var(--od-text-muted)]">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>
-              © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.domain}).{" "}
-              {isVi ? "Bảo lưu mọi quyền." : "All rights reserved."}
-            </span>
-            <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
-              {isVi ? "Chính sách bảo mật & GDPR" : "Privacy policy & GDPR"}
-            </Link>
-            <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
-              {isVi ? "Điều khoản sử dụng" : "Terms and conditions"}
-            </Link>
-            <Link href="/contact" className="hover:text-[var(--od-text)] transition-colors">
-              {siteConfig.supportEmail}
-            </Link>
+        <Container className="py-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between text-[13px] text-[var(--od-text-muted)]">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-semibold text-[var(--od-text-secondary)]">
+                {siteConfig.companyLegal}
+              </span>
+              <span className="hidden sm:inline text-[var(--od-border-strong)]">·</span>
+              <span className="font-mono text-[12px] tnum">
+                {isVi ? `MST: ${siteConfig.taxId}` : `Tax ID: ${siteConfig.taxId}`}
+              </span>
+            </div>
+            <p className="text-[12.5px] text-[var(--od-text-muted)]">
+              {isVi ? siteConfig.address : siteConfig.addressEn}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-[12.5px]">
+              <span>
+                © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.domain}).{" "}
+                {isVi ? "Bảo lưu mọi quyền." : "All rights reserved."}
+              </span>
+              <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
+                {isVi ? "Chính sách bảo mật & GDPR" : "Privacy policy & GDPR"}
+              </Link>
+              <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
+                {isVi ? "Điều khoản sử dụng" : "Terms and conditions"}
+              </Link>
+              <Link href="/contact" className="hover:text-[var(--od-text)] transition-colors">
+                {siteConfig.supportEmail}
+              </Link>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 shrink-0">
             <div className="inline-flex items-center gap-2.5">
               <Globe className="h-4 w-4 text-[var(--od-text-muted)]" />
               <button

@@ -228,8 +228,8 @@ export function Header() {
   }, []);
 
   const navDropdowns: { key: MegaKey; labelEn: string; labelVi: string }[] = [
-    { key: "platform", labelEn: "Products", labelVi: "Sản phẩm" },
-    { key: "solutions", labelEn: "Restaurants", labelVi: "Giải pháp" },
+    { key: "platform", labelEn: "Solutions", labelVi: "Giải pháp" },
+    { key: "solutions", labelEn: "Restaurants", labelVi: "Dành cho" },
     { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
   ];
 

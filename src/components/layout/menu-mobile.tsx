@@ -15,8 +15,8 @@ import { addLocaleToPathname } from "@/utils/url";
 import { cn } from "@/lib/utils";
 
 const ACCORDION_ITEMS: { key: MegaKey; labelEn: string; labelVi: string }[] = [
-  { key: "platform", labelEn: "Platform", labelVi: "Nền tảng" },
-  { key: "solutions", labelEn: "Solutions", labelVi: "Giải pháp" },
+  { key: "platform", labelEn: "Solutions", labelVi: "Giải pháp" },
+  { key: "solutions", labelEn: "Restaurants", labelVi: "Dành cho" },
   { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
 ];
 
