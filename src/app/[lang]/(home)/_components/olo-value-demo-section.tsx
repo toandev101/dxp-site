@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CheckCircle2, Loader2 } from "lucide-react";
+import { Check, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
@@ -11,14 +11,12 @@ export function OloValueDemoSection() {
   const { lang } = useDictionaries();
   const isVi = lang === "vi";
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
+  const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [locations, setLocations] = useState("10-50");
-  const [businessType, setBusinessType] = useState("restaurant-chain");
+  const [businessType, setBusinessType] = useState("single-location");
+  const [jobTitle, setJobTitle] = useState("owner-ceo");
   const [notes, setNotes] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -61,19 +59,17 @@ export function OloValueDemoSection() {
     setSubmitting(true);
 
     try {
-      const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName,
+          fullName: fullName.trim(),
+          phone: phone.trim(),
           email: email.trim(),
           company: company.trim(),
           businessType,
-          locations,
-          notes: [jobTitle && `Title: ${jobTitle}`, phone && `Phone: ${phone}`, notes]
-            .filter(Boolean)
-            .join(" | "),
+          jobTitle,
+          notes: notes.trim(),
           source: "home_olo_embedded_form",
         }),
       });
@@ -160,10 +156,12 @@ export function OloValueDemoSection() {
                     type="button"
                     onClick={() => {
                       setRequestId(null);
-                      setFirstName("");
-                      setLastName("");
+                      setFullName("");
+                      setPhone("");
                       setEmail("");
                       setCompany("");
+                      setBusinessType("single-location");
+                      setJobTitle("owner-ceo");
                       setNotes("");
                     }}
                     className="mt-4 inline-flex h-[40px] items-center rounded-full bg-[#151417] px-5 text-[13.5px] font-semibold text-white hover:opacity-90 cursor-pointer"
@@ -176,27 +174,27 @@ export function OloValueDemoSection() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                        {isVi ? "Tên *" : "First Name *"}
+                        {isVi ? "Họ và tên *" : "Full Name *"}
                       </label>
                       <input
                         type="text"
                         required
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        placeholder={isVi ? "Minh" : "Alex"}
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder={isVi ? "Nguyễn Minh Anh" : "Alex Chen"}
                         className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                        {isVi ? "Họ *" : "Last Name *"}
+                        {isVi ? "Số điện thoại *" : "Phone Number *"}
                       </label>
                       <input
-                        type="text"
+                        type="tel"
                         required
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                        placeholder={isVi ? "Nguyễn" : "Morgan"}
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder={isVi ? "0901 234 567" : "+84 901 234 567"}
                         className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
                       />
                     </div>
@@ -212,7 +210,7 @@ export function OloValueDemoSection() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="minh@thuonghieu.vn"
+                        placeholder="name@brand.vn"
                         className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
                       />
                     </div>
@@ -220,88 +218,79 @@ export function OloValueDemoSection() {
                       <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
                         {isVi ? "Chức danh" : "Job Title"}
                       </label>
-                      <input
-                        type="text"
-                        value={jobTitle}
-                        onChange={(e) => setJobTitle(e.target.value)}
-                        placeholder={isVi ? "Giám đốc vận hành" : "VP of Operations"}
-                        className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
-                      />
+                      <div className="relative">
+                        <select
+                          value={jobTitle}
+                          onChange={(e) => setJobTitle(e.target.value)}
+                          className="h-[44px] w-full appearance-none rounded-[8px] border border-[#D9D9DD] bg-white pl-3.5 pr-10 text-[15px] text-[#151417] focus:border-[#151417] focus:outline-none"
+                        >
+                          <option value="owner-ceo">
+                            {isVi ? "Chủ quán / Founder / CEO" : "Owner / Founder / CEO"}
+                          </option>
+                          <option value="operations">
+                            {isVi ? "Giám đốc vận hành (COO / Ops)" : "VP / Head of Operations"}
+                          </option>
+                          <option value="marketing">
+                            {isVi ? "Giám đốc Marketing / Tăng trưởng" : "Marketing / Growth Lead"}
+                          </option>
+                          <option value="it-digital">
+                            {isVi ? "Công nghệ / Chuyển đổi số (IT)" : "IT / Digital Transformation"}
+                          </option>
+                          <option value="store-manager">
+                            {isVi ? "Quản lý cửa hàng / Khu vực" : "Store / Area Manager"}
+                          </option>
+                          <option value="franchise">
+                            {isVi ? "Quản lý nhượng quyền / Chuỗi" : "Franchise / Expansion Manager"}
+                          </option>
+                          <option value="other">{isVi ? "Khác" : "Other"}</option>
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6D75]" />
+                      </div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                        {isVi ? "Số điện thoại" : "Phone Number"}
-                      </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="0975 244 131"
-                        className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                        {isVi ? "Tên thương hiệu / Công ty *" : "Restaurant Brand / Company *"}
+                        {isVi ? "Tên công ty / Thương hiệu *" : "Company / Brand Name *"}
                       </label>
                       <input
                         type="text"
                         required
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        placeholder={isVi ? "Chuỗi Cà Phê Sài Gòn" : "UrbanBite Kitchens"}
+                        placeholder={isVi ? "VD: Chuỗi F&B ABC" : "UrbanBite Group"}
                         className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
                       />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                        {isVi ? "Quy mô điểm bán" : "Number of Locations"}
-                      </label>
-                      <select
-                        value={locations}
-                        onChange={(e) => setLocations(e.target.value)}
-                        className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] focus:border-[#151417] focus:outline-none"
-                      >
-                        <option value="1-9">{isVi ? "1 – 9 cửa hàng" : "1 – 9 locations"}</option>
-                        <option value="10-50">{isVi ? "10 – 50 cửa hàng" : "10 – 50 locations"}</option>
-                        <option value="51-200">{isVi ? "51 – 200 cửa hàng" : "51 – 200 locations"}</option>
-                        <option value="200+">{isVi ? "Trên 200 cửa hàng" : "200+ locations"}</option>
-                      </select>
                     </div>
                     <div>
                       <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
                         {isVi ? "Mô hình kinh doanh" : "Business Model"}
                       </label>
-                      <select
-                        value={businessType}
-                        onChange={(e) => setBusinessType(e.target.value)}
-                        className="h-[44px] w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3.5 text-[15px] text-[#151417] focus:border-[#151417] focus:outline-none"
-                      >
-                        <option value="restaurant-chain">
-                          {isVi ? "Chuỗi nhà hàng / F&B" : "Restaurant Chain"}
-                        </option>
-                        <option value="coffee-tea">
-                          {isVi ? "Cà phê & Trà sữa" : "Coffee & Beverage"}
-                        </option>
-                        <option value="franchise">
-                          {isVi ? "Chuỗi nhượng quyền" : "Franchise Group"}
-                        </option>
-                        <option value="enterprise">
-                          {isVi ? "Tập đoàn đa thương hiệu" : "Enterprise Multi-Brand"}
-                        </option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          value={businessType}
+                          onChange={(e) => setBusinessType(e.target.value)}
+                          className="h-[44px] w-full appearance-none rounded-[8px] border border-[#D9D9DD] bg-white pl-3.5 pr-10 text-[15px] text-[#151417] focus:border-[#151417] focus:outline-none"
+                        >
+                          <option value="single-location">
+                            {isVi ? "Cửa hàng đơn lẻ" : "Single location"}
+                          </option>
+                          <option value="enterprise">
+                            {isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise"}
+                          </option>
+                          <option value="franchises">
+                            {isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises"}
+                          </option>
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6D75]" />
+                      </div>
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-[13px] font-medium text-[#3A393F] mb-1.5">
-                      {isVi ? "Bạn muốn tìm hiểu giải pháp nào?" : "How can we help?"}
+                      {isVi ? "Bạn muốn xây dựng hệ thống như thế nào?" : "What are you looking to build?"}
                     </label>
                     <textarea
                       rows={3}
@@ -309,8 +298,8 @@ export function OloValueDemoSection() {
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={
                         isVi
-                          ? "Ví dụ: Zalo Mini App, kết nối POS, giao hàng 3PL hoặc tích điểm Loyalty..."
-                          : "e.g., Online ordering, Zalo Mini App, POS sync, delivery dispatch, or loyalty..."
+                          ? "VD: Website đặt hàng, Zalo Mini App, App di động, giao hàng theo Zone, tích hợp POS..."
+                          : "e.g. Branded website, Zalo Mini App, mobile app, zone routing, POS sync..."
                       }
                       className="w-full rounded-[8px] border border-[#D9D9DD] bg-white p-3.5 text-[15px] text-[#151417] placeholder:text-[#9A99A1] focus:border-[#151417] focus:outline-none"
                     />

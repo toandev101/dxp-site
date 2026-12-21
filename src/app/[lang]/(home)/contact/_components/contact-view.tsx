@@ -1,1049 +1,658 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  CalendarClock,
+  Building2,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock,
+  ExternalLink,
+  Handshake,
+  Headphones,
+  Loader2,
+  Mail,
+  MapPin,
   MessageSquareText,
-  MonitorPlay,
-  Video,
+  Phone,
+  PhoneCall,
 } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
-import { EnterpriseBrandMark } from "@/app/[lang]/(home)/_components/proof-section";
+import useDictionaries from "@/hooks/useDictionaries";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 const BRAND = siteConfig.name;
+const HOTLINE = siteConfig.hotline;
+const HOTLINE_TEL = HOTLINE.replace(/\s+/g, "");
+const EMAIL = siteConfig.supportEmail;
 
-interface MeetingType {
-  id: "demo" | "pricing" | "enterprise" | "migration" | "custom";
-  title: string;
-  minutes: number;
-  body: string;
-  calendlyUrl: string;
-}
+type InquiryTab = "sales" | "support" | "partnership";
 
-const MEETING_TYPES: MeetingType[] = [
-  {
-    id: "demo",
-    title: "Guided demo",
-    minutes: 30,
-    body: "A walkthrough of the products relevant to your project, and a look at your current setup.",
-    calendlyUrl: "https://calendly.com/orderingteam/ordering-demo",
-  },
-  {
-    id: "pricing",
-    title: "Pricing",
-    minutes: 30,
-    body: "Which pricing path fits your operation, the products and integrations you need, and your questions.",
-    calendlyUrl: "https://calendly.com/orderingteam/ordering-co-pricing",
-  },
-  {
-    id: "enterprise",
-    title: "Enterprise",
-    minutes: 45,
-    body: "Your scale, requirements, products and integrations, for an enterprise operation.",
-    calendlyUrl: "https://calendly.com/orderingteam/ordering-co-enterprise",
-  },
-  {
-    id: "migration",
-    title: "Migration planning",
-    minutes: 45,
-    body: "Your current platform, what needs to move, and the systems that must stay connected.",
-    calendlyUrl: "https://calendly.com/orderingteam/ordering-co-migration-planning",
-  },
-  {
-    id: "custom",
-    title: "Custom project scoping",
-    minutes: 45,
-    body: "What you need built or changed, and the workflows and systems involved.",
-    calendlyUrl: "https://calendly.com/orderingteam/ordering-co-custom-project",
-  },
-];
-
-const TOPIC_HINTS: Record<string, string> = {
-  "": "Include what you run today, and what you need next.",
-  Sales: "Include your business, locations, and sales channels, and what you need next.",
-  "Request a quote":
-    "Include your operating model, approximate scale (locations, countries, or volume), and the channels or integrations that must keep working.",
-  "Custom project":
-    "Include what you need built or changed, the systems involved, your role, and how many locations or businesses it covers.",
-  Migration:
-    "Include your current platform, what needs to move, the systems that must stay connected, and how you will check the result. Do not include customer data, credentials, or exports.",
-  "Request integration":
-    "Include your POS or tool and its version, how many locations you run, and your country. We build the direct connection at no charge to you.",
-  Support:
-    "Include your brand or store, the order or channel affected, the approximate time, and the error you saw.",
-  Partnerships: "Include your company and the partnership you have in mind.",
-  Press: "Include your publication and what you are working on.",
-  Other: "Include what you run today, and what you need next.",
-};
-
-const TOPIC_OPTIONS = [
-  "Sales",
-  "Request a quote",
-  "Custom project",
-  "Migration",
-  "Request integration",
-  "Support",
-  "Partnerships",
-  "Press",
-  "Other",
-];
-
-const CUSTOMER_BRANDS = [
-  "Domino's",
-  "Burger King",
-  "Starbucks",
-  "KFC",
-  "P.F. Chang's",
-  "Chili's",
-  "Vips",
-  "Pizza Hut",
-];
-
-const TIME_SLOTS = ["09:00 AM", "10:00 AM", "11:30 AM", "02:00 PM", "03:30 PM", "05:00 PM"];
-
-const BEFORE_YOU_WRITE_CARDS = [
-  {
-    num: "01",
-    title: "See it running",
-    body: "A live demo of the storefront, apps, kiosk and the merchant tools behind them.",
-    href: "/demo",
-  },
-  {
-    num: "02",
-    title: "Pricing",
-    body: "What a plan includes and how it scales as you add locations and channels.",
-    href: "/pricing",
-  },
-  {
-    num: "03",
-    title: "Developer questions",
-    body: "API reference, SDKs, webhooks and the sandbox, before you talk to anyone.",
-    href: "/developers",
-  },
-  {
-    num: "04",
-    title: "Coming from another platform",
-    body: "How a migration runs, what moves with you, and how long it takes.",
-    href: "/#migration",
-  },
-];
-
-function getMonthDays(year: number, month: number) {
-  const firstDay = new Date(year, month, 1).getDay(); // 0 = Sun
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  return { firstDay, daysInMonth };
-}
+const MAP_QUERY = encodeURIComponent(
+  "36 Noi Khu Hung Gia 1, Tan Hung, Quan 7, Ho Chi Minh City, Vietnam"
+);
+const MAP_EMBED_URL = `https://maps.google.com/maps?q=${MAP_QUERY}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+const MAP_DIRECT_URL = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
 
 export function ContactPageView() {
-  // Meeting picker state
-  const [selectedMeetingId, setSelectedMeetingId] = useState<MeetingType["id"]>("demo");
-  const [calendarMonthOffset, setCalendarMonthOffset] = useState(0);
-  const [selectedDate, setSelectedDate] = useState<number | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
-  const [bookingName, setBookingName] = useState("");
-  const [bookingEmail, setBookingEmail] = useState("");
-  const [bookingSubmitting, setBookingSubmitting] = useState(false);
-  const [bookingConfirmed, setBookingConfirmed] = useState<{ requestId: string; summary: string } | null>(null);
+  const { lang } = useDictionaries();
+  const isVi = lang === "vi";
 
-  // Contact form state
-  const [topic, setTopic] = useState("");
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
+  const [activeTab, setActiveTab] = useState<InquiryTab>("sales");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [locations, setLocations] = useState("1-5");
   const [message, setMessage] = useState("");
+
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [formStatus, setFormStatus] = useState<string | null>(null);
-  const [formSubmitting, setFormSubmitting] = useState(false);
-  const [formSuccessId, setFormSuccessId] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const m = params.get("meeting");
-    if (m === "demo" || m === "pricing" || m === "enterprise" || m === "migration" || m === "custom") {
-      setSelectedMeetingId(m);
-    }
-    const t = params.get("topic");
-    if (t && TOPIC_OPTIONS.includes(t)) {
-      setTopic(t);
-    }
-  }, []);
+  const tabs: { id: InquiryTab; labelVi: string; labelEn: string; hintVi: string; hintEn: string }[] = [
+    {
+      id: "sales",
+      labelVi: "Tư vấn giải pháp",
+      labelEn: "Sales & Solutions",
+      hintVi: "Mô tả mô hình kinh doanh, số chi nhánh và các kênh đặt hàng bạn đang quan tâm (Website, Zalo Mini App, App, Tổng đài…).",
+      hintEn: "Share your F&B concept, number of locations, and the ordering channels you want to launch.",
+    },
+    {
+      id: "support",
+      labelVi: "Hỗ trợ khách hàng",
+      labelEn: "Customer Support",
+      hintVi: "Cho chúng tôi biết tên thương hiệu, chi nhánh đang gặp sự cố và mô tả ngắn vấn đề để đội kỹ thuật xử lý nhanh nhất.",
+      hintEn: "Include your brand name, affected branch/channel, and a brief summary so our support engineers can respond quickly.",
+    },
+    {
+      id: "partnership",
+      labelVi: "Hợp tác & Đối tác",
+      labelEn: "Partnerships",
+      hintVi: "Chia sẻ thông tin doanh nghiệp và hình thức hợp tác mong muốn (tích hợp POS, thanh toán, giao vận 3PL, đại lý hoặc truyền thông).",
+      hintEn: "Tell us about your organization and the partnership you have in mind (POS, payments, 3PL, reseller, or press).",
+    },
+  ];
 
-  const activeMeeting = MEETING_TYPES.find((m) => m.id === selectedMeetingId) ?? MEETING_TYPES[0];
+  const currentTab = tabs.find((t) => t.id === activeTab) ?? tabs[0];
 
-  // Build interactive calendar month
-  const now = new Date();
-  const viewDate = new Date(now.getFullYear(), now.getMonth() + calendarMonthOffset, 1);
-  const viewYear = viewDate.getFullYear();
-  const viewMonth = viewDate.getMonth();
-  const monthLabel = viewDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  const { firstDay, daysInMonth } = getMonthDays(viewYear, viewMonth);
-
-  const isDaySelectable = (day: number) => {
-    const d = new Date(viewYear, viewMonth, day);
-    const dow = d.getDay();
-    if (dow === 0 || dow === 6) return false; // Mon-Fri
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return d >= todayStart;
-  };
-
-  const handleConfirmMeeting = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!selectedDate || !selectedSlot || !bookingName.trim() || !bookingEmail.trim()) return;
-    setBookingSubmitting(true);
-    try {
-      const dateStr = new Date(viewYear, viewMonth, selectedDate).toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-      const res = await fetch("/api/demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: bookingName.trim(),
-          email: bookingEmail.trim(),
-          company: activeMeeting.title,
-          notes: `Meeting: ${activeMeeting.title} (${activeMeeting.minutes} min) on ${dateStr} at ${selectedSlot} (Google Meet)`,
-          source: `contact-meeting:${activeMeeting.id}`,
-        }),
-      });
-      const data = (await res.json()) as { ok?: boolean; requestId?: string };
-      setBookingConfirmed({
-        requestId: data.requestId || `MEET-${Date.now().toString(36).toUpperCase()}`,
-        summary: `${activeMeeting.title} (${activeMeeting.minutes} min) · ${dateStr} at ${selectedSlot}`,
-      });
-    } finally {
-      setBookingSubmitting(false);
+  const selectTabAndScroll = (tab: InquiryTab) => {
+    setActiveTab(tab);
+    setRequestId(null);
+    const el = document.getElementById("contact-form");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  const handleContactSubmit = async (e: FormEvent) => {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!topic) nextErrors.topic = "This field is required.";
-    if (!name.trim()) nextErrors.name = "This field is required.";
-    if (!email.trim()) nextErrors.email = "This field is required.";
-    else if (!emailRe.test(email.trim())) nextErrors.email = "Enter a valid email address.";
-    if (!message.trim()) nextErrors.message = "This field is required.";
-
-    setErrors(nextErrors);
-    const errorCount = Object.keys(nextErrors).length;
-    if (errorCount > 0) {
-      setFormStatus(errorCount === 1 ? "Correct the highlighted field." : "Correct the highlighted fields.");
-      return;
+    if (!fullName.trim()) {
+      nextErrors.fullName = isVi ? "Vui lòng nhập họ và tên." : "Please enter your full name.";
+    }
+    if (!phone.trim()) {
+      nextErrors.phone = isVi ? "Vui lòng nhập số điện thoại." : "Please enter your phone number.";
+    }
+    if (!email.trim()) {
+      nextErrors.email = isVi ? "Vui lòng nhập email." : "Please enter your email.";
+    } else if (!emailRe.test(email.trim())) {
+      nextErrors.email = isVi ? "Email chưa đúng định dạng." : "Please enter a valid email address.";
+    }
+    if (!message.trim()) {
+      nextErrors.message = isVi ? "Vui lòng nhập nội dung cần hỗ trợ." : "Please enter your message.";
     }
 
-    setFormStatus(null);
-    setFormSubmitting(true);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitError(null);
+    setSubmitting(true);
     try {
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName: name.trim(),
+          fullName: fullName.trim(),
           email: email.trim(),
-          company: company.trim() || topic,
-          businessType: topic,
-          notes: message.trim(),
-          source: "contact-form",
+          company: company.trim() || currentTab.labelEn,
+          locations,
+          businessType: activeTab,
+          notes: `Phone: ${phone.trim()} | Category: ${currentTab.labelVi} | Message: ${message.trim()}`,
+          source: `contact-page:${activeTab}`,
         }),
       });
       const data = (await res.json()) as { ok?: boolean; requestId?: string };
-      if (data.ok) {
-        setFormSuccessId(data.requestId || `MSG-${Date.now().toString(36).toUpperCase()}`);
-        setFormStatus("Your message has been routed to the team. You'll receive an email confirming receipt.");
+      if (!res.ok || !data.ok) {
+        setSubmitError(
+          isVi
+            ? "Không thể gửi yêu cầu lúc này. Vui lòng kiểm tra lại thông tin và thử lại."
+            : "Unable to submit right now. Please verify your details and try again."
+        );
       } else {
-        setFormStatus("Unable to submit right now. Please try again.");
+        setRequestId(data.requestId || `REQ-${Date.now().toString(36).toUpperCase()}`);
       }
     } catch {
-      setFormStatus("Unable to submit right now. Please try again.");
+      setSubmitError(
+        isVi
+          ? "Kết nối gián đoạn. Vui lòng thử lại sau ít phút."
+          : "Network error. Please try again in a moment."
+      );
     } finally {
-      setFormSubmitting(false);
+      setSubmitting(false);
     }
-  };
+  }
 
   return (
     <div className="bg-[var(--od-bg)] text-[var(--od-text)]">
-      {/* 1. LIGHT HERO + 3-ROW QUICK-ACTION CARD */}
-      <section className="py-14 sm:py-20">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy */}
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">
-                Company · Contact
-              </p>
+      {/* =====================================================================
+       * 1. HERO HEADER (Haravan Clean Centered Intro Band)
+       * ===================================================================== */}
+      <section className="relative overflow-hidden bg-[var(--od-surface)] border-b border-[var(--od-border-soft)] py-14 sm:py-20">
+        <Container className="text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-red-50)] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D91842]">
+            {isVi ? `LIÊN HỆ ${BRAND}` : `CONTACT ${BRAND}`}
+          </span>
 
-              <h1 className="mt-4 text-[44px] sm:text-[58px] lg:text-[64px] font-bold tracking-[-0.045em] leading-[1.02] text-[var(--od-text)]">
-                Let&apos;s talk about your business.
-              </h1>
+          <h1 className="mx-auto mt-4 max-w-[760px] text-[36px] sm:text-[46px] lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.1] text-[var(--od-text)]">
+            {isVi ? "Liên hệ với chúng tôi" : "Get in touch with our team"}
+          </h1>
 
-              <p className="mt-5 max-w-xl text-[17px] sm:text-[18.5px] leading-[1.6] text-[var(--od-text-muted)]">
-                Book time with our team, or tell us what you need. Choose a topic, send your message, and our team will
-                reply by email.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#book"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#D91842] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#B8123A]"
-                >
-                  Book a meeting
-                </a>
-                <a
-                  href="#form"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[var(--od-border)] bg-[var(--od-bg)] px-5 py-2.5 text-[14px] font-semibold text-[var(--od-text)] transition-colors hover:border-[var(--od-border-strong)] hover:bg-[var(--od-surface-subtle)]"
-                >
-                  Send a message
-                </a>
-              </div>
-
-              <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] text-[var(--od-text-muted)]">
-                {["Sales, support and partnerships", "One form, routed by topic", "Answered by email"].map((item) => (
-                  <li key={item} className="inline-flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D91842]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right 3-Row Quick Action Card */}
-            <nav
-              aria-label="Ways to reach us"
-              className="lg:col-span-5 overflow-hidden rounded-[12px] border border-[var(--od-border)] bg-[var(--od-bg)] divide-y divide-[var(--od-border)]"
-            >
-              <a
-                href="#book"
-                className="group flex items-start gap-4 p-6 transition-colors hover:bg-[var(--od-surface-subtle)]"
-              >
-                <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-[#D91842]" strokeWidth={1.75} />
-                <span className="flex-1">
-                  <strong className="block text-[15.5px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)]">
-                    Book a meeting
-                  </strong>
-                  <span className="mt-1 block text-[13.5px] leading-[1.55] text-[var(--od-text-muted)]">
-                    A guided demo, pricing, enterprise, migration or a custom project. 30 or 45 minutes.
-                  </span>
-                </span>
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--od-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--od-action-content)]" />
-              </a>
-
-              <a
-                href="#form"
-                className="group flex items-start gap-4 p-6 transition-colors hover:bg-[var(--od-surface-subtle)]"
-              >
-                <MessageSquareText className="mt-0.5 h-5 w-5 shrink-0 text-[#D91842]" strokeWidth={1.75} />
-                <span className="flex-1">
-                  <strong className="block text-[15.5px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)]">
-                    Send a message
-                  </strong>
-                  <span className="mt-1 block text-[13.5px] leading-[1.55] text-[var(--od-text-muted)]">
-                    One form for sales, support, partnerships and press. Answered by email.
-                  </span>
-                </span>
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--od-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--od-action-content)]" />
-              </a>
-
-              <Link
-                href="/demo"
-                className="group flex items-start gap-4 p-6 transition-colors hover:bg-[var(--od-surface-subtle)]"
-              >
-                <MonitorPlay className="mt-0.5 h-5 w-5 shrink-0 text-[#D91842]" strokeWidth={1.75} />
-                <span className="flex-1">
-                  <strong className="block text-[15.5px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)]">
-                    See a live demo
-                  </strong>
-                  <span className="mt-1 block text-[13.5px] leading-[1.55] text-[var(--od-text-muted)]">
-                    Explore the storefront and apps on your own before you talk to anyone.
-                  </span>
-                </span>
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--od-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--od-action-content)]" />
-              </Link>
-            </nav>
-          </div>
-        </Container>
-      </section>
-
-      {/* 2. CUSTOMER PROOF STRIP */}
-      <div className="border-y border-[var(--od-border)] bg-white py-10">
-        <Container>
-          <p className="text-center text-[13.5px] text-[#6E6D75]">
-            Restaurants, franchises, and marketplaces already run their ordering on {BRAND}.
+          <p className="mx-auto mt-4 max-w-[660px] text-[16.5px] sm:text-[18px] leading-[1.6] text-[var(--od-text-muted)]">
+            {isVi
+              ? `Đội ngũ ${BRAND} luôn sẵn sàng tư vấn giải pháp đặt hàng đa kênh, điều tuyến theo Zone, Loyalty & AI Marketing, cũng như hỗ trợ kỹ thuật xuyên suốt quá trình vận hành của bạn.`
+              : `Our team is ready to help you choose the right omnichannel ordering, zone routing, loyalty, and AI marketing setup—and support your daily operations.`}
           </p>
-          <ul
-            aria-label="Customers"
-            className="mt-7 grid grid-cols-2 items-center justify-items-center gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-8"
-          >
-            {CUSTOMER_BRANDS.map((brand) => (
-              <li key={brand} className="scale-[0.74] origin-center">
-                <Link href="/customers" className="inline-flex items-center justify-center hover:opacity-80">
-                  <EnterpriseBrandMark brand={brand} />
-                </Link>
-              </li>
-            ))}
-          </ul>
         </Container>
-      </div>
+      </section>
 
-      {/* 3. #book — PICK THE CONVERSATION, THEN THE TIME */}
-      <section id="book" className="scroll-mt-24 py-16 lg:py-20">
+      {/* =====================================================================
+       * 2. 3 CONTACT CHANNEL CARDS (Haravan 3-Card Row)
+       * ===================================================================== */}
+      <section className="py-12 sm:py-16">
         <Container>
-          <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Book a meeting</p>
-          <div className="mt-2.5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className="lg:col-span-7 text-[36px] sm:text-[48px] font-bold tracking-[-0.04em] leading-[1.05] text-[var(--od-text)]">
-              Pick the conversation,
-              <br />
-              then the time.
-            </h2>
-            <p className="lg:col-span-5 text-[15.5px] leading-[1.6] text-[var(--od-text-muted)]">
-              Each meeting has its own agenda, so the team arrives ready for your question. Choose one, and the calendar
-              shows the times available. Every meeting runs on Google Meet.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-            {/* Left Stack: 5 Meeting Types */}
-            <fieldset className="lg:col-span-4 space-y-3">
-              <legend className="sr-only">Meeting type</legend>
-              {MEETING_TYPES.map((m) => {
-                const active = m.id === selectedMeetingId;
-                return (
-                  <label
-                    key={m.id}
-                    className={cn(
-                      "block cursor-pointer rounded-[10px] border p-5 transition-colors",
-                      active
-                        ? "border-[#D91842] bg-[var(--od-action-soft)]/55 ring-1 ring-[#D91842]/25"
-                        : "border-[var(--od-border)] bg-[var(--od-bg)] hover:border-[var(--od-border-strong)]"
-                    )}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {/* Card 1: Tư vấn giải pháp */}
+            <div className="flex flex-col justify-between rounded-[16px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-6 sm:p-7 transition-colors hover:border-[#D91842]/50">
+              <div>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--brand-red-50)] text-[#D91842]">
+                  <PhoneCall className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-[19px] font-bold text-[var(--od-text)]">
+                  {isVi ? "Tư vấn dịch vụ & Báo giá" : "Sales & Pricing Consultation"}
+                </h2>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--od-text-muted)]">
+                  {isVi
+                    ? "Tìm hiểu giải pháp đặt hàng, nhận báo giá theo số lượng chi nhánh hoặc đặt lịch demo trực tiếp."
+                    : "Explore platform features, get tailored multi-location pricing, or book a guided live demo."}
+                </p>
+                <div className="mt-4 space-y-1.5 text-[14px]">
+                  <a
+                    href={`tel:${HOTLINE_TEL}`}
+                    className="inline-flex items-center gap-2 text-[20px] font-bold text-[#D91842] hover:underline tnum"
                   >
-                    <input
-                      type="radio"
-                      name="meeting"
-                      value={m.id}
-                      checked={active}
-                      onChange={() => {
-                        setSelectedMeetingId(m.id);
-                        setBookingConfirmed(null);
-                      }}
-                      className="sr-only"
-                    />
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="text-[15.5px] font-bold text-[var(--od-text)]">{m.title}</span>
-                      <span className="font-mono text-[12px] text-[var(--od-text-muted)]">{m.minutes} min</span>
-                    </span>
-                    <span className="mt-1.5 block text-[13.5px] leading-[1.55] text-[var(--od-text-muted)]">
-                      {m.body}
-                    </span>
-                  </label>
-                );
-              })}
-            </fieldset>
-
-            {/* Right Panel: Interactive Date & Time Scheduler + Open in Calendly */}
-            <div className="lg:col-span-8 rounded-[12px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--od-border)] pb-5">
-                <div>
-                  <h3 className="text-[22px] font-bold text-[var(--od-text)]">{activeMeeting.title}</h3>
-                  <div className="mt-1 flex flex-wrap items-center gap-4 font-mono text-[12.5px] text-[var(--od-text-muted)]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5" />
-                      {activeMeeting.minutes} min
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Video className="h-3.5 w-3.5" />
-                      Google Meet
-                    </span>
-                  </div>
+                    {HOTLINE}
+                  </a>
+                  <p className="text-[13px] text-[var(--od-text-muted)]">
+                    {isVi ? "Nhánh 1 · 8h00 – 21h00 (Thứ 2 – Chủ nhật)" : "Ext. 1 · 8:00 AM – 9:00 PM (Mon – Sun)"}
+                  </p>
                 </div>
-
-                <a
-                  href={activeMeeting.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--od-action-content)] underline underline-offset-4 hover:opacity-80"
-                >
-                  <span>Open in Calendly</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
               </div>
 
-              {bookingConfirmed ? (
-                <div className="mt-8 rounded-[10px] border border-[#16a34a]/30 bg-[#5E9B2E]/10 p-6 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#3F7A1C]" />
-                  <h4 className="mt-3 text-[20px] font-bold text-[var(--od-text)]">Meeting requested</h4>
-                  <p className="mt-1.5 text-[14.5px] text-[var(--od-text-muted)]">{bookingConfirmed.summary}</p>
-                  <p className="mt-2 font-mono text-[12px] text-[var(--od-action-content)]">
-                    Reference: {bookingConfirmed.requestId}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBookingConfirmed(null);
-                      setSelectedSlot(null);
-                    }}
-                    className="mt-5 inline-flex items-center justify-center rounded-[6px] border border-[var(--od-border)] bg-[var(--od-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--od-text)] hover:bg-[var(--od-surface-subtle)] cursor-pointer"
+              <button
+                type="button"
+                onClick={() => selectTabAndScroll("sales")}
+                className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#D91842] hover:underline cursor-pointer"
+              >
+                <span>{isVi ? "Đăng ký tư vấn ngay" : "Request consultation"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Card 2: Hỗ trợ khách hàng */}
+            <div className="flex flex-col justify-between rounded-[16px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-6 sm:p-7 transition-colors hover:border-[#D91842]/50">
+              <div>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--brand-red-50)] text-[#D91842]">
+                  <Headphones className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-[19px] font-bold text-[var(--od-text)]">
+                  {isVi ? "Tổng đài hỗ trợ kỹ thuật" : "Customer Support Center"}
+                </h2>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--od-text-muted)]">
+                  {isVi
+                    ? "Dành cho thương hiệu đang vận hành hệ thống cần trợ giúp kỹ thuật, cấu hình POS, Zalo Mini App hoặc tài khoản."
+                    : "For existing customers needing technical assistance, POS/Zalo configuration, or account support."}
+                </p>
+                <div className="mt-4 space-y-1.5 text-[14px]">
+                  <a
+                    href={`tel:${HOTLINE_TEL}`}
+                    className="inline-flex items-center gap-2 text-[20px] font-bold text-[var(--od-text)] hover:text-[#D91842] tnum"
                   >
-                    Choose another time
-                  </button>
+                    {HOTLINE}
+                  </a>
+                  <p className="text-[13px] text-[var(--od-text-muted)]">
+                    {isVi ? "Nhánh 2 · Email: " : "Ext. 2 · Email: "}
+                    <a href={`mailto:${EMAIL}`} className="font-medium text-[var(--od-text)] hover:underline">
+                      {EMAIL}
+                    </a>
+                  </p>
                 </div>
-              ) : (
-                <div className="mt-6">
-                  <p className="text-[14.5px] text-[var(--od-text-muted)]">Choose a date and time below.</p>
+              </div>
 
-                  <div className="mt-5 rounded-[10px] border border-[var(--od-border)] border-t-4 border-t-[#D91842] bg-[var(--od-bg)] p-5 sm:p-6">
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-                      {/* Calendar Grid */}
-                      <div className="md:col-span-7">
-                        <div className="flex items-center justify-between">
-                          <button
-                            type="button"
-                            disabled={calendarMonthOffset <= 0}
-                            onClick={() => {
-                              setCalendarMonthOffset((o) => Math.max(0, o - 1));
-                              setSelectedDate(null);
-                              setSelectedSlot(null);
-                            }}
-                            aria-label="Previous month"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--od-border)] text-[var(--od-text)] disabled:opacity-35 cursor-pointer"
-                          >
-                            <ChevronLeft className="h-4 w-4" />
-                          </button>
-                          <p className="text-[15px] font-bold text-[var(--od-text)]">{monthLabel}</p>
-                          <button
-                            type="button"
-                            disabled={calendarMonthOffset >= 3}
-                            onClick={() => {
-                              setCalendarMonthOffset((o) => Math.min(3, o + 1));
-                              setSelectedDate(null);
-                              setSelectedSlot(null);
-                            }}
-                            aria-label="Next month"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--od-border)] text-[var(--od-text)] disabled:opacity-35 cursor-pointer"
-                          >
-                            <ChevronRight className="h-4 w-4" />
-                          </button>
-                        </div>
+              <button
+                type="button"
+                onClick={() => selectTabAndScroll("support")}
+                className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#D91842] hover:underline cursor-pointer"
+              >
+                <span>{isVi ? "Gửi yêu cầu hỗ trợ" : "Submit support request"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
 
-                        <div className="mt-4 grid grid-cols-7 gap-1 text-center font-mono text-[11px] uppercase text-[var(--od-text-muted)]">
-                          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-                            <span key={d} className="py-1">
-                              {d}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-1 grid grid-cols-7 gap-1 text-center text-[13.5px]">
-                          {Array.from({ length: firstDay }).map((_, idx) => (
-                            <span key={`empty-${idx}`} />
-                          ))}
-                          {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
-                            const selectable = isDaySelectable(day);
-                            const isSelected = selectedDate === day;
-                            return (
-                              <button
-                                key={day}
-                                type="button"
-                                disabled={!selectable}
-                                onClick={() => {
-                                  setSelectedDate(day);
-                                  setSelectedSlot(null);
-                                }}
-                                className={cn(
-                                  "h-9 w-full rounded-md font-medium transition-colors",
-                                  !selectable && "text-[var(--od-text-muted)]/35 cursor-not-allowed",
-                                  selectable &&
-                                    !isSelected &&
-                                    "bg-[var(--od-action-soft)]/50 text-[var(--od-action-content)] hover:bg-[#D91842] hover:text-white cursor-pointer",
-                                  isSelected && "bg-[#D91842] text-white font-bold cursor-pointer"
-                                )}
-                              >
-                                {day}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Time Slots + Quick Confirm */}
-                      <div className="md:col-span-5 border-t border-[var(--od-border)] pt-5 md:border-t-0 md:border-l md:pl-6 md:pt-0">
-                        <p className="text-[13.5px] font-bold text-[var(--od-text)]">
-                          {selectedDate
-                            ? new Date(viewYear, viewMonth, selectedDate).toLocaleDateString("en-US", {
-                                weekday: "long",
-                                month: "short",
-                                day: "numeric",
-                              })
-                            : "Select a weekday"}
-                        </p>
-
-                        {!selectedDate ? (
-                          <p className="mt-2 text-[13px] leading-[1.55] text-[var(--od-text-muted)]">
-                            Pick any highlighted weekday on the calendar to view available Google Meet times.
-                          </p>
-                        ) : (
-                          <div className="mt-3 space-y-2">
-                            {TIME_SLOTS.map((slot) => {
-                              const active = selectedSlot === slot;
-                              return (
-                                <button
-                                  key={slot}
-                                  type="button"
-                                  onClick={() => setSelectedSlot(slot)}
-                                  className={cn(
-                                    "w-full rounded-[6px] border px-3 py-2 text-[13px] font-semibold transition-colors cursor-pointer",
-                                    active
-                                      ? "border-[#D91842] bg-[#D91842] text-white"
-                                      : "border-[#D91842]/40 bg-[var(--od-bg)] text-[var(--od-action-content)] hover:border-[#D91842] hover:bg-[var(--od-action-soft)]/40"
-                                  )}
-                                >
-                                  {slot}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {selectedDate && selectedSlot && (
-                      <form
-                        onSubmit={handleConfirmMeeting}
-                        className="mt-6 grid grid-cols-1 gap-3 border-t border-[var(--od-border)] pt-5 sm:grid-cols-3"
-                      >
-                        <input
-                          type="text"
-                          required
-                          value={bookingName}
-                          onChange={(e) => setBookingName(e.target.value)}
-                          placeholder="Your name"
-                          className="h-[42px] rounded-[6px] border border-[var(--od-border-strong)] bg-[var(--od-bg)] px-3 text-[14px] text-[var(--od-text)] outline-none focus:border-[#D91842]"
-                        />
-                        <input
-                          type="email"
-                          required
-                          value={bookingEmail}
-                          onChange={(e) => setBookingEmail(e.target.value)}
-                          placeholder="you@brand.com"
-                          className="h-[42px] rounded-[6px] border border-[var(--od-border-strong)] bg-[var(--od-bg)] px-3 text-[14px] text-[var(--od-text)] outline-none focus:border-[#D91842]"
-                        />
-                        <button
-                          type="submit"
-                          disabled={bookingSubmitting}
-                          className="h-[42px] rounded-full bg-[#D91842] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#B8123A] disabled:opacity-60 cursor-pointer"
-                        >
-                          {bookingSubmitting ? "Confirming..." : `Confirm ${selectedSlot}`}
-                        </button>
-                      </form>
-                    )}
-                  </div>
+            {/* Card 3: Hợp tác & Truyền thông */}
+            <div className="flex flex-col justify-between rounded-[16px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-6 sm:p-7 transition-colors hover:border-[#D91842]/50">
+              <div>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--brand-red-50)] text-[#D91842]">
+                  <Handshake className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-[19px] font-bold text-[var(--od-text)]">
+                  {isVi ? "Hợp tác & Đối tác tích hợp" : "Partnerships & Media"}
+                </h2>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--od-text-muted)]">
+                  {isVi
+                    ? "Kết nối hợp tác cùng đối tác POS, cổng thanh toán, hãng giao vận 3PL, đơn vị nhượng quyền và truyền thông."
+                    : "Partner with us on POS, payment gateways, 3PL delivery networks, agency reselling, or press inquiries."}
+                </p>
+                <div className="mt-4 space-y-1.5 text-[14px]">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="inline-flex items-center gap-2 text-[18px] font-bold text-[var(--od-text)] hover:text-[#D91842]"
+                  >
+                    {EMAIL}
+                  </a>
+                  <p className="text-[13px] text-[var(--od-text-muted)]">
+                    {isVi ? "Phản hồi trong vòng 1 ngày làm việc" : "Response within 1 business day"}
+                  </p>
                 </div>
-              )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => selectTabAndScroll("partnership")}
+                className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#D91842] hover:underline cursor-pointer"
+              >
+                <span>{isVi ? "Liên hệ hợp tác" : "Discuss a partnership"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 4. #form — ONE FORM. PICK THE TOPIC. */}
-      <section id="form" className="scroll-mt-24 py-10 sm:py-16">
+      {/* =====================================================================
+       * 3. 2-COLUMN MAIN SECTION: ONLINE CONTACT FORM + OFFICE & GOOGLE MAP
+       * ===================================================================== */}
+      <section id="contact-form" className="scroll-mt-24 pb-16 sm:pb-24">
         <Container>
-          <div className="rounded-[12px] border border-[var(--od-border)] bg-[var(--od-bg)] p-7 sm:p-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Copy */}
-            <div className="lg:col-span-4 flex flex-col justify-between">
-              <div>
-                <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Send a message</p>
-                <h2 className="mt-2.5 text-[36px] sm:text-[42px] font-bold tracking-[-0.04em] leading-[1.06] text-[var(--od-text)]">
-                  One form.
-                  <br />
-                  Pick the topic.
-                </h2>
-                <p className="mt-4 text-[15px] leading-[1.6] text-[var(--od-text-muted)]">
-                  Choose a topic and include what it asks for, so the team that handles it can reply with specifics.
-                </p>
-
-                <div className="mt-8 border-t border-[var(--od-border)] pt-6">
-                  <h3 className="text-[14.5px] font-bold text-[var(--od-text)]">What happens next</h3>
-                  <ol className="mt-3 list-decimal space-y-2 pl-4 text-[14px] leading-[1.55] text-[var(--od-text-muted)]">
-                    <li>Your message goes to the team that handles your topic.</li>
-                    <li>The reply comes by email.</li>
-                  </ol>
-
-                  <a
-                    href="#book"
-                    className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--od-action-content)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    <span>Prefer to talk it through? Book a meeting</span>
-                    <ArrowUp className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+            {/* LEFT COLUMN: Contact Form (7 cols) */}
+            <div className="lg:col-span-7 rounded-[18px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-6 sm:p-8 lg:p-10">
+              <div className="flex items-center gap-2.5 text-[#D91842]">
+                <MessageSquareText className="h-5 w-5" />
+                <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em]">
+                  {isVi ? "BIỂU MẪU TRỰC TUYẾN" : "ONLINE INQUIRY FORM"}
+                </span>
               </div>
-            </div>
 
-            {/* Right Form */}
-            <div className="lg:col-span-8">
-              {formSuccessId ? (
-                <div className="rounded-[10px] border border-[#16a34a]/30 bg-[#5E9B2E]/10 p-8 text-center">
+              <h2 className="mt-2.5 text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.15] text-[var(--od-text)]">
+                {isVi ? `Gửi thông tin liên hệ cho ${BRAND}` : `Send a message to ${BRAND}`}
+              </h2>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">
+                {isVi
+                  ? "Chọn đúng nhóm nhu cầu bên dưới — bộ phận phụ trách sẽ liên hệ lại qua điện thoại hoặc email trong thời gian sớm nhất."
+                  : "Select your inquiry type below and our dedicated team will reach out by phone or email."}
+              </p>
+
+              {/* Topic Switcher Tabs */}
+              <div className="mt-6 flex flex-wrap gap-2">
+                {tabs.map((tab) => {
+                  const isActive = tab.id === activeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        setRequestId(null);
+                      }}
+                      className={cn(
+                        "rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer",
+                        isActive
+                          ? "bg-[#D91842] text-white"
+                          : "border border-[var(--od-border-soft)] bg-[var(--od-bg)] text-[var(--od-text-secondary)] hover:border-[#D91842] hover:text-[#D91842]"
+                      )}
+                    >
+                      {isVi ? tab.labelVi : tab.labelEn}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {requestId ? (
+                <div className="mt-8 rounded-[14px] border border-[#5E9B2E]/30 bg-[var(--success-bg)] p-6 sm:p-8 text-center">
                   <CheckCircle2 className="mx-auto h-11 w-11 text-[#3F7A1C]" />
-                  <h3 className="mt-3 text-[22px] font-bold text-[var(--od-text)]">Message received</h3>
-                  <p className="mt-2 text-[15px] text-[var(--od-text-muted)]">
-                    Your <strong className="text-[var(--od-text)]">{topic}</strong> inquiry has been routed to our team.
-                    You&apos;ll receive an email confirming receipt of your message.
+                  <h3 className="mt-3 text-[21px] font-bold text-[var(--od-text)]">
+                    {isVi ? "Đã tiếp nhận thông tin liên hệ!" : "Your message has been received!"}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">
+                    {isVi
+                      ? `Cảm ơn bạn đã liên hệ ${BRAND}. Chuyên viên phụ trách mục "${currentTab.labelVi}" sẽ phản hồi trong vòng 1 ngày làm việc.`
+                      : `Thank you for contacting ${BRAND}. Our ${currentTab.labelEn} specialist will respond within 1 business day.`}
                   </p>
-                  <p className="mt-2 font-mono text-[12px] text-[var(--od-action-content)]">
-                    Reference: {formSuccessId}
+                  <p className="mt-3 font-mono text-[12.5px] font-semibold text-[#D91842]">
+                    {isVi ? `Mã yêu cầu: ${requestId}` : `Reference ID: ${requestId}`}
                   </p>
                   <button
                     type="button"
                     onClick={() => {
-                      setFormSuccessId(null);
-                      setTopic("");
-                      setName("");
-                      setCompany("");
+                      setRequestId(null);
+                      setFullName("");
+                      setPhone("");
                       setEmail("");
+                      setCompany("");
                       setMessage("");
                     }}
-                    className="mt-6 inline-flex rounded-[6px] border border-[var(--od-border)] bg-[var(--od-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--od-text)] hover:bg-[var(--od-surface-subtle)] cursor-pointer"
+                    className="mt-6 inline-flex h-10 items-center justify-center rounded-full border border-[var(--od-border)] bg-[var(--od-bg)] px-5 text-[13.5px] font-semibold text-[var(--od-text)] hover:border-[#D91842] cursor-pointer"
                   >
-                    Send another message
+                    {isVi ? "Gửi thêm yêu cầu khác" : "Send another inquiry"}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleContactSubmit} noValidate className="space-y-5">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {/* Topic */}
+                <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-topic" className="block text-[13.5px] font-bold text-[var(--od-text)]">
-                        Topic
-                      </label>
-                      <select
-                        id="contact-topic"
-                        name="topic"
-                        required
-                        value={topic}
-                        onChange={(e) => {
-                          setTopic(e.target.value);
-                          setErrors((p) => ({ ...p, topic: "" }));
-                        }}
-                        aria-invalid={!!errors.topic}
-                        className={cn(
-                          "mt-1.5 h-[44px] w-full rounded-[6px] border bg-[var(--od-bg)] px-3 text-[14.5px] text-[var(--od-text)] outline-none focus:border-[#D91842]",
-                          errors.topic ? "border-red-500" : "border-[var(--od-border-strong)]"
-                        )}
-                      >
-                        <option value="">Choose a topic</option>
-                        {TOPIC_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.topic && <p className="mt-1 text-[12.5px] text-red-600">{errors.topic}</p>}
-                    </div>
-
-                    {/* Name */}
-                    <div>
-                      <label htmlFor="contact-name" className="block text-[13.5px] font-bold text-[var(--od-text)]">
-                        Name
+                      <label htmlFor="c-name" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                        {isVi ? "Họ và tên *" : "Full name *"}
                       </label>
                       <input
-                        id="contact-name"
-                        name="name"
+                        id="c-name"
                         type="text"
                         required
-                        autoComplete="name"
-                        maxLength={120}
-                        placeholder="Your name"
-                        value={name}
+                        value={fullName}
                         onChange={(e) => {
-                          setName(e.target.value);
-                          setErrors((p) => ({ ...p, name: "" }));
+                          setFullName(e.target.value);
+                          setErrors((p) => ({ ...p, fullName: "" }));
                         }}
-                        aria-invalid={!!errors.name}
+                        placeholder={isVi ? "Nguyễn Minh Anh" : "Jane Doe"}
                         className={cn(
-                          "mt-1.5 h-[44px] w-full rounded-[6px] border bg-[var(--od-bg)] px-3 text-[14.5px] text-[var(--od-text)] outline-none focus:border-[#D91842]",
-                          errors.name ? "border-red-500" : "border-[var(--od-border-strong)]"
+                          "h-11 w-full rounded-[10px] border bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]",
+                          errors.fullName ? "border-red-500" : "border-[var(--od-border-soft)]"
                         )}
                       />
-                      {errors.name && <p className="mt-1 text-[12.5px] text-red-600">{errors.name}</p>}
+                      {errors.fullName && (
+                        <p className="mt-1 text-[12px] text-red-500">{errors.fullName}</p>
+                      )}
                     </div>
 
-                    {/* Company */}
                     <div>
-                      <label htmlFor="contact-company" className="block text-[13.5px] font-bold text-[var(--od-text)]">
-                        Company (optional)
+                      <label htmlFor="c-phone" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                        {isVi ? "Số điện thoại *" : "Phone number *"}
                       </label>
                       <input
-                        id="contact-company"
-                        name="company"
-                        type="text"
-                        autoComplete="organization"
-                        maxLength={200}
-                        placeholder="Brand or company name"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        className="mt-1.5 h-[44px] w-full rounded-[6px] border border-[var(--od-border-strong)] bg-[var(--od-bg)] px-3 text-[14.5px] text-[var(--od-text)] outline-none focus:border-[#D91842]"
+                        id="c-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          setErrors((p) => ({ ...p, phone: "" }));
+                        }}
+                        placeholder={isVi ? "0901 234 567" : "+84 901 234 567"}
+                        className={cn(
+                          "h-11 w-full rounded-[10px] border bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]",
+                          errors.phone ? "border-red-500" : "border-[var(--od-border-soft)]"
+                        )}
                       />
+                      {errors.phone && (
+                        <p className="mt-1 text-[12px] text-red-500">{errors.phone}</p>
+                      )}
                     </div>
+                  </div>
 
-                    {/* Work email */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-email" className="block text-[13.5px] font-bold text-[var(--od-text)]">
-                        Work email
+                      <label htmlFor="c-email" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                        {isVi ? "Email *" : "Work email *"}
                       </label>
                       <input
-                        id="contact-email"
-                        name="email"
+                        id="c-email"
                         type="email"
                         required
-                        autoComplete="email"
-                        maxLength={254}
-                        placeholder="you@brand.com"
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
                           setErrors((p) => ({ ...p, email: "" }));
                         }}
-                        aria-invalid={!!errors.email}
+                        placeholder="name@brand.vn"
                         className={cn(
-                          "mt-1.5 h-[44px] w-full rounded-[6px] border bg-[var(--od-bg)] px-3 text-[14.5px] text-[var(--od-text)] outline-none focus:border-[#D91842]",
-                          errors.email ? "border-red-500" : "border-[var(--od-border-strong)]"
+                          "h-11 w-full rounded-[10px] border bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]",
+                          errors.email ? "border-red-500" : "border-[var(--od-border-soft)]"
                         )}
                       />
-                      {errors.email && <p className="mt-1 text-[12.5px] text-red-600">{errors.email}</p>}
+                      {errors.email && (
+                        <p className="mt-1 text-[12px] text-red-500">{errors.email}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="c-company" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                        {isVi ? "Thương hiệu / Công ty" : "Brand / Company"}
+                      </label>
+                      <input
+                        id="c-company"
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder={isVi ? "VD: Chuỗi Cà phê / Nhà hàng ABC" : "e.g. Acme F&B Group"}
+                        className="h-11 w-full rounded-[10px] border border-[var(--od-border-soft)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]"
+                      />
                     </div>
                   </div>
 
-                  {/* Message */}
                   <div>
-                    <label htmlFor="contact-message" className="block text-[13.5px] font-bold text-[var(--od-text)]">
-                      Message
+                    <label htmlFor="c-locations" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                      {isVi ? "Quy mô số lượng chi nhánh" : "Number of locations"}
                     </label>
-                    <p className="mt-1 text-[13px] text-[var(--od-text-muted)]">
-                      {TOPIC_HINTS[topic] || TOPIC_HINTS[""]}
-                    </p>
+                    <select
+                      id="c-locations"
+                      value={locations}
+                      onChange={(e) => setLocations(e.target.value)}
+                      className="h-11 w-full rounded-[10px] border border-[var(--od-border-soft)] bg-[var(--od-bg)] px-3.5 text-[14.5px] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]"
+                    >
+                      <option value="1-5">{isVi ? "1 – 5 chi nhánh" : "1 – 5 locations"}</option>
+                      <option value="6-20">{isVi ? "6 – 20 chi nhánh" : "6 – 20 locations"}</option>
+                      <option value="21-50">{isVi ? "21 – 50 chi nhánh" : "21 – 50 locations"}</option>
+                      <option value="50+">{isVi ? "Trên 50 chi nhánh" : "50+ locations"}</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="c-message" className="mb-1.5 block text-[13px] font-semibold text-[var(--od-text)]">
+                      {isVi ? "Nội dung cần hỗ trợ *" : "How can we help? *"}
+                    </label>
                     <textarea
-                      id="contact-message"
-                      name="message"
+                      id="c-message"
                       rows={4}
                       required
-                      maxLength={5000}
-                      placeholder="Tell us about your operation and what you need."
                       value={message}
                       onChange={(e) => {
                         setMessage(e.target.value);
                         setErrors((p) => ({ ...p, message: "" }));
                       }}
-                      aria-invalid={!!errors.message}
+                      placeholder={isVi ? currentTab.hintVi : currentTab.hintEn}
                       className={cn(
-                        "mt-2 w-full rounded-[6px] border bg-[var(--od-bg)] p-3 text-[14.5px] text-[var(--od-text)] outline-none focus:border-[#D91842]",
-                        errors.message ? "border-red-500" : "border-[var(--od-border-strong)]"
+                        "w-full rounded-[10px] border bg-[var(--od-bg)] p-3.5 text-[14.5px] leading-[1.55] text-[var(--od-text)] outline-none transition-colors focus:border-[#D91842]",
+                        errors.message ? "border-red-500" : "border-[var(--od-border-soft)]"
                       )}
                     />
-                    {errors.message && <p className="mt-1 text-[12.5px] text-red-600">{errors.message}</p>}
+                    {errors.message && (
+                      <p className="mt-1 text-[12px] text-red-500">{errors.message}</p>
+                    )}
                   </div>
 
-                  <p className="text-[12.5px] text-[var(--od-text-muted)]">
-                    We use your details to respond to your message. This does not subscribe you to marketing emails.
-                  </p>
-
-                  {formStatus && (
-                    <p role="alert" className="text-[13.5px] font-medium text-red-600">
-                      {formStatus}
-                    </p>
+                  {submitError && (
+                    <p className="text-[13.5px] font-medium text-red-500">{submitError}</p>
                   )}
 
-                  <div>
-                    <button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#D91842] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#B8123A] disabled:opacity-60 cursor-pointer"
-                    >
-                      {formSubmitting ? "Sending..." : "Send message"}
-                    </button>
-                    <p className="mt-2.5 text-center text-[12.5px] text-[var(--od-text-muted)]">
-                      You&apos;ll receive an email confirming receipt of your message.
-                    </p>
-                  </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D91842] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#B8123A] disabled:opacity-60 cursor-pointer"
+                  >
+                    {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                    <span>{isVi ? "Gửi thông tin liên hệ" : "Send contact request"}</span>
+                    {!submitting && <ArrowRight className="h-4 w-4" />}
+                  </button>
                 </form>
               )}
             </div>
+
+            {/* RIGHT COLUMN: Office Information + Embedded Map (5 cols) */}
+            <div className="lg:col-span-5 space-y-6">
+              {/* Head Office Card */}
+              <div className="rounded-[18px] border border-[var(--od-border-soft)] bg-[var(--od-surface)] p-6 sm:p-7">
+                <div className="flex items-center gap-2.5 text-[#D91842]">
+                  <Building2 className="h-5 w-5" />
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em]">
+                    {isVi ? "TRỤ SỞ CHÍNH · TP. HỒ CHÍ MINH" : "HEADQUARTERS · HO CHI MINH CITY"}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 text-[19px] font-bold text-[var(--od-text)]">
+                  {siteConfig.companyLegal}
+                </h3>
+                <p className="mt-1 text-[13px] font-medium text-[var(--od-text-muted)]">
+                  {isVi ? `Mã số thuế: ${siteConfig.taxId}` : `Tax ID: ${siteConfig.taxId}`}
+                </p>
+
+                <ul className="mt-5 space-y-3.5 text-[14px] text-[var(--od-text-secondary)]">
+                  <li className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D91842]" />
+                    <span>{isVi ? siteConfig.address : siteConfig.addressEn}</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D91842]" />
+                    <span>
+                      {isVi ? "Tổng đài: " : "Hotline: "}
+                      <a
+                        href={`tel:${HOTLINE_TEL}`}
+                        className="font-semibold text-[var(--od-text)] hover:text-[#D91842] tnum"
+                      >
+                        {HOTLINE}
+                      </a>
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D91842]" />
+                    <span>
+                      Email:{" "}
+                      <a
+                        href={`mailto:${EMAIL}`}
+                        className="font-semibold text-[var(--od-text)] hover:text-[#D91842]"
+                      >
+                        {EMAIL}
+                      </a>
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D91842]" />
+                    <span>
+                      {isVi
+                        ? "8h00 – 21h00 · Từ Thứ Hai đến Chủ nhật"
+                        : "8:00 AM – 9:00 PM · Monday to Sunday"}
+                    </span>
+                  </li>
+                </ul>
+
+                <a
+                  href={MAP_DIRECT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#D91842] hover:underline"
+                >
+                  <span>{isVi ? "Xem chỉ đường trên Google Maps" : "Open directions in Google Maps"}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              {/* Embedded Google Map */}
+              <div className="overflow-hidden rounded-[18px] border border-[var(--od-border-soft)] bg-[var(--od-surface)]">
+                <iframe
+                  title={isVi ? `Bản đồ văn phòng ${BRAND}` : `${BRAND} Office Map`}
+                  src={MAP_EMBED_URL}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-[290px] w-full border-0"
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* 5. #support — THREE WAYS TO REACH US */}
-      <section id="support" className="scroll-mt-24 py-14 sm:py-16">
+      {/* =====================================================================
+       * 4. QUICK EXPLORE STRIP (Haravan Bottom Action Band)
+       * ===================================================================== */}
+      <section className="border-t border-[var(--od-border-soft)] bg-[var(--od-surface)] py-12 sm:py-16">
         <Container>
-          <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Where to start</p>
-          <h2 className="mt-2.5 text-[30px] sm:text-[42px] font-bold tracking-[-0.035em] leading-[1.08] text-[var(--od-text)]">
-            Three ways to reach us.
-          </h2>
-
-          <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <article className="flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6">
-              <div>
-                <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Sales</p>
-                <h3 className="mt-2 text-[19px] font-bold text-[var(--od-text)]">Sales, pricing and quotes</h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">
-                  Tell us about your locations, channels and integrations. Choose Sales or Request a quote in the form.
-                  If you want to see the platform first, start with a live demo.
-                </p>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--od-border)] pt-4 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                <li>
-                  <a href="#book" className="inline-flex items-center gap-1 hover:underline">
-                    Book a meeting <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#form" className="inline-flex items-center gap-1 hover:underline">
-                    Go to the form <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-              </ul>
-            </article>
-
-            <article className="flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6">
-              <div>
-                <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Support</p>
-                <h3 className="mt-2 text-[19px] font-bold text-[var(--od-text)]">
-                  You&apos;re live and something needs an answer
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">
-                  Start in the knowledge base: setup, configuration and day-to-day operations are documented there. If
-                  the platform itself looks off, the status page shows the current state before you write.
-                </p>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--od-border)] pt-4 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                <li>
-                  <a
-                    href="https://docs.ordering.co/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:underline"
-                  >
-                    Knowledge base <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <Link href="/api/health" className="inline-flex items-center gap-1 hover:underline">
-                    Status page <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-              </ul>
-            </article>
-
-            <article className="flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6">
-              <div>
-                <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Partnerships</p>
-                <h3 className="mt-2 text-[19px] font-bold text-[var(--od-text)]">
-                  Agencies, resellers and technology partners
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[var(--od-text-muted)]">
-                  Build on {BRAND} for your clients, resell it under your own brand, or connect your product to the
-                  platform. The partner program covers how each one works.
-                </p>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--od-border)] pt-4 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                <li>
-                  <Link href="/solutions/agencies-resellers" className="inline-flex items-center gap-1 hover:underline">
-                    Partner program <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-              </ul>
-            </article>
-          </div>
-        </Container>
-      </section>
-
-      {/* 6. #before-you-write — SOME OF IT IS ALREADY ON THE SITE */}
-      <section id="before-you-write" className="scroll-mt-24 border-t border-[var(--od-border)] py-14 sm:py-16">
-        <Container>
-          <p className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">Before you write</p>
-          <div className="mt-2.5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
-            <h2 className="lg:col-span-7 text-[30px] sm:text-[42px] font-bold tracking-[-0.035em] leading-[1.08] text-[var(--od-text)]">
-              Some of it is already on the site.
-            </h2>
-            <p className="lg:col-span-5 text-[15.5px] leading-[1.6] text-[var(--od-text-muted)]">
-              If your question is one of these, the page answers faster than we can.
-            </p>
-          </div>
-
-          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BEFORE_YOU_WRITE_CARDS.map((card) => (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                titleVi: "Khám phá bảng giá dịch vụ",
+                titleEn: "Explore transparent pricing",
+                descVi: "So sánh các gói giải pháp phù hợp từ cửa hàng đơn lẻ đến chuỗi nhượng quyền.",
+                descEn: "Compare plans tailored for single locations up to enterprise franchise chains.",
+                href: "/pricing",
+              },
+              {
+                titleVi: "Trải nghiệm Live Demo",
+                titleEn: "Try the interactive Live Demo",
+                descVi: "Tự tay dùng thử Website đặt món, Zalo Mini App và giao diện nhận đơn thực tế.",
+                descEn: "Test the ordering storefront, Zalo Mini App, and live merchant experience.",
+                href: "/demo",
+              },
+              {
+                titleVi: "Giải pháp +4 Kênh đặt hàng",
+                titleEn: "4+ Direct Ordering Channels",
+                descVi: "Tìm hiểu cách mở rộng đơn trực tiếp 0% hoa hồng ngoài POS và sàn giao đồ ăn.",
+                descEn: "Learn how to grow commission-free direct orders across 4 branded channels.",
+                href: "/platform/ordering",
+              },
+            ].map((item) => (
               <Link
-                key={card.num}
-                href={card.href}
-                className="group flex flex-col justify-between rounded-[10px] border border-[var(--od-border)] bg-[var(--od-bg)] p-6 transition-colors hover:border-[var(--od-border-strong)] hover:bg-[var(--od-surface-subtle)]"
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col justify-between rounded-[14px] border border-[var(--od-border-soft)] bg-[var(--od-bg)] p-6 transition-colors hover:border-[#D91842]"
               >
                 <div>
-                  <span className="font-mono text-[12px] font-semibold text-[var(--od-action-content)]">
-                    {card.num}
-                  </span>
-                  <h3 className="mt-2 text-[18px] font-bold text-[var(--od-text)] group-hover:text-[var(--od-action-content)] transition-colors">
-                    {card.title}
+                  <h3 className="text-[16px] font-bold text-[var(--od-text)] group-hover:text-[#D91842]">
+                    {isVi ? item.titleVi : item.titleEn}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-[1.6] text-[var(--od-text-muted)]">{card.body}</p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[var(--od-text-muted)]">
+                    {isVi ? item.descVi : item.descEn}
+                  </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--od-action-content)]">
-                  Explore <ArrowRight className="h-3.5 w-3.5" />
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#D91842]">
+                  <span>{isVi ? "Xem chi tiết" : "Learn more"}</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 7. CLOSING DARK CTA BAND */}
-      <section className="py-16 lg:py-20">
-        <Container>
-          <div className="relative overflow-hidden rounded-[10px] bg-[#111013] px-7 py-14 sm:px-14 sm:py-[72px] flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 top-1/2 h-[634px] w-[696px] -translate-y-1/2"
-              style={{
-                background: "none",
-              }}
-            />
-
-            <div className="relative z-10 max-w-xl">
-              <h2 className="text-[32px] sm:text-[44px] font-bold tracking-[-0.035em] leading-[1.06] text-white">
-                Or see it with your own menu.
-              </h2>
-              <p className="mt-4 text-[16px] leading-[1.6] text-[#A9A8AF]">
-                A live demo of the platform, or the pricing page if that&apos;s the question you came with.
-              </p>
-            </div>
-
-            <div className="relative z-10 flex flex-wrap items-center gap-3">
-              <Link
-                href="/demo"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#D91842] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#B8123A]"
-              >
-                See a live demo
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#2A2A2E] bg-[#1B1A1F] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:border-[#6E6D75] hover:bg-[#1B1A1F]"
-              >
-                See pricing
-              </Link>
-            </div>
           </div>
         </Container>
       </section>

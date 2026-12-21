@@ -125,7 +125,7 @@ export const enMessages = {
   // Demo Form
   demo_modal_title: "Book a personalized live demo",
   demo_modal_subtitle:
-    "See how we power your branded websites, mobile apps, AI agents, kiosks, and delivery dispatch.",
+    "See how we power your 4 direct ordering channels (Website, Zalo Mini App, Mobile App & Call Center), Zone-based Delivery & Pickup routing, Loyalty, CDP, and AI Marketing.",
   form_name: "Full Name",
   form_email: "Work Email",
   form_company: "Company / Brand Name",

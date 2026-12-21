@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
 
 import {
   Dialog,
@@ -20,11 +20,12 @@ import { useUiStore } from "@/stores/ui-store";
 import useDictionaries from "@/hooks/useDictionaries";
 
 const demoSchema = z.object({
-  fullName: z.string().min(2, "Please enter your name"),
-  email: z.string().email("Please enter a valid work email"),
-  company: z.string().min(2, "Please enter your company or brand name"),
+  fullName: z.string().min(2, "Vui lòng nhập họ và tên"),
+  phone: z.string().min(8, "Vui lòng nhập số điện thoại hợp lệ"),
+  email: z.string().email("Vui lòng nhập email hợp lệ"),
+  company: z.string().min(2, "Vui lòng nhập tên công ty / thương hiệu"),
   businessType: z.string().min(1),
-  locations: z.string().min(1),
+  jobTitle: z.string().min(1),
   notes: z.string().optional(),
 });
 
@@ -45,10 +46,11 @@ export function DemoModal() {
     resolver: zodResolver(demoSchema),
     defaultValues: {
       fullName: "",
+      phone: "",
       email: "",
       company: "",
-      businessType: "restaurant",
-      locations: "2-10",
+      businessType: "single-location",
+      jobTitle: "owner-ceo",
       notes: "",
     },
   });
@@ -97,71 +99,85 @@ export function DemoModal() {
         ) : (
           <>
             <DialogHeader>
-              <div className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FDECEF] px-3 py-1 text-xs font-semibold text-[#D91842]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>
-                  {demoModalSource && demoModalSource !== "general" && !demoModalSource.includes("_")
-                    ? demoModalSource
-                    : isVi
-                      ? "0% Hoa hồng · White-label"
-                      : "Guided demo · 30 min"}
-                </span>
-              </div>
               <DialogTitle>{t.demo_modal_title}</DialogTitle>
-              <DialogDescription>{t.demo_modal_subtitle}</DialogDescription>
+              {/* <DialogDescription>{t.demo_modal_subtitle}</DialogDescription> */}
             </DialogHeader>
 
             <form onSubmit={handleSubmit(onSubmit)} className="mt-4 space-y-3.5">
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_name} *</label>
-                  <Input placeholder="Alex Chen" {...register("fullName")} />
+                  <Input placeholder={isVi ? "Nguyễn Minh Anh" : "Alex Chen"} {...register("fullName")} />
                   {errors.fullName && (
                     <p className="mt-1 text-xs text-c-error">{errors.fullName.message}</p>
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_email} *</label>
-                  <Input type="email" placeholder="alex@company.com" {...register("email")} />
-                  {errors.email && (
-                    <p className="mt-1 text-xs text-c-error">{errors.email.message}</p>
+                  <label className="mb-1 block text-xs font-semibold text-c-dark">
+                    {isVi ? "Số điện thoại" : "Phone number"} *
+                  </label>
+                  <Input
+                    type="tel"
+                    placeholder={isVi ? "0901 234 567" : "+84 901 234 567"}
+                    {...register("phone")}
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-c-error">{errors.phone.message}</p>
                   )}
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_company} *</label>
-                <Input placeholder="UrbanBite Group" {...register("company")} />
-                {errors.company && (
-                  <p className="mt-1 text-xs text-c-error">{errors.company.message}</p>
-                )}
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_email} *</label>
+                  <Input type="email" placeholder="name@brand.vn" {...register("email")} />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-c-error">{errors.email.message}</p>
+                  )}
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-c-dark">
+                    {isVi ? "Chức danh" : "Job Title"}
+                  </label>
+                  <div className="relative">
+                    <select
+                      {...register("jobTitle")}
+                      className="flex h-11 w-full appearance-none rounded-[8px] border border-[#D9D9DD] bg-white pl-3.5 pr-10 text-sm text-[#151417] focus:border-[#151417] focus:outline-none"
+                    >
+                      <option value="owner-ceo">{isVi ? "Chủ quán / Founder / CEO" : "Owner / Founder / CEO"}</option>
+                      <option value="operations">{isVi ? "Giám đốc vận hành (COO / Ops)" : "VP / Head of Operations"}</option>
+                      <option value="marketing">{isVi ? "Giám đốc Marketing / Tăng trưởng" : "Marketing / Growth Lead"}</option>
+                      <option value="it-digital">{isVi ? "Công nghệ / Chuyển đổi số (IT)" : "IT / Digital Transformation"}</option>
+                      <option value="store-manager">{isVi ? "Quản lý cửa hàng / Khu vực" : "Store / Area Manager"}</option>
+                      <option value="franchise">{isVi ? "Quản lý nhượng quyền / Chuỗi" : "Franchise / Expansion Manager"}</option>
+                      <option value="other">{isVi ? "Khác" : "Other"}</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6D75]" />
+                  </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_business_type}</label>
-                  <select
-                    {...register("businessType")}
-                    className="flex h-11 w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3 text-sm text-[#151417] focus:border-[#151417] focus:outline-none"
-                  >
-                    <option value="restaurant">{isVi ? "Nhà hàng / Quán cà phê" : "Restaurant / Cafe"}</option>
-                    <option value="franchise">{isVi ? "Chuỗi / Nhượng quyền" : "Franchise / Chain"}</option>
-                    <option value="marketplace">{isVi ? "Sàn giao hàng đa gian hàng" : "Delivery Marketplace"}</option>
-                    <option value="retail">{isVi ? "Siêu thị / Bán lẻ" : "Grocery / Retail"}</option>
-                    <option value="agency">{isVi ? "Agency / Đội kỹ thuật" : "Agency / Dev Team"}</option>
-                  </select>
+                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_company} *</label>
+                  <Input placeholder={isVi ? "VD: Chuỗi F&B ABC" : "UrbanBite Group"} {...register("company")} />
+                  {errors.company && (
+                    <p className="mt-1 text-xs text-c-error">{errors.company.message}</p>
+                  )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_locations}</label>
-                  <select
-                    {...register("locations")}
-                    className="flex h-11 w-full rounded-[8px] border border-[#D9D9DD] bg-white px-3 text-sm text-[#151417] focus:border-[#151417] focus:outline-none"
-                  >
-                    <option value="1">1</option>
-                    <option value="2-10">2 – 10</option>
-                    <option value="11-50">11 – 50</option>
-                    <option value="50+">50+</option>
-                  </select>
+                  <label className="mb-1 block text-xs font-semibold text-c-dark">{t.form_business_type}</label>
+                  <div className="relative">
+                    <select
+                      {...register("businessType")}
+                      className="flex h-11 w-full appearance-none rounded-[8px] border border-[#D9D9DD] bg-white pl-3.5 pr-10 text-sm text-[#151417] focus:border-[#151417] focus:outline-none"
+                    >
+                      <option value="single-location">{isVi ? "Cửa hàng đơn lẻ" : "Single location"}</option>
+                      <option value="enterprise">{isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise"}</option>
+                      <option value="franchises">{isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises"}</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6D75]" />
+                  </div>
                 </div>
               </div>
 
@@ -170,8 +186,8 @@ export function DemoModal() {
                 <Textarea
                   placeholder={
                     isVi
-                      ? "VD: Website thương hiệu, App iOS/Android, Kiosk tại quầy, tích hợp POS..."
-                      : "e.g. Branded ordering site, native apps, WhatsApp AI agent, Toast POS sync..."
+                      ? "VD: Website đặt hàng, Zalo Mini App, App di động, giao hàng theo Zone, tích hợp POS..."
+                      : "e.g. Branded website, Zalo Mini App, mobile app, zone routing, POS sync..."
                   }
                   {...register("notes")}
                 />
