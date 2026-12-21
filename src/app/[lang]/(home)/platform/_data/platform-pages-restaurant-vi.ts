@@ -99,7 +99,7 @@ const RESTAURANT_WEBSITE_CATEGORIES_VI: PlatformFeatureCategory[] = [
       { title: "Phân hạng thành viên", description: "Chương trình hạng thành viên tự động tri ân khách hàng quay lại.", href: "/products#operate" },
       { title: "Thẻ quà tặng (Gift cards)", description: "Bán thẻ quà tặng để khách sử dụng hoặc tặng bạn bè đổi đơn.", href: "/products#operate" },
       { title: "Giới thiệu bạn bè", description: "Khách chia sẻ link giới thiệu; khi bạn bè đặt đơn, cả hai cùng nhận điểm hoặc ưu đãi.", href: "/products#operate" },
-      { title: "Thiết lập SEO chuẩn", description: "Tùy chỉnh tiêu đề, mô tả và đường dẫn URL cho toàn trang, món ăn và danh mục.", href: "/platform/ordering-web#seo" },
+      { title: "SEO, AEO & GEO nhà hàng", description: "Tối ưu hiển thị trên Google Search, Google Maps và các công cụ AI (ChatGPT, Gemini, Perplexity) cho toàn trang, món ăn và chi nhánh.", href: "/platform/seo-aeo-geo" },
     ],
   },
   {
@@ -137,7 +137,7 @@ const WEBSITE_ONLY_TITLES_VI = new Set([
   "Liên kết trực tiếp tới chi nhánh",
   "SEO & mạng xã hội theo chi nhánh",
   "Nền tảng đa quốc gia",
-  "Thiết lập SEO chuẩn",
+  "SEO, AEO & GEO nhà hàng",
   "Quản lý nội dung (CMS)",
   "Tên miền riêng & chứng chỉ SSL",
 ]);
@@ -181,7 +181,7 @@ const ZALO_EXCLUDED_TITLES_VI = new Set([
   "SEO & mạng xã hội theo chi nhánh",
   "Nền tảng đa quốc gia",
   "Phân hạng thành viên",
-  "Thiết lập SEO chuẩn",
+  "SEO, AEO & GEO nhà hàng",
   "Quản lý nội dung (CMS)",
   "Tên miền riêng & chứng chỉ SSL",
   "Chống bot tự động",

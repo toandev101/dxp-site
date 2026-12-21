@@ -378,7 +378,7 @@ export function CdpMarketingView() {
 
               <p className="mt-5 max-w-[540px] text-[17.5px] sm:text-[19px] leading-[1.55] text-white/90">
                 {isVi
-                  ? "Hợp nhất dữ liệu khách hàng 360° (CDP/GDP) từ POS và +6 kênh đặt hàng, kết hợp AI Marketing Automation tự động soạn lịch chiến dịch Zalo ZNS, Email, SMS, Push và Social giúp kéo khách quay lại bền vững."
+                  ? "Hợp nhất dữ liệu khách hàng 360° (CDP/GDP) từ POS và +4 kênh đặt hàng, kết hợp AI Marketing Automation tự động soạn lịch chiến dịch Zalo ZNS, Email, SMS, Push và Social giúp kéo khách quay lại bền vững."
                   : "Unify 360° guest profiles (CDP/GDP) across POS and digital channels, paired with AI Marketing Automation that drafts and sends targeted Email, SMS, Zalo ZNS, Push, and social campaigns automatically."}
               </p>
 
@@ -758,7 +758,7 @@ export function CdpMarketingView() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-[14px] text-[var(--od-text-muted)]">
             <span>{isVi ? "Kết nối đồng bộ cùng:" : "Works seamlessly with:"}</span>
             <Link href="/platform/ordering" className="font-semibold text-[#D91842] hover:underline">
-              {isVi ? "+6 Kênh đặt hàng" : "6+ Ordering Channels"}
+              {isVi ? "+4 Kênh đặt hàng" : "4+ Ordering Channels"}
             </Link>
             <span>·</span>
             <Link href="/platform/reputation-management" className="font-semibold text-[#D91842] hover:underline">

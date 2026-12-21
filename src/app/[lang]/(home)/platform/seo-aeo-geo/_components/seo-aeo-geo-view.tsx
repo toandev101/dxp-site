@@ -556,7 +556,7 @@ export function SeoAeoGeoView() {
             </Link>
             <span>·</span>
             <Link href="/platform/ordering" className="font-semibold text-[#D91842] hover:underline">
-              {isVi ? "+6 Kênh đặt hàng" : "6+ Ordering Channels"}
+              {isVi ? "+4 Kênh đặt hàng" : "4+ Ordering Channels"}
             </Link>
           </div>
         </Container>

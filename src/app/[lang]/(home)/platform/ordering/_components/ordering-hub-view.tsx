@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   ArrowRight,
-  Bot,
   Check,
   CheckCircle2,
   Globe,
@@ -11,7 +10,6 @@ import {
   Layers,
   Loader2,
   MessageCircle,
-  Monitor,
   Smartphone,
   Sparkles,
   Zap,
@@ -222,6 +220,7 @@ const CHANNELS: ChannelItem[] = [
       footerEn: "100% owned guest data & analytics",
     },
   },
+  /* Temporarily hidden: Self-Ordering Kiosk (ordering-kiosk)
   {
     id: "ordering-kiosk",
     num: "04",
@@ -276,9 +275,10 @@ const CHANNELS: ChannelItem[] = [
       footerEn: "Simultaneous receipt print & KDS fire",
     },
   },
+  */
   {
     id: "ordering-call-center",
-    num: "05",
+    num: "04",
     icon: Headphones,
     badgeVi: "Tổng đài chuỗi",
     badgeEn: "Phone Console",
@@ -330,6 +330,7 @@ const CHANNELS: ChannelItem[] = [
       footerEn: "Zero manual card-number handling",
     },
   },
+  /* Temporarily hidden: AI Ordering Agents (ai-ordering-agents)
   {
     id: "ai-ordering-agents",
     num: "06",
@@ -384,6 +385,7 @@ const CHANNELS: ChannelItem[] = [
       footerEn: "Seamless human handoff whenever needed",
     },
   },
+  */
 ];
 
 export function OrderingHubView() {
@@ -423,7 +425,7 @@ export function OrderingHubView() {
           company: company.trim(),
           locations,
           notes: `Channels: ${selectedChannels.join(", ")}`,
-          source: "platform_ordering_6_channels",
+          source: "platform_ordering_4_channels",
         }),
       });
       const data = await res.json();
@@ -466,8 +468,8 @@ export function OrderingHubView() {
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>
                   {isVi
-                    ? `${BRAND} ORDERING · +6 KÊNH ĐẶT HÀNG`
-                    : `${BRAND} ORDERING · 6+ DIRECT CHANNELS`}
+                    ? `${BRAND} ORDERING · +4 KÊNH ĐẶT HÀNG`
+                    : `${BRAND} ORDERING · 4+ DIRECT CHANNELS`}
                 </span>
               </div>
 
@@ -479,8 +481,8 @@ export function OrderingHubView() {
 
               <p className="mt-5 max-w-[540px] text-[17.5px] sm:text-[19px] leading-[1.55] text-white/90">
                 {isVi
-                  ? "Hợp nhất Website, Zalo Mini App, App di động, Kiosk tại quầy, Tổng đài đặt hàng và AI Ordering Agents trên cùng một thực đơn, một luồng đẩy POS/Bếp và 0% hoa hồng đơn hàng."
-                  : "Unify your Restaurant Website, Zalo Mini App, Native Mobile App, Self-Ordering Kiosk, Call Center, and AI Ordering Agents on one live menu, one POS/KDS pipeline, and 0% commission."}
+                  ? "Hợp nhất Website, Zalo Mini App, App di động và Tổng đài đặt hàng trên cùng một thực đơn, một luồng đẩy POS/Bếp và 0% hoa hồng đơn hàng."
+                  : "Unify your Restaurant Website, Zalo Mini App, Native Mobile App, and Call Center on one live menu, one POS/KDS pipeline, and 0% commission."}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -496,19 +498,19 @@ export function OrderingHubView() {
                   href="#channels"
                   className="inline-flex h-[52px] items-center justify-center rounded-full border border-white/40 px-6 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-white/10"
                 >
-                  {isVi ? "Xem chi tiết 6 kênh" : "Explore all 6 channels"}
+                  {isVi ? "Xem chi tiết 4 kênh" : "Explore all 4 channels"}
                 </a>
               </div>
             </div>
 
-            {/* Right Visual: 6-Channel Omnichannel Hub Card */}
+            {/* Right Visual: 4-Channel Omnichannel Hub Card */}
             <div className="lg:col-span-6">
               <div className="rounded-[20px] bg-[#111013] border border-white/15 p-5 sm:p-6 shadow-[0_24px_60px_rgba(17,16,19,0.38)]">
                 <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#5E9B2E]" />
                     <span className="text-[13.5px] font-semibold text-white">
-                      {isVi ? "Trung tâm tiếp nhận +6 kênh đặt hàng" : "6-Channel Omnichannel Hub"}
+                      {isVi ? "Trung tâm tiếp nhận +4 kênh đặt hàng" : "4-Channel Omnichannel Hub"}
                     </span>
                   </div>
                   <span className="tnum rounded-full bg-white/10 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#86C556]">
@@ -516,8 +518,8 @@ export function OrderingHubView() {
                   </span>
                 </div>
 
-                {/* 6 Mini Channel Tiles */}
-                <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {/* 4 Mini Channel Tiles */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
                   {CHANNELS.map((ch) => {
                     const Icon = ch.icon;
                     return (
@@ -574,15 +576,15 @@ export function OrderingHubView() {
                 stat: "+22%",
                 title: isVi ? "Tăng giá trị đơn trung bình" : "Higher average check size",
                 desc: isVi
-                  ? "Gợi ý combo, topping thông minh đồng nhất trên Web, Zalo, App, Kiosk và AI."
-                  : "Consistent smart upsells and modifier prompts across web, app, kiosk, and AI.",
+                  ? "Gợi ý combo, topping thông minh đồng nhất trên Web, Zalo, App và Tổng đài."
+                  : "Consistent smart upsells and modifier prompts across web, Zalo, app, and call center.",
               },
               {
                 stat: "1",
                 title: isVi ? "Thực đơn & luồng vận hành duy nhất" : "Single menu & POS pipeline",
                 desc: isVi
-                  ? "Cập nhật giá hoặc báo hết món 1 lần — tự động đồng bộ tức thì cả 6 kênh."
-                  : "Update prices or 86 an item once—syncs instantly across all 6 channels.",
+                  ? "Cập nhật giá hoặc báo hết món 1 lần — tự động đồng bộ tức thì cả 4 kênh."
+                  : "Update prices or 86 an item once—syncs instantly across all 4 channels.",
               },
             ].map((item) => (
               <div key={item.title} className="flex items-start gap-4">
@@ -625,7 +627,7 @@ export function OrderingHubView() {
         <Container>
           <div className="max-w-[740px]">
             <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#D91842]">
-              {isVi ? "CHI TIẾT +6 KÊNH ĐẶT HÀNG" : "ALL 6 ORDERING CHANNELS"}
+              {isVi ? "CHI TIẾT +4 KÊNH ĐẶT HÀNG" : "ALL 4 ORDERING CHANNELS"}
             </p>
             <h2 className="mt-3 text-[32px] sm:text-[42px] font-bold tracking-[-0.025em] leading-[1.1] text-[var(--od-text)]">
               {isVi
@@ -634,8 +636,8 @@ export function OrderingHubView() {
             </h2>
             <p className="mt-4 text-[16.5px] leading-[1.6] text-[var(--od-text-muted)]">
               {isVi
-                ? "Bật từng kênh theo giai đoạn phát triển hoặc kích hoạt đồng thời cả 6 kênh — toàn bộ đều dùng chung thực đơn, chương trình thành viên và bảng điều khiển vận hành."
-                : "Launch one channel today or activate all six together—every channel shares the same catalog, loyalty wallet, and merchant operations."}
+                ? "Bật từng kênh theo giai đoạn phát triển hoặc kích hoạt đồng thời cả 4 kênh — toàn bộ đều dùng chung thực đơn, chương trình thành viên và bảng điều khiển vận hành."
+                : "Launch one channel today or activate all four together—every channel shares the same catalog, loyalty wallet, and merchant operations."}
             </p>
           </div>
 
@@ -758,8 +760,8 @@ export function OrderingHubView() {
             </p>
             <h2 className="mt-3 text-[30px] sm:text-[40px] font-bold tracking-[-0.02em] leading-[1.12] text-[var(--od-text)]">
               {isVi
-                ? "6 kênh đặt hàng. 1 bộ não vận hành phía sau."
-                : "6 ordering channels. 1 operational core behind them."}
+                ? "4 kênh đặt hàng. 1 bộ não vận hành phía sau."
+                : "4 ordering channels. 1 operational core behind them."}
             </h2>
             <p className="mt-3.5 text-[16px] leading-[1.6] text-[var(--od-text-muted)]">
               {isVi
@@ -773,8 +775,8 @@ export function OrderingHubView() {
               {
                 title: isVi ? "Quản lý thực đơn & giá tập trung" : "Centralized Menu & Pricing",
                 body: isVi
-                  ? "Chỉnh sửa món, combo, khung giờ bán hoặc tạm ẩn món hết hàng một lần trên Dashboard — cập nhật tức thì cả Website, Zalo, App, Kiosk, Tổng đài và AI."
-                  : "Edit dishes, combos, dayparts, or 86 out-of-stock items once in the Dashboard—updates propagate across all 6 channels immediately.",
+                  ? "Chỉnh sửa món, combo, khung giờ bán hoặc tạm ẩn món hết hàng một lần trên Dashboard — cập nhật tức thì cả Website, Zalo, App và Tổng đài."
+                  : "Edit dishes, combos, dayparts, or 86 out-of-stock items once in the Dashboard—updates propagate across all 4 channels immediately.",
               },
               {
                 title: isVi ? "Đồng bộ POS, KDS & Giao vận 3PL" : "Direct POS, KDS & 3PL Sync",
@@ -785,8 +787,8 @@ export function OrderingHubView() {
               {
                 title: isVi ? "Hồ sơ khách hàng & Loyalty hợp nhất" : "Unified Guest Data & Loyalty",
                 body: isVi
-                  ? "Khách đặt ở Website, tích điểm ở Zalo Mini App và đổi quà trên Kiosk hay App di động đều dùng chung một ví điểm và lịch sử đơn hàng."
-                  : "Guests earn points on Web, redeem rewards on Zalo Mini App or Kiosk, and build one unified CDP profile across every location.",
+                  ? "Khách đặt ở Website, tích điểm ở Zalo Mini App và đổi quà trên App di động đều dùng chung một ví điểm và lịch sử đơn hàng."
+                  : "Guests earn points on Web, redeem rewards on Zalo Mini App or Mobile App, and build one unified CDP profile across every location.",
               },
             ].map((pillar) => (
               <div
@@ -881,7 +883,7 @@ export function OrderingHubView() {
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5 lg:pt-2">
               <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#F9D0D8]">
-                {isVi ? "TRIỂN KHAI +6 KÊNH ĐẶT HÀNG" : "LAUNCH ALL 6 CHANNELS"}
+                {isVi ? "TRIỂN KHAI +4 KÊNH ĐẶT HÀNG" : "LAUNCH ALL 4 CHANNELS"}
               </p>
               <h2 className="mt-3 text-[34px] sm:text-[44px] font-bold tracking-[-0.025em] leading-[1.1] text-white">
                 {isVi
@@ -896,8 +898,8 @@ export function OrderingHubView() {
               <ul className="mt-6 space-y-3 text-[15px] text-white/90">
                 {[
                   isVi
-                    ? "0% hoa hồng đơn hàng trên cả 6 kênh"
-                    : "0% order commission across all 6 channels",
+                    ? "0% hoa hồng đơn hàng trên cả 4 kênh"
+                    : "0% order commission across all 4 channels",
                   isVi
                     ? "Dùng chung 1 thực đơn, 1 kho và 1 ví Loyalty"
                     : "Shared live menu, inventory & loyalty wallet",
