@@ -292,11 +292,11 @@ export function Header() {
         <Container className="flex min-h-[46px] flex-wrap items-center justify-center gap-x-4 gap-y-1.5 py-2 text-center">
           <p className="text-[13.5px] font-medium text-[var(--ink)]">
             {isVi
-              ? "Bộ AI Agents đã chính thức ra mắt!"
-              : "AI Agents Suite are now available!"}
+              ? "Trợ lý AI chạy marketing cả tháng chỉ trong vài phút đã chính thức ra mắt!"
+              : "AI that builds a month of restaurant marketing in minutes are now available!"}
           </p>
           <Link
-            href="/platform/ai"
+            href="/platform/ai-marketing"
             className="inline-flex h-[28px] items-center justify-center rounded-full border border-[var(--ink)] px-3.5 text-[12.5px] font-medium text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--ink)] hover:text-[var(--canvas)] whitespace-nowrap"
           >
             {isVi ? "Khám phá ngay" : "Check it out"}

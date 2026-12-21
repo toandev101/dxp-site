@@ -28,30 +28,30 @@ export function OloValueDemoSection() {
   const pillars = isVi
     ? [
         {
-          title: "Thu hút khách hàng trực tiếp",
-          desc: "Biến khách từ sàn giao đồ ăn và tại quán thành khách hàng trực tiếp qua Website, Zalo Mini App và App thương hiệu — 0% hoa hồng đơn hàng.",
+          title: "Mở rộng +4 kênh đặt hàng trực tiếp (0% hoa hồng)",
+          desc: "Chủ động tăng đơn ngoài POS và sàn giao đồ ăn với Website, Zalo Mini App, App di động thương hiệu riêng và Tổng đài đặt hàng — tất cả đồng bộ trên một thực đơn duy nhất.",
         },
         {
-          title: "Tăng tần suất quay lại",
-          desc: "Tự động tích điểm, gửi ưu đãi cá nhân hóa qua Zalo ZNS, Push và Email dựa trên lịch sử gọi món thực tế của từng thực khách.",
+          title: "Điều tuyến Delivery & Pick Up chuẩn xác theo Zone",
+          desc: "Định vị tọa độ GPS Lat/Long theo bản đồ Polygon Zone, tự động đẩy đơn về đúng chi nhánh phụ trách, bảo toàn cam kết giao nóng và cân tải giờ cao điểm cho chuỗi đa điểm.",
         },
         {
-          title: "Tăng giá trị đơn trung bình",
-          desc: "Gợi ý combo và topping thông minh ngay trên giỏ hàng, Kiosk tại quầy và AI Ordering Agents giúp nâng giá trị đơn thêm 18–24%.",
+          title: "Tự động kéo khách quay lại với Loyalty, CDP & AI Marketing",
+          desc: "Tích điểm thành viên xuyên suốt mọi kênh, hợp nhất hồ sơ thực khách 360° (CDP) và để AI Marketing tự soạn, lên lịch chiến dịch Zalo ZNS, Email, SMS, Push tăng doanh thu lặp lại.",
         },
       ]
     : [
         {
-          title: "Drive acquisition",
-          desc: "Convert third-party and walk-in diners into direct guests with branded web ordering, Zalo Mini App, and mobile apps at 0% commission.",
+          title: "Expand with 4 direct ordering channels (0% commission)",
+          desc: "Capture direct orders beyond POS and food apps with your branded Website, Zalo Mini App, Native Mobile App, and Call Center—unified on one live menu.",
         },
         {
-          title: "Increase frequency",
-          desc: "Bring guests back more often with unified loyalty, automated win-back campaigns, and personalized offers powered by real order history.",
+          title: "Smart Zone-Based Delivery & Pickup routing",
+          desc: "Pinpoint guest GPS Lat/Long against custom store polygons, route tickets straight to the right branch POS, protect hot-delivery SLAs, and load-balance peak rush.",
         },
         {
-          title: "Grow check average",
-          desc: "Lift basket size by 18–24% with smart upsells, modifier prompts, in-store kiosks, and conversational AI ordering agents.",
+          title: "Automate repeat growth with Loyalty, CDP & AI Marketing",
+          desc: "Unify omnichannel rewards and 360° guest profiles (CDP), then let AI Marketing draft and schedule personalized Zalo ZNS, Email, SMS, and Push campaigns on autopilot.",
         },
       ];
 

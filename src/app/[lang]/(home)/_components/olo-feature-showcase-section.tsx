@@ -17,34 +17,6 @@ import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
 import useDictionaries from "@/hooks/useDictionaries";
 
-const PARTNER_TAG_COLORS: Record<string, string> = {
-  "Thanh toán": "text-[#D91842]",
-  "Giao hàng": "text-[#00994D]",
-  POS: "text-[#E85D04]",
-  "Tổng đài": "text-[#0284C7]",
-  "SMS/ZNS": "text-[#2563EB]",
-  Email: "text-[#7C3AED]",
-};
-
-const PARTNER_LOGOS = [
-  { name: "MoMo", tag: "Thanh toán" },
-  { name: "ShopeePay", tag: "Thanh toán" },
-  { name: "ZaloPay", tag: "Thanh toán" },
-  { name: "VietQR", tag: "Thanh toán" },
-  { name: "Ahamove", tag: "Giao hàng" },
-  { name: "GrabExpress", tag: "Giao hàng" },
-  { name: "GreenSMExpress", tag: "Giao hàng" },
-  { name: "KiotViet", tag: "POS" },
-  { name: "iPOS", tag: "POS" },
-  { name: "Dcorp R-Keeper", tag: "POS" },
-  { name: "OMICALL", tag: "Tổng đài" },
-  { name: "eSMS", tag: "SMS/ZNS" },
-  { name: "VietGuys", tag: "SMS/ZNS" },
-  { name: "Resend", tag: "Email" },
-  { name: "Amazon SES", tag: "Email" },
-  { name: "Mailchimp", tag: "Email" },
-];
-
 function DarkPillCta({ href, label }: { href: string; label: string }) {
   return (
     <Link
@@ -295,53 +267,41 @@ export function OloFeatureShowcaseSection() {
       </section>
 
       {/* =====================================================================
-       * Mid-page Partners / Integrations Marquee (Olo Soft Ice Band)
+       * Mid-page Retention & Growth Bridge Band -> Loyalty · CDP · AI Marketing
        * ===================================================================== */}
       <section className="bg-[var(--canvas-soft)] py-16 sm:py-20 lg:py-24">
         <Container className="text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D91842]">
-            {isVi ? "ĐỐI TÁC TÍCH HỢP" : "PARTNERS"}
+            {isVi ? "TĂNG TRƯỞNG & GIỮ CHÂN KHÁCH HÀNG" : "RETENTION & GROWTH"}
           </p>
-          <h2 className="mt-3 text-[30px] sm:text-[38px] lg:text-[44px] font-medium tracking-[-0.02em] leading-[1.12] text-[var(--ink)]">
+          <h2 className="mx-auto mt-3 max-w-[860px] text-[28px] sm:text-[36px] lg:text-[42px] font-medium tracking-[-0.02em] leading-[1.15] text-[var(--ink)]">
             {isVi
-              ? "Kết nối sẵn với công cụ bạn đang dùng"
-              : "Connect with the tools you already use"}
+              ? "Có đơn hàng mới chỉ là bước đầu. Giữ chân khách quay lại mới tạo ra lợi nhuận bền vững."
+              : "Winning the first order is just the start. Turning guests into regulars is where profit grows."}
           </h2>
-        </Container>
+          <p className="mx-auto mt-4 max-w-[680px] text-[16.5px] sm:text-[18px] leading-[1.58] text-[var(--ink-2)]">
+            {isVi
+              ? "Kết hợp Loyalty, CDP Marketing Automation và AI Marketing để tự động kéo khách quay lại trên mọi kênh."
+              : "Combine Loyalty, CDP Marketing Automation, and AI Marketing to automatically drive repeat visits across every channel."}
+          </p>
 
-        <div className="mt-10 sm:mt-12 overflow-hidden opero-marquee-mask">
-          <div className="opero-marquee-track items-center gap-6 px-6">
-            {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, idx) => (
-              <div
-                key={`${partner.name}-${idx}`}
-                className="flex shrink-0 items-center gap-3 rounded-[12px] border border-[var(--line-soft)] bg-[var(--canvas)] px-6 py-4"
+          {/* <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            {[
+              { label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty", href: "/integrations/loyalty" },
+              { label: "CDP Marketing Automation", href: "/platform/cdp-marketing-automation" },
+              { label: "AI Marketing", href: "/platform/ai-marketing" },
+            ].map((pill) => (
+              <Link
+                key={pill.href}
+                href={pill.href}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-soft)] bg-[var(--canvas)] px-4 py-2 text-[13.5px] font-semibold text-[var(--ink)] transition-colors hover:border-[#D91842] hover:text-[#D91842]"
               >
-                <span
-                  className={`text-[18px] font-bold tracking-tight ${
-                    PARTNER_TAG_COLORS[partner.tag] ?? "text-[var(--ink)]"
-                  }`}
-                >
-                  {partner.name}
-                </span>
-                <span className="rounded-full bg-[var(--canvas-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-mute)]">
-                  {partner.tag}
-                </span>
-              </div>
+                <span>{pill.label}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             ))}
-          </div>
-        </div>
-
-        {/* <Container className="mt-10 text-center">
-          <Link
-            href="/integrations"
-            className="group inline-flex h-[50px] items-center justify-center gap-3 rounded-full border border-[var(--ink)] bg-transparent px-7 text-[15px] font-semibold text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--ink)] hover:text-[var(--canvas)]"
-          >
-            <span>
-              {isVi ? "Tìm hiểu hệ sinh thái tích hợp OPERO" : "Learn more about OPERO Connect"}
-            </span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-          </Link>
-        </Container> */}
+          </div> */}
+        </Container>
       </section>
 
       {/* =====================================================================
