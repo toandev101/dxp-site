@@ -77,8 +77,14 @@ export function Footer() {
       title: isVi ? "Tối ưu vận hành" : "Streamline Operations",
       list: [
         {
-          label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant",
+          label: isVi ? "Bảng điều khiển (Dashboard)" : "Ordering Merchant",
           href: "/platform/ordering-merchant",
+        },
+        {
+          label: isVi
+            ? "Giao hàng & Mang về theo Zone"
+            : "Zone-Based Delivery & Pickup",
+          href: "/platform/zone-routing",
         },
         {
           label: isVi ? "Vận hành đa chi nhánh" : "Multi-location ops",
@@ -127,6 +133,14 @@ export function Footer() {
         // },
       ],
     },
+    {
+      title: isVi ? "Dành cho" : "Restaurants",
+      list: [
+        { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
+        { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
+        { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
+      ],
+    },
     // {
     //   title: "OPERO AI",
     //   list: [
@@ -155,16 +169,15 @@ export function Footer() {
     // },
   ];
 
-  // Nhóm 2: Giải pháp, Tài nguyên, Công ty (+ cột Theo dõi chúng tôi qua)
+  // Các mục Công ty đặt gọn dưới badge trạng thái hệ thống
+  const companyQuickLinks = [
+    { label: isVi ? `Về ${siteConfig.name}` : `About ${siteConfig.name}`, href: "/company/about" },
+    { label: isVi ? "Bảng giá" : "Pricing", href: "/pricing" },
+    { label: isVi ? "Liên hệ" : "Contact", href: "/contact" },
+  ];
+
+  // Nhóm 2 (tạm ẩn)
   const groupTwo: FooterSection[] = [
-    {
-      title: isVi ? "Dành cho" : "Restaurants",
-      list: [
-        { label: isVi ? "Cửa hàng đơn lẻ" : "Single location", href: "/solutions/restaurants" },
-        { label: isVi ? "Cho Chuỗi cửa hàng" : "For Enterprise", href: "/solutions/enterprise" },
-        { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
-      ],
-    },
     // {
     //   title: isVi ? "Tài nguyên" : "Resources",
     //   list: [
@@ -178,16 +191,6 @@ export function Footer() {
     //     { label: isVi ? "Câu hỏi thường gặp (FAQ)" : "FAQ", href: "/#faq" },
     //   ],
     // },
-    {
-      title: isVi ? "Công ty" : "Company",
-      list: [
-        { label: isVi ? `Về ${siteConfig.name}` : `About ${siteConfig.name}`, href: "/company/about" },
-        { label: isVi ? "Tích hợp" : "Integrations", href: "/integrations" },
-        { label: isVi ? "Bảng giá" : "Pricing", href: "/pricing" },
-        // { label: isVi ? "Nhà phát triển & API" : "Developers & API", href: "/developers" },
-        { label: isVi ? "Liên hệ" : "Contact", href: "/contact" },
-      ],
-    },
   ];
 
   const socialChannels = [
@@ -212,14 +215,20 @@ export function Footer() {
                 ? "Nền tảng vận hành số toàn diện cho chuỗi và thương hiệu F&B. Website, App, Zalo Mini App, Loyalty, POS & giao vận."
                 : "The digital operating platform for F&B brands and local commerce. Websites, Apps, Loyalty, POS, and delivery."}
             </p>
-            <Link
-              href="/api/health"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--success-bg)] px-3 py-1.5 text-[12.5px] font-semibold text-[var(--success)] transition-opacity duration-150 hover:opacity-85"
+            <nav
+              aria-label={isVi ? "Liên kết công ty" : "Company links"}
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[13.5px] font-medium text-[var(--od-text-muted)]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#5E9B2E]" aria-hidden="true" />
-              <span>{isVi ? "Hệ thống hoạt động ổn định" : "All systems operational"}</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
+              {companyQuickLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
           {/* Right 9 Columns: Mobile Accordion (collapsed by default) + Desktop 2-Group 4-Col Grid */}
@@ -342,29 +351,32 @@ export function Footer() {
               </div>
 
               {/* Nhóm 2 */}
-              <div className="border-t border-[var(--od-border-soft)] pt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
-                {groupTwo.map((section) => (
-                  <div key={section.title}>
-                    <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
-                      {section.title}
-                    </h3>
-                    <ul className="mt-4 space-y-2.5">
-                      {section.list.map((item) => (
-                        <li key={item.label}>
-                          <Link
-                            href={item.href}
-                            className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
-                          >
-                            <span>{item.label}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              {groupTwo.length > 0 && (
+                <div className="border-t border-[var(--od-border-soft)] pt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
+                  {groupTwo.map((section) => (
+                    <div key={section.title}>
+                      <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
+                        {section.title}
+                      </h3>
+                      <ul className="mt-4 space-y-2.5">
+                        {section.list.map((item) => (
+                          <li key={item.label}>
+                            <Link
+                              href={item.href}
+                              className="inline-flex items-center gap-2 text-[13.5px] text-[var(--od-text-muted)] transition-colors duration-150 hover:text-[var(--od-action-content)]"
+                            >
+                              <span>{item.label}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
 
                 {/* Cột 4 Nhóm 2: Theo dõi chúng tôi qua */}
-                <div>
+                {/* <div>
                   <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">
                     {isVi ? "Theo dõi chúng tôi qua" : "Follow us on"}
                   </h3>
@@ -383,8 +395,7 @@ export function Footer() {
                       </li>
                     ))}
                   </ul>
-                </div>
-              </div>
+                </div> */}
             </div>
           </div>
         </div>

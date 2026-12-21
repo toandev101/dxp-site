@@ -118,7 +118,13 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
           summary: isVi ? "Mọi quy trình phía sau từng đơn hàng." : "Everything behind every order.",
           links: [
             {
-              label: isVi ? "Ứng dụng nhận đơn cửa hàng" : "Ordering Merchant",
+              label: isVi
+                ? "Giao hàng & Mang về theo Zone"
+                : "Zone-Based Delivery & Pickup",
+              href: "/platform/zone-routing",
+            },
+            {
+              label: isVi ? "Bảng điều khiển (Dashboard)" : "Ordering Merchant",
               href: "/platform/ordering-merchant",
             },
             {
@@ -137,16 +143,16 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
             //   label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
             //   href: "/platform/third-party-delivery",
             // },
-            {
-              label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
-              href: "/integrations/analytics",
-            },
           ],
         },
         {
           eyebrow: isVi ? "Nâng tầm trải nghiệm" : "Guest Experiences",
           summary: isVi ? "Giữ chân và thấu hiểu thực khách." : "Retain and delight every guest.",
           links: [
+            {
+              label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
+              href: "/integrations/analytics",
+            },
             {
               label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty",
               href: "/integrations/loyalty",
@@ -159,10 +165,11 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
               label: "AI Marketing",
               href: "/platform/ai-marketing",
             },
-            {
-              label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
-              href: "/platform/reputation-management",
-            },
+            
+            // {
+            //   label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
+            //   href: "/platform/reputation-management",
+            // },
           ],
         },
         // {
