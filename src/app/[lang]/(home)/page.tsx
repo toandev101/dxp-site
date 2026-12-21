@@ -35,9 +35,9 @@ export default function HomePage() {
       {/* 4. 5 Feature Collages (Ordering, Kiosk/Catering, Payments, Delivery, CDP/AI) + Mid-Page Partners Marquee */}
       <OloFeatureShowcaseSection />
       {/* 5. Case Studies Carousel (Soft Rose-Tint Band) */}
-      <OloCaseStudiesSection />
+      {/* <OloCaseStudiesSection /> */}
       {/* 6. Resources / Blog Editorial Grid (Dark Charcoal Band) */}
-      <OloResourcesSection />
+      {/* <OloResourcesSection /> */}
     </>
   );
 }
