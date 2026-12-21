@@ -125,9 +125,9 @@ export const viMessages: Dictionary = {
   footer_col_company: "Công ty",
 
   // Demo Form
-  demo_modal_title: "Đặt lịch demo trực tiếp 1-1",
+  demo_modal_title: "Đặt lịch demo",
   demo_modal_subtitle:
-    "Khám phá cách hệ thống vận hành website, ứng dụng di động, AI Agent, Kiosk và điều phối giao hàng cho thương hiệu của bạn.",
+    "Trải nghiệm trực tiếp +4 kênh đặt hàng thương hiệu riêng (Website, Zalo Mini App, App, Tổng đài), điều tuyến Delivery & Pick Up theo Zone, Loyalty, CDP và AI Marketing cho chuỗi F&B của bạn.",
   form_name: "Họ và tên",
   form_email: "Email công việc",
   form_company: "Tên công ty / Thương hiệu",
