@@ -77,14 +77,14 @@ export function Footer() {
       title: isVi ? "Tối ưu vận hành" : "Streamline Operations",
       list: [
         {
-          label: isVi ? "Bảng điều khiển (Dashboard)" : "Ordering Merchant",
-          href: "/platform/ordering-merchant",
-        },
-        {
           label: isVi
             ? "Giao hàng & Mang về theo Zone"
             : "Zone-Based Delivery & Pickup",
           href: "/platform/zone-routing",
+        },
+        {
+          label: isVi ? "Bảng điều khiển (Dashboard)" : "Ordering Merchant",
+          href: "/platform/ordering-merchant",
         },
         {
           label: isVi ? "Vận hành đa chi nhánh" : "Multi-location ops",
@@ -94,23 +94,23 @@ export function Footer() {
           label: isVi ? "Quản lý giao hàng" : "Delivery Management",
           href: "/platform/ordering-delivery",
         },
-        {
-          label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
-          href: "/platform/driver-app",
-        },
-        {
-          label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
-          href: "/platform/third-party-delivery",
-        },
-        {
-          label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
-          href: "/integrations/analytics",
-        },
+        // {
+        //   label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
+        //   href: "/platform/driver-app",
+        // },
+        // {
+        //   label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
+        //   href: "/platform/third-party-delivery",
+        // },
       ],
     },
     {
       title: isVi ? "Nâng tầm trải nghiệm" : "Guest Experiences",
       list: [
+        {
+          label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
+          href: "/integrations/analytics",
+        },
         {
           label: isVi ? "Tích điểm thành viên (Loyalty)" : "Loyalty",
           href: "/integrations/loyalty",
@@ -123,10 +123,10 @@ export function Footer() {
           label: "AI Marketing",
           href: "/platform/ai-marketing",
         },
-        {
-          label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
-          href: "/platform/reputation-management",
-        },
+        // {
+        //   label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
+        //   href: "/platform/reputation-management",
+        // },
         // {
         //   label: isVi ? "Thanh toán & VietQR" : "Payments & VietQR",
         //   href: "/integrations/payments",
