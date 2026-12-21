@@ -46,15 +46,31 @@ export function Footer() {
     {
       title: isVi ? "Tăng đơn hàng" : "Increase Orders",
       list: [
-        { label: isVi ? "+6 Kênh đặt hàng" : "Online Ordering", href: "/platform/ordering" },
         {
-          label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
-          href: "/platform/catering",
+          label: isVi ? "Website Đặt Hàng Nhà Hàng" : "Restaurant Ordering Website",
+          href: "/platform/restaurant-website",
         },
         {
-          label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
-          href: "/platform/seo-aeo-geo",
+          label: isVi ? "Zalo Mini App Nhà Hàng" : "Restaurant Zalo Mini App",
+          href: "/platform/restaurant-zalo-mini-app",
         },
+        {
+          label: isVi ? "Ứng Dụng Di Động Thương Hiệu Riêng" : "Branded Mobile App",
+          href: "/platform/restaurant-app",
+        },
+        {
+          label: isVi ? "Phần Mềm Tổng Đài Đặt Hàng (Call Center)" : "Ordering Call Center",
+          href: "/platform/ordering-call-center",
+        },
+        // { label: isVi ? "+4 Kênh đặt hàng" : "Online Ordering", href: "/platform/ordering" },
+        // {
+        //   label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
+        //   href: "/platform/catering",
+        // },
+        // {
+        //   label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
+        //   href: "/platform/seo-aeo-geo",
+        // },
       ],
     },
     {
@@ -98,6 +114,10 @@ export function Footer() {
           href: "/platform/cdp-marketing-automation",
         },
         {
+          label: "AI Marketing",
+          href: "/platform/ai-marketing",
+        },
+        {
           label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
           href: "/platform/reputation-management",
         },
@@ -107,32 +127,32 @@ export function Footer() {
         // },
       ],
     },
-    {
-      title: "OPERO AI",
-      list: [
-        {
-          label: isVi ? "Giới thiệu Bộ 4 AI" : "OPERO AI Suite",
-          href: "/platform/ai",
-          badge: isVi ? "Mới" : "New",
-        },
-        {
-          label: isVi ? "OPERO Copilot (AI vận hành)" : "OPERO Copilot (AI Ops)",
-          href: "/platform/ai-copilot",
-        },
-        {
-          label: isVi ? "AI đặt món" : "AI Ordering Agents",
-          href: "/platform/ai-ordering-agents",
-        },
-        {
-          label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
-          href: "/platform/ai-reservation",
-        },
-        {
-          label: "AI Marketing",
-          href: "/platform/ai-marketing",
-        },
-      ],
-    },
+    // {
+    //   title: "OPERO AI",
+    //   list: [
+    //     {
+    //       label: isVi ? "Giới thiệu Bộ 4 AI" : "OPERO AI Suite",
+    //       href: "/platform/ai",
+    //       badge: isVi ? "Mới" : "New",
+    //     },
+    //     {
+    //       label: isVi ? "OPERO Copilot (AI vận hành)" : "OPERO Copilot (AI Ops)",
+    //       href: "/platform/ai-copilot",
+    //     },
+    //     {
+    //       label: isVi ? "AI đặt món" : "AI Ordering Agents",
+    //       href: "/platform/ai-ordering-agents",
+    //     },
+    //     {
+    //       label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
+    //       href: "/platform/ai-reservation",
+    //     },
+    //     {
+    //       label: "AI Marketing",
+    //       href: "/platform/ai-marketing",
+    //     },
+    //   ],
+    // },
   ];
 
   // Nhóm 2: Giải pháp, Tài nguyên, Công ty (+ cột Theo dõi chúng tôi qua)
@@ -145,19 +165,19 @@ export function Footer() {
         { label: isVi ? "Cho Chuỗi nhượng quyền" : "For Franchises", href: "/solutions/franchises" },
       ],
     },
-    {
-      title: isVi ? "Tài nguyên" : "Resources",
-      list: [
-        { label: "Blog", href: "/blog" },
-        { label: isVi ? "Câu chuyện khách hàng" : "Success stories", href: "/customers" },
-        { label: isVi ? "Trải nghiệm demo" : "Live demos", href: "/demo" },
-        {
-          label: isVi ? "Công cụ tính lợi nhuận" : "Profit calculator",
-          href: "/resources/profit-calculator",
-        },
-        { label: isVi ? "Câu hỏi thường gặp (FAQ)" : "FAQ", href: "/#faq" },
-      ],
-    },
+    // {
+    //   title: isVi ? "Tài nguyên" : "Resources",
+    //   list: [
+    //     { label: "Blog", href: "/blog" },
+    //     { label: isVi ? "Câu chuyện khách hàng" : "Success stories", href: "/customers" },
+    //     { label: isVi ? "Trải nghiệm demo" : "Live demos", href: "/demo" },
+    //     {
+    //       label: isVi ? "Công cụ tính lợi nhuận" : "Profit calculator",
+    //       href: "/resources/profit-calculator",
+    //     },
+    //     { label: isVi ? "Câu hỏi thường gặp (FAQ)" : "FAQ", href: "/#faq" },
+    //   ],
+    // },
     {
       title: isVi ? "Công ty" : "Company",
       list: [
@@ -290,7 +310,11 @@ export function Footer() {
             {/* Desktop & Tablet 2-Group 4-Column Grid (>= 640px) */}
             <div className="hidden sm:block space-y-10">
               {/* Nhóm 1 */}
-              <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+              <div
+                className={`grid grid-cols-2 gap-8 ${
+                  groupOne.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"
+                }`}
+              >
                 {groupOne.map((section) => (
                   <div key={section.title}>
                     <h3 className="text-[13.5px] font-semibold text-[var(--od-text)]">

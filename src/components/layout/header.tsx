@@ -15,8 +15,30 @@ import { cn } from "@/lib/utils";
 
 export type MegaKey = "platform" | "solutions" | "resources";
 
-/** Official OPERO D01 "Orbit" Logo Lockup (BRAND.md §2) */
+/** Official OPERO D01 "Orbit" Logo Lockup (BRAND.md §2), or DXP Software logo when LOGO_DXP_SOFTWARE_ON=true */
 export function BrandLogo({ forceDark = false, size = "md" }: { forceDark?: boolean; size?: "md" | "lg" }) {
+  const { theme } = useTheme();
+  const isDarkSurface = forceDark || theme === "dark";
+
+  if (siteConfig.logoDxpSoftwareOn) {
+    return (
+      <Link
+        href="/"
+        aria-label="DXP Software"
+        className="inline-flex items-center shrink-0 py-1 transition-opacity duration-150 hover:opacity-90"
+      >
+        <img
+          src={isDarkSurface ? "/brand/dxp-software-logo-white.png" : "/brand/dxp-soft-ai-logo.webp"}
+          alt="DXP Software"
+          className={cn(
+            "w-auto shrink-0 object-contain select-none",
+            size === "lg" ? "h-8 sm:h-9" : "h-[28px] sm:h-[30px]"
+          )}
+        />
+      </Link>
+    );
+  }
+
   return (
     <Link
       href="/"
@@ -59,20 +81,36 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
       columns: [
         {
           eyebrow: isVi ? "Tăng đơn hàng" : "Increase Orders",
-          summary: isVi ? "Mở rộng kênh đặt hàng cho khách." : "Capture more direct orders.",
+          summary: isVi ? "Mở rộng thêm 4 kênh đặt hàng." : "Expand with 4 more ordering channels.",
           links: [
             {
-              label: isVi ? "+6 Kênh đặt hàng" : "Online Ordering",
-              href: "/platform/ordering",
+              label: isVi ? "Website Đặt Hàng Nhà Hàng" : "Restaurant Ordering Website",
+              href: "/platform/restaurant-website",
             },
             {
-              label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
-              href: "/platform/catering",
+              label: isVi ? "Zalo Mini App Nhà Hàng" : "Restaurant Zalo Mini App",
+              href: "/platform/restaurant-zalo-mini-app",
             },
             {
-              label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
-              href: "/platform/seo-aeo-geo",
+              label: isVi ? "Ứng Dụng Di Động Thương Hiệu Riêng" : "Branded Mobile App",
+              href: "/platform/restaurant-app",
             },
+            {
+              label: isVi ? "Phần Mềm Tổng Đài Đặt Hàng (Call Center)" : "Ordering Call Center",
+              href: "/platform/ordering-call-center",
+            },
+            // {
+            //   label: isVi ? "+4 Kênh đặt hàng" : "Online Ordering",
+            //   href: "/platform/ordering",
+            // },
+            // {
+            //   label: isVi ? "Đặt tiệc | Đơn nhóm lớn" : "Catering | Large Group Ordering",
+            //   href: "/platform/catering",
+            // },
+            // {
+            //   label: isVi ? "SEO, AEO & GEO nhà hàng" : "Restaurant SEO, AEO & GEO",
+            //   href: "/platform/seo-aeo-geo",
+            // },
           ],
         },
         {
@@ -91,14 +129,14 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
               label: isVi ? "Quản lý giao hàng" : "Delivery Management",
               href: "/platform/ordering-delivery",
             },
-            {
-              label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
-              href: "/platform/driver-app",
-            },
-            {
-              label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
-              href: "/platform/third-party-delivery",
-            },
+            // {
+            //   label: isVi ? "App tài xế & điều phối" : "Driver App & dispatch",
+            //   href: "/platform/driver-app",
+            // },
+            // {
+            //   label: isVi ? "Giao hàng bên thứ ba (3PL)" : "Third-party delivery",
+            //   href: "/platform/third-party-delivery",
+            // },
             {
               label: isVi ? "Phân tích & báo cáo" : "Analytics & Reporting",
               href: "/integrations/analytics",
@@ -118,53 +156,57 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
               href: "/platform/cdp-marketing-automation",
             },
             {
+              label: "AI Marketing",
+              href: "/platform/ai-marketing",
+            },
+            {
               label: isVi ? "Quản lý đánh giá & phản hồi" : "Reputation Management",
               href: "/platform/reputation-management",
             },
           ],
         },
-        {
-          eyebrow: "OPERO AI",
-          summary: isVi ? "Bộ 4 trợ lý AI cho vận hành & tăng trưởng." : "AI agents for ops & growth.",
-          links: [
-            {
-              label: isVi ? "AI vận hành (OPERO Copilot)" : "OPERO Copilot (AI Ops)",
-              href: "/platform/ai-copilot",
-              badge: isVi ? "Mới" : "New",
-            },
-            {
-              label: isVi ? "AI đặt món" : "AI Ordering Agents",
-              href: "/platform/ai-ordering-agents",
-            },
-            {
-              label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
-              href: "/platform/ai-reservation",
-            },
-            {
-              label: "AI Marketing",
-              href: "/platform/ai-marketing",
-            },
-          ],
-        },
+        // {
+        //   eyebrow: "OPERO AI",
+        //   summary: isVi ? "Bộ 4 trợ lý AI cho vận hành & tăng trưởng." : "AI agents for ops & growth.",
+        //   links: [
+        //     {
+        //       label: isVi ? "AI vận hành (OPERO Copilot)" : "OPERO Copilot (AI Ops)",
+        //       href: "/platform/ai-copilot",
+        //       badge: isVi ? "Mới" : "New",
+        //     },
+        //     {
+        //       label: isVi ? "AI đặt món" : "AI Ordering Agents",
+        //       href: "/platform/ai-ordering-agents",
+        //     },
+        //     {
+        //       label: isVi ? "AI đặt bàn" : "AI Reservation Agents",
+        //       href: "/platform/ai-reservation",
+        //     },
+        //     {
+        //       label: "AI Marketing",
+        //       href: "/platform/ai-marketing",
+        //     },
+        //   ],
+        // },
       ],
-      // promo: {
-      //   eyebrow: isVi ? "Mới trên nền tảng" : "New in platform",
-      //   title: "AI Ordering Agents",
-      //   description: isVi
-      //     ? "Cho phép khách đặt món qua hội thoại trực tiếp trên hạ tầng của bạn."
-      //     : "Let customers order through conversation, on your infrastructure.",
-      //   cta: isVi ? "Khám phá AI đặt món" : "Explore AI ordering",
-      //   href: "/platform/ai-ordering-agents",
-      //   chat: isVi
-      //     ? {
-      //         q: "Cho mình 2 pizza pepperoni giao tới 14 Nguyễn Huệ lúc 19h",
-      //         a: "Đã nhận đơn. 420.000đ, giao lúc 19:00. Thanh toán qua thẻ đuôi 4412 nhé?",
-      //       }
-      //     : {
-      //         q: "Two pepperoni pizzas to 14 Elm St at 7",
-      //         a: "Done. $36.90, delivery 7:00 pm. Pay with card ending 4412?",
-      //       },
-      // },
+      promo: {
+        eyebrow: isVi ? "Mới trên nền tảng" : "New in platform",
+        title: "AI Marketing",
+        description: isVi
+          ? "Tự động lên lịch chiến dịch cả tháng — soạn sẵn Email, Zalo ZNS, SMS và bài Social đúng giọng thương hiệu."
+          : "Build a full month of restaurant marketing in seconds—auto-drafted Email, SMS, Zalo ZNS & social posts in your brand voice.",
+        cta: isVi ? "Khám phá AI Marketing" : "Explore AI Marketing",
+        href: "/platform/ai-marketing",
+        chat: isVi
+          ? {
+              q: "Lên chiến dịch kéo khách tối Thứ 5 cho combo Lẩu Nấm.",
+              a: "Đã soạn xong Email, Zalo ZNS & bài Facebook kèm mã giảm 15%. Lên lịch gửi 16:00 nhé?",
+            }
+          : {
+              q: "Create a Thursday dinner promo for our Spicy Ramen combo.",
+              a: "Done. Drafted Email, SMS & Instagram posts with a 15% code. Schedule for 4:00 PM?",
+            },
+      },
     },
     solutions: {
       variant: "dropdown",
@@ -230,7 +272,7 @@ export function Header() {
   const navDropdowns: { key: MegaKey; labelEn: string; labelVi: string }[] = [
     { key: "platform", labelEn: "Solutions", labelVi: "Giải pháp" },
     { key: "solutions", labelEn: "Restaurants", labelVi: "Dành cho" },
-    { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
+    // { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
   ];
 
   const megaMenus = getMegaMenus(isVi);
@@ -337,13 +379,13 @@ export function Header() {
               );
             })}
 
-            <Link
+            {/* <Link
               href="/integrations"
               onMouseEnter={() => setOpenMega(null)}
               className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
             >
               {isVi ? "Tích hợp" : "Integrations"}
-            </Link>
+            </Link> */}
 
             <Link
               href="/company/about"

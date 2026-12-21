@@ -96,12 +96,12 @@ export function AiCopilotView() {
       bullets: isVi
         ? [
             "Tạo mã khuyến mãi có điều kiện (khung giờ, chi nhánh, hạng thành viên) trong 10 giây",
-            "Cập nhật mô tả món, gắn nhãn “Mới / Bán chạy” hàng loạt trên cả 6 kênh",
+            "Cập nhật mô tả món, gắn nhãn “Mới / Bán chạy” hàng loạt trên cả 4 kênh",
             "Tự động kiểm tra xung đột khuyến mãi trước khi kích hoạt",
           ]
         : [
             "Drafts targeted promo rules (daypart, branch, VIP tier) in 10 seconds",
-            "Bulk-updates dish descriptions, tags, and availability across all 6 channels",
+            "Bulk-updates dish descriptions, tags, and availability across all 4 channels",
             "Checks for overlapping discount conflicts before publishing",
           ],
     },
@@ -198,7 +198,7 @@ export function AiCopilotView() {
       ],
       stepsEn: [
         "Trigger: KDS Avg Prep Time > 18 min for 10 consecutive minutes",
-        "Action 1: Auto-pad delivery ETA by +10 min across all 6 channels",
+        "Action 1: Auto-pad delivery ETA by +10 min across all 4 channels",
         "Action 2: Send instant alert to the assigned Shift Manager",
       ],
       actionVi: "Kiểm tra & Bật quy trình tự động",

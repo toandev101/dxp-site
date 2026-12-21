@@ -99,7 +99,7 @@ const RESTAURANT_WEBSITE_CATEGORIES: PlatformFeatureCategory[] = [
       { title: "Loyalty levels", description: "Tiered loyalty programs that reward repeat customers.", href: "/products#operate" },
       { title: "Gift cards", description: "Sell gift cards that customers redeem on their orders.", href: "/products#operate" },
       { title: "Referral invitations", description: "Customers invite friends with a link; when a friend signs up, both earn points or money.", href: "/products#operate" },
-      { title: "SEO settings", description: "Titles, descriptions, and URLs for your platform, products, and categories.", href: "/platform/ordering-web#seo" },
+      { title: "Restaurant SEO, AEO & GEO", description: "Optimize visibility on Google Search, Google Maps, and AI answer engines (ChatGPT, Gemini, Perplexity) for your site, dishes, and locations.", href: "/platform/seo-aeo-geo" },
     ],
   },
   {
@@ -137,7 +137,7 @@ const WEBSITE_ONLY_TITLES = new Set([
   "Direct store links",
   "Store SEO and social links",
   "Multi-country platform",
-  "SEO settings",
+  "Restaurant SEO, AEO & GEO",
   "Content management",
   "Custom domain and SSL",
 ]);
@@ -181,7 +181,7 @@ const ZALO_EXCLUDED_TITLES = new Set([
   "Store SEO and social links",
   "Multi-country platform",
   "Loyalty levels",
-  "SEO settings",
+  "Restaurant SEO, AEO & GEO",
   "Content management",
   "Custom domain and SSL",
   "Bot protection",

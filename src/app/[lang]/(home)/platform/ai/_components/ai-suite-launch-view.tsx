@@ -71,7 +71,7 @@ const AGENTS: AgentSpec[] = [
     href: "/platform/ai-copilot",
     bulletsVi: [
       "Truy vấn doanh thu, biên lợi nhuận & cảnh báo Pulse 24/7",
-      "Tạo mã ưu đãi, ẩn món hết hàng loạt trên cả 6 kênh",
+      "Tạo mã ưu đãi, ẩn món hết hàng loạt trên cả 4 kênh",
       "Human-in-the-Loop: luôn duyệt trước khi áp dụng thật",
     ],
     bulletsEn: [

@@ -6,6 +6,10 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  env: {
+    LOGO_DXP_SOFTWARE_ON: process.env.LOGO_DXP_SOFTWARE_ON ?? "",
+  },
+
   images: {
     minimumCacheTTL: process.env.IMAGE_CACHE_TTL ? Number(process.env.IMAGE_CACHE_TTL) : 2678400,
     remotePatterns: [

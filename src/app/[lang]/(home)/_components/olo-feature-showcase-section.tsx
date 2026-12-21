@@ -58,18 +58,18 @@ export function OloFeatureShowcaseSection() {
             <div className="lg:col-span-5">
               <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-medium tracking-[-0.02em] leading-[1.1] text-[var(--ink)]">
                 {isVi
-                  ? "Mở rộng thêm 6 kênh đặt hàng trực tiếp ngoài POS & Food Apps."
-                  : "Add 6 direct ordering channels beyond your POS & food apps."}
+                  ? "Mở rộng thêm 4 kênh đặt hàng trực tiếp ngoài POS & Food Apps."
+                  : "Add 4 direct ordering channels beyond your POS & food apps."}
               </h2>
               <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.55] text-[var(--ink-2)]">
                 {isVi
-                  ? "Không chỉ dừng ở POS tại quầy hay sàn giao đồ ăn. Kích hoạt đồng bộ Website, Zalo Mini App, App di động, Kiosk, Tổng đài và AI đặt món mang trọn thương hiệu của bạn — 0% hoa hồng, gợi ý bán kèm thông minh và đổ thẳng về bếp."
-                  : "Go beyond in-store POS and third-party food apps. Launch branded Website, Zalo Mini App, Mobile App, Kiosk, Call Center, and AI ordering channels—at 0% commission, synced straight to your kitchen."}
+                  ? "Không chỉ dừng ở POS tại quầy hay sàn giao đồ ăn. Kích hoạt đồng bộ Website, Zalo Mini App, App di động và Tổng đài mang trọn thương hiệu của bạn — 0% hoa hồng, gợi ý bán kèm thông minh và đổ thẳng về bếp."
+                  : "Go beyond in-store POS and third-party food apps. Launch branded Website, Zalo Mini App, Mobile App, and Call Center ordering channels—at 0% commission, synced straight to your kitchen."}
               </p>
               <div className="mt-8">
                 <DarkPillCta
                   href="/platform/ordering"
-                  label={isVi ? "Khám phá thêm 6 kênh đặt hàng" : "Explore 6+ ordering channels"}
+                  label={isVi ? "Khám phá thêm 4 kênh đặt hàng" : "Explore 4+ ordering channels"}
                 />
               </div>
             </div>

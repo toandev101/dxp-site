@@ -9,11 +9,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isVi = lang === "vi";
   return buildPageMetadata({
     title: isVi
-      ? "+6 Kênh Đặt Hàng Trực Tiếp — Website, Zalo Mini App, App, Kiosk, Tổng đài & AI"
-      : "6+ Direct Ordering Channels — Web, Zalo Mini App, Mobile App, Kiosk, Call Center & AI",
+      ? "+4 Kênh Đặt Hàng Trực Tiếp — Website, Zalo Mini App, App & Tổng đài"
+      : "4+ Direct Ordering Channels — Web, Zalo Mini App, Mobile App & Call Center",
     description: isVi
-      ? "Hợp nhất cả 6 kênh đặt hàng trên một nền tảng OPERO: Website nhà hàng, Zalo Mini App, Mobile App iOS/Android, Kiosk tự phục vụ, Tổng đài đặt hàng và AI Ordering Agents."
-      : "Unify all 6 direct ordering channels on OPERO: Restaurant Website, Zalo Mini App, Native Mobile App, Self-Ordering Kiosk, Call Center, and AI Ordering Agents.",
+      ? "Hợp nhất cả 4 kênh đặt hàng trên một nền tảng OPERO: Website nhà hàng, Zalo Mini App, Mobile App iOS/Android và Tổng đài đặt hàng."
+      : "Unify all 4 direct ordering channels on OPERO: Restaurant Website, Zalo Mini App, Native Mobile App, and Ordering Call Center.",
     path: "/platform/ordering",
   });
 }
