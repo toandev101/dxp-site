@@ -313,7 +313,7 @@ export function OloValueDemoSection() {
                     {isVi
                       ? "Bằng việc gửi biểu mẫu, bạn đồng ý với "
                       : "By submitting this form, you agree to OPERO's "}
-                    <Link href="/demo" className="underline hover:text-[#151417]">
+                    <Link href="/legal/privacy" className="underline hover:text-[#151417]">
                       {isVi ? "Chính sách bảo mật" : "Privacy Notice"}
                     </Link>
                     .

@@ -5,7 +5,7 @@ import { MenuMobile } from "./menu-mobile";
 import { Footer } from "./footer";
 import { DemoModal } from "@/components/common/demo-modal";
 import { SearchModal } from "@/components/common/search-modal";
-import { FloatingChatWidget } from "@/components/common/floating-chat-widget";
+import { FloatingZaloWidget } from "@/components/common/floating-zalo-widget";
 
 export function LayoutClient({ children }: { children: React.ReactNode }) {
   return (
@@ -16,7 +16,7 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
       <Footer />
       <DemoModal />
       <SearchModal />
-      <FloatingChatWidget />
+      <FloatingZaloWidget />
     </div>
   );
 }

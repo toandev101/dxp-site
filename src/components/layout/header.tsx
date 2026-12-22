@@ -13,7 +13,7 @@ import { useUiStore } from "@/stores/ui-store";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export type MegaKey = "platform" | "solutions" | "resources";
+export type MegaKey = "platform" | "solutions" | "resources" | "company";
 
 /** Official OPERO D01 "Orbit" Logo Lockup (BRAND.md §2), or DXP Software logo when LOGO_DXP_SOFTWARE_ON=true */
 export function BrandLogo({ forceDark = false, size = "md" }: { forceDark?: boolean; size?: "md" | "lg" }) {
@@ -243,19 +243,17 @@ export function getMegaMenus(isVi: boolean): Record<MegaKey, MegaMenuConfig> {
         },
       ],
     },
-    // company: {
-    //   variant: "dropdown",
-    //   columns: [
-    //     {
-    //       eyebrow: "Company",
-    //       summary: "About & contact.",
-    //       links: [
-    //         { label: `About ${siteConfig.name}`, href: "/company/about" },
-    //         { label: "Contact", href: "/contact" },
-    //       ],
-    //     },
-    //   ],
-    // },
+    company: {
+      variant: "dropdown",
+      columns: [
+        {
+          links: [
+            { label: isVi ? "Giới thiệu" : "About Us", href: "/company/about" },
+            { label: isVi ? "Liên hệ" : "Contact", href: "/contact" },
+          ],
+        },
+      ],
+    },
   };
 }
 
@@ -279,6 +277,7 @@ export function Header() {
   const navDropdowns: { key: MegaKey; labelEn: string; labelVi: string }[] = [
     { key: "platform", labelEn: "Solutions", labelVi: "Giải pháp" },
     { key: "solutions", labelEn: "Restaurants", labelVi: "Dành cho" },
+    { key: "company", labelEn: "About", labelVi: "Về OPERO" },
     // { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
   ];
 
@@ -395,14 +394,6 @@ export function Header() {
             </Link> */}
 
             <Link
-              href="/company/about"
-              onMouseEnter={() => setOpenMega(null)}
-              className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
-            >
-              {isVi ? "Về OPERO" : "About"}
-            </Link>
-
-            <Link
               href="/pricing"
               onMouseEnter={() => setOpenMega(null)}
               className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium text-[var(--od-text)] transition-colors duration-150 hover:text-[var(--brand-red)] hover:bg-[var(--od-surface-subtle)]"
@@ -416,6 +407,7 @@ export function Header() {
         <div className="hidden xl:flex shrink-0 items-center gap-2">
           <LanguageSwitcher className="h-[40px] min-w-[40px] justify-center rounded-full border-[var(--od-border)] bg-[var(--od-bg)] text-[var(--od-text)] text-[13px] font-semibold px-2.5 shrink-0 whitespace-nowrap" />
 
+          {/* Dark mode toggle hidden — Light mode only
           <button
             type="button"
             onClick={toggleTheme}
@@ -424,6 +416,7 @@ export function Header() {
           >
             {theme === "dark" ? <Sun className="h-[16px] w-[16px]" /> : <Moon className="h-[16px] w-[16px]" />}
           </button>
+          */}
 
           <button
             type="button"
