@@ -35,8 +35,8 @@ export function OloHeroSection() {
 
             <p className="mt-5 max-w-[540px] text-[18px] sm:text-[20px] leading-[1.48] text-white/90 font-normal">
               {isVi
-                ? "Giảm phụ thuộc sàn giao đồ ăn với +4 kênh đặt hàng thương hiệu riêng, tự động kéo khách quay lại bằng CDP Marketing Automation và tối ưu vận hành 24/7 cùng Bộ 4 AI Agents (Copilot, Đặt món, Đặt bàn, Marketing)."
-                : "Break free from marketplace commissions with 4+ direct ordering channels, automate repeat sales via CDP Marketing Automation, and run 24/7 with 4 AI Agents for ops, ordering, reservations, and marketing."}
+                ? "Giảm phụ thuộc sàn giao đồ ăn với +4 kênh đặt hàng thương hiệu riêng, điều tuyến Delivery & Pick Up chuẩn xác theo Zone, và tự động kéo khách quay lại bằng Loyalty, CDP & AI Marketing."
+                : "Break free from marketplace commissions with 4 direct ordering channels, route Delivery & Pickup accurately by GPS Zone, and automate repeat revenue with Loyalty, CDP & AI Marketing."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -101,8 +101,8 @@ export function OloHeroSection() {
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <span className="text-[14px] font-semibold text-white">
                 {isVi
-                  ? "OPERO — +4 Kênh đặt hàng · CDP · Bộ 4 AI Agents (0:22)"
-                  : "OPERO — 4+ Ordering Channels · CDP · 4 AI Agents (0:22)"}
+                  ? "OPERO — +4 Kênh đặt hàng · Zone Routing · Loyalty, CDP & AI Marketing (0:22)"
+                  : "OPERO — 4 Ordering Channels · Zone Routing · Loyalty, CDP & AI Marketing (0:22)"}
               </span>
               <div className="flex items-center gap-3">
                 <Link
