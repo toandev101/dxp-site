@@ -133,19 +133,18 @@ export function PricingHeroAndTiers() {
 
                   <div>
                     {/* Header */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D91842]">
+                    <div>
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#D91842]">
                         {isVi ? tier.positioningVi : tier.positioningEn}
-                      </span>
-                      <span className="rounded-full border border-[var(--od-border-soft)] bg-[var(--od-bg)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--od-text-secondary)]">
+                      </p>
+                      <h2 className="mt-2 text-[28px] font-bold tracking-[-0.02em] leading-[1.15] text-[var(--od-text)]">
+                        {tier.name}
+                      </h2>
+                      <span className="mt-2.5 inline-flex items-center whitespace-nowrap rounded-full border border-[var(--od-border-soft)] bg-[var(--od-bg)] px-3 py-1 text-[12px] font-semibold text-[var(--od-text-secondary)]">
                         {isVi ? tier.targetAudienceVi : tier.targetAudienceEn}
                       </span>
                     </div>
-
-                    <h2 className="mt-3 text-[28px] font-bold tracking-[-0.02em] text-[var(--od-text)]">
-                      {tier.name}
-                    </h2>
-                    <p className="mt-2 text-[14px] leading-[1.55] text-[var(--od-text-muted)]">
+                    <p className="mt-3 text-[14px] leading-[1.55] text-[var(--od-text-muted)]">
                       {isVi ? tier.taglineVi : tier.taglineEn}
                     </p>
 
