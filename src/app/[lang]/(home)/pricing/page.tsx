@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 
-import { getDictionary } from "../../dictionaries";
 import { buildPageMetadata } from "@/utils/metadata";
-import { PricingHeroAndPlans } from "./_components/pricing-hero-plans";
-import { PricingAudiencesAndProducts } from "./_components/pricing-audiences-products";
-import { PricingFeaturesAndMidCta } from "./_components/pricing-features";
-import { PricingFaqAndClosing } from "./_components/pricing-faq-closing";
+import { PricingHeroAndTiers } from "./_components/pricing-hero-tiers";
+import { PricingRoiCalculator } from "./_components/pricing-roi-calculator";
+import { PricingMatrixTokenFaq } from "./_components/pricing-matrix-token-faq";
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  const t = await getDictionary(lang);
+  const isVi = lang === "vi";
   return buildPageMetadata({
-    title: lang === "vi" ? "Bảng giá & Các gói dịch vụ" : "Pricing and Plans",
-    description: t.meta_pricing_desc,
+    title: isVi
+      ? "Bảng giá minh bạch — 0% hoa hồng đơn hàng"
+      : "Transparent Pricing — 0% Order Commission",
+    description: isVi
+      ? "Chọn gói phù hợp cho chuỗi F&B: Opero Lite (1–2 cửa hàng, Shared SaaS), Opero Growth (từ 3 cửa hàng, Dedicated riêng + DB Key + Sandbox) và Opero Enterprise."
+      : "Compare OPERO plans for F&B brands: Opero Lite (1–2 stores, Shared SaaS), Opero Growth (3+ stores, Dedicated instance + own DB keys + Sandbox), and Opero Enterprise.",
     path: "/pricing",
   });
 }
@@ -22,14 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function PricingPage() {
   return (
     <div className="bg-[var(--od-bg)] text-[var(--od-text)]">
-      {/* 1. Centered Hero, 2. 3-Plan Hairline Grid + Usage Box, 3. Customer Proof Logos */}
-      <PricingHeroAndPlans />
-      {/* 4. Built for businesses / Built for builders, 5. Every plan includes every product */}
-      <PricingAudiencesAndProducts />
-      {/* 6. 10-Card Feature Grid + Expandable 54-Item Highlights, 7. Mid-Page Review CTA Band */}
-      <PricingFeaturesAndMidCta />
-      {/* 8. Sticky-Left 5-Category FAQ Accordion, 9. Closing Dark CTA Band */}
-      <PricingFaqAndClosing />
+      {/* 1. Hero & Yearly/Quarterly Toggle + 2. 3-Column Pricing Cards (Lite / Growth / Enterprise) */}
+      <PricingHeroAndTiers />
+      {/* 3. Interactive ROI Mini-Calculator */}
+      <PricingRoiCalculator />
+      {/* 4. 5-Group Feature Matrix + CDP Token/Credit Model + 5. Pricing FAQ & Closing CTA */}
+      <PricingMatrixTokenFaq />
     </div>
   );
 }

@@ -12,6 +12,8 @@ export const siteConfig = {
   taxId: "0317124741",
   address: "Số 36, đường Nội Khu Hưng Gia 1, Phường Tân Hưng, TP Hồ Chí Minh, Việt Nam",
   addressEn: "No. 36, Noi Khu Hung Gia 1 Street, Tan Hung Ward, Ho Chi Minh City, Vietnam",
-  tagline: "Connect · Operate · Grow — Digital operating platform for restaurants and F&B brands.",
-  taglineVi: "Kết nối · Vận hành · Tăng trưởng — Nền tảng vận hành số toàn diện cho thương hiệu F&B.",
+  tagline:
+    "Direct Ordering · Zone Routing · Automated Growth — The direct ordering & growth platform for F&B chains.",
+  taglineVi:
+    "Đặt hàng trực tiếp · Điều tuyến Zone · Tăng trưởng tự động — Nền tảng đặt hàng & tăng trưởng cho chuỗi F&B.",
 };

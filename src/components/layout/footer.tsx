@@ -208,12 +208,14 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-4">
             <BrandLogo />
             <p className="text-[13px] font-medium text-[var(--od-text)]">
-              {isVi ? "Kết nối · Vận hành · Tăng trưởng" : "Connect · Operate · Grow"}
+              {isVi
+                ? "Đặt hàng trực tiếp · Điều tuyến Zone · Tăng trưởng tự động"
+                : "Direct Ordering · Zone Routing · Automated Growth"}
             </p>
             <p className="text-[13.5px] leading-[1.6] text-[var(--od-text-muted)] max-w-[260px]">
               {isVi
-                ? "Nền tảng vận hành số toàn diện cho chuỗi và thương hiệu F&B. Website, App, Zalo Mini App, Loyalty, POS & giao vận."
-                : "The digital operating platform for F&B brands and local commerce. Websites, Apps, Loyalty, POS, and delivery."}
+                ? "Nền tảng đặt hàng & tăng trưởng cho chuỗi F&B — 0% hoa hồng. +4 kênh đặt hàng thương hiệu riêng, Giao hàng & Mang về theo Zone, Loyalty, CDP & AI Marketing."
+                : "The direct ordering & growth platform for F&B chains — 0% commission. 4 branded ordering channels, GPS Zone Routing, Loyalty, CDP & AI Marketing."}
             </p>
             <nav
               aria-label={isVi ? "Liên kết công ty" : "Company links"}
@@ -449,11 +451,13 @@ export function Footer() {
                 © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.domain}).{" "}
                 {isVi ? "Bảo lưu mọi quyền." : "All rights reserved."}
               </span>
-              <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
-                {isVi ? "Chính sách bảo mật & GDPR" : "Privacy policy & GDPR"}
+              <Link href="/legal/privacy" className="hover:text-[var(--od-text)] transition-colors">
+                {isVi
+                  ? "Chính sách bảo mật và bảo vệ dữ liệu cá nhân"
+                  : "Privacy & Personal Data Protection Policy"}
               </Link>
-              <Link href="/demo" className="hover:text-[var(--od-text)] transition-colors">
-                {isVi ? "Điều khoản sử dụng" : "Terms and conditions"}
+              <Link href="/legal/terms" className="hover:text-[var(--od-text)] transition-colors">
+                {isVi ? "Điều khoản dịch vụ" : "Terms of Service"}
               </Link>
               <Link href="/contact" className="hover:text-[var(--od-text)] transition-colors">
                 {siteConfig.supportEmail}
@@ -489,6 +493,7 @@ export function Footer() {
               </button>
             </div>
 
+            {/* Dark mode toggle hidden — Light mode only
             <button
               type="button"
               onClick={toggleTheme}
@@ -497,6 +502,7 @@ export function Footer() {
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+            */}
           </div>
         </Container>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
 
 type ThemeMode = "light" | "dark";
 
@@ -13,26 +13,20 @@ const ThemeContext = createContext<{
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<ThemeMode>("light");
-
   useEffect(() => {
-    const saved = window.localStorage.getItem("opero-site-theme") as ThemeMode | null;
-    if (saved === "dark" || saved === "light") {
-      setTheme(saved);
-      document.documentElement.setAttribute("data-theme", saved);
-    }
+    document.documentElement.setAttribute("data-theme", "light");
+    window.localStorage.setItem("opero-site-theme", "light");
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      window.localStorage.setItem("opero-site-theme", next);
-      return next;
-    });
+    // Dark mode disabled — site locked to Light mode
   };
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme: "light", toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

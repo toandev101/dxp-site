@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 const ACCORDION_ITEMS: { key: MegaKey; labelEn: string; labelVi: string }[] = [
   { key: "platform", labelEn: "Solutions", labelVi: "Giải pháp" },
   { key: "solutions", labelEn: "Restaurants", labelVi: "Dành cho" },
-  { key: "resources", labelEn: "Resources", labelVi: "Tài nguyên" },
+  { key: "company", labelEn: "About", labelVi: "Về OPERO" },
 ];
 
 export function MenuMobile() {
@@ -181,6 +181,7 @@ export function MenuMobile() {
               {isVi ? "English" : "Tiếng Việt"}
             </button>
 
+            {/* Dark mode toggle hidden — Light mode only
             <button
               type="button"
               onClick={toggleTheme}
@@ -198,6 +199,7 @@ export function MenuMobile() {
                 </>
               )}
             </button>
+            */}
           </div>
 
           {/* 3. Action Buttons: Inline Secondary + Full-Width OPERO Brand CTA */}
