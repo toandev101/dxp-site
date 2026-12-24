@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { ensureDemoRequestsTable, pool } from "@/lib/db";
+
+const CRM_NOTIFY_URL = process.env.CRM_NOTIFY_URL || "https://crm.opero.vn/api/demo-requests/notify-pending";
 
 const demoRequestSchema = z.object({
   fullName: z.string().min(2),
@@ -26,8 +28,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { fullName, phone, email, company, businessType, jobTitle, locations, notes, source } =
-      parsed.data;
+    const { fullName, phone, email, company, businessType, jobTitle, locations, notes, source } = parsed.data;
     const requestId = `OPERO-${Date.now().toString(36).toUpperCase()}`;
 
     await ensureDemoRequestsTable();
@@ -64,6 +65,26 @@ export async function POST(request: Request) {
     );
 
     const row = result.rows[0];
+
+    // Trigger instant Email/Telegram/Slack alert on Opero CRM without slowing down form response
+    after(async () => {
+      try {
+        const headers: Record<string, string> = {};
+        if (process.env.DEMO_WEBHOOK_SECRET) {
+          headers["x-webhook-secret"] = process.env.DEMO_WEBHOOK_SECRET;
+        }
+        const resp = await fetch(CRM_NOTIFY_URL, {
+          method: "POST",
+          headers,
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!resp.ok) {
+          console.error("[api/demo] CRM notify-pending returned HTTP", resp.status);
+        }
+      } catch (notifyErr) {
+        console.error("[api/demo] Failed to trigger CRM notification:", notifyErr);
+      }
+    });
 
     return NextResponse.json({
       ok: true,
